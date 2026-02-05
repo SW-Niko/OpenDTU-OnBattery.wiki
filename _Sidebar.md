@@ -1,6 +1,6 @@
 ## Vorwort
 
-* [[Runtime File|Runtime File]]
+* [[Wichtig|Wichtig]]
 
 ## Zusätzliche Funktionen
 
