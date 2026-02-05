@@ -4,7 +4,7 @@ Eine Ausnahme bildet der Victron SmartShunt, der selbständig diesen Wert speich
 
 Der 100% SoC Zeitpunkt wird im "Battery Guard" für die Steuerung des "Auflade Helfers" benötigt. 
 
-Wenn der Zeitpunkt zur Verfügung steht wird er in der Live-Ansicht angezeigt.
+Wenn der Zeitpunkt zur Verfügung steht wird er in der Live-Ansicht (Tage seit Volladung) angezeigt.
 
 <img width="320" height="120" alt="grafik" src="https://github.com/user-attachments/assets/549299e5-121a-4323-b954-61537a105f2b" />
 
