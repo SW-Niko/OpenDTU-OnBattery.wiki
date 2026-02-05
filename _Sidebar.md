@@ -11,6 +11,6 @@
 ## Battery Guard
 
 * [[Batteriestrom-Kompensation|Batteriestrom-Kompensation]]
-* [[Stop-Spannungs Limiter|Standby]]
-* [[Auflade Helfer|100% SoC Zeitpunkt]]
-* [[DC-Pulse Widerstand|100% SoC Zeitpunkt]]
+* [[Stop-Spannungs Limiter|Stop Spannungs Limiter]]
+* [[Auflade Helfer|Auflade Helfer]]
+* [[DC-Pulse Widerstand|Batterie Widerstand]]
