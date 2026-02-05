@@ -1,6 +1,6 @@
 ## Vorwort
 
-* [[Wichtig|main]]
+* [[Wichtig|Home]]
 
 ## Zusätzliche Funktionen
 
