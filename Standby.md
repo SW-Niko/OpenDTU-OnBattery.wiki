@@ -1,4 +1,4 @@
-Inverter mit der Stromquelle "Batterie" haben jetzt auch die Option: Standby
+Inverter mit der Stromquelle "Batterie" haben jetzt auch die Option: "Standby erlauben"
 
 **Standby aktiviert:** Wenn der Verbrauch unter die untere Leistungsgrenze des Inverters fällt, wird der Inverter in den Standby versetzt. Das ist das Standard Verhalten.
 
