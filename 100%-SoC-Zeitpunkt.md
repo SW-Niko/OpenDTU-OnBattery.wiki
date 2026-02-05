@@ -1,0 +1,1 @@
+Viele Batterien liefern nativ keine Information wann das 
