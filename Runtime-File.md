@@ -1,0 +1,1 @@
+Im Runtime File werden Daten die zur Laufzeit des Programms entstehen / verändert werden persistent in einem JSON-File gespeichert
