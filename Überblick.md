@@ -2,7 +2,7 @@ Der **Battery Guard** überwacht und unterstützt die Batterie von batteriebetri
 
 ### Batteriestrom-Kompensation 
 Kompensation von Entlade- und Ladeströmen über die Berechnung der Leerlaufspannung der Batterie.  
-[[Link|xxx]]
+[[Link|Batteriestrom Kompensation]]
 
 ### Stop-Spannungs Limiter
 Sinkt die Batteriespannung in die Nähe des Stop-Schwellwertes ab greift der Limiter ein und begrenzt die Inverter Leistung
