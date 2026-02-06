@@ -1,3 +1,6 @@
+
+***
+### Funktionsweise
 Die Batterie Leerlaufspannung (Open Circuit Voltage) ist die Spannung, die an den Polen der Batterie anliegt, wenn kein Strom fließt. Wenn die Batterie entladen oder geladen wird dann bewirkt der Strom am Innenwiderstand der Batterie einen Spannungsabfall. Je nach Richtung des Stroms ist die gemessene Batteriespannung dann niedriger oder höher als die Leerlaufspannung.
 
 Der Spannungsabfall führt beim „Start-Schwellwert“ und beim „Stop-Schwellwert“ zu einer Abweichung. Im Endeffekt wird der Inverter zu früh eingeschaltet oder zu früh ausgeschaltet.
