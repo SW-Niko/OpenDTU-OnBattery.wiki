@@ -13,7 +13,7 @@ Limiter für die Stop-Schwelle. Kommt die Batteriespannung in die Nähe der Stop
 Der Auflade Helfer unterstützt beim Kalibrieren des SoC, indem die Batterie in definierbaren Zeitabständen auf 100% SoC aufgeladen wird.
 
 [[DC-Puls Widerstand:|DC Pulse Widerstand]]
-Automatische Ermittelung des DC-Pulse-Innenwiderstands der Batterie.  
+Kontinuierliche automatische Ermittelung des DC-Pulse-Innenwiderstands der Batterie. Dieser Wert wird für die Batteriestrom-Kompensation und für den Stop-Spannungs Limiter benötigt   
  
 
 ***
@@ -22,7 +22,7 @@ Automatische Ermittelung des DC-Pulse-Innenwiderstands der Batterie.
 Bis jetzt wurde der **Battery Guard** mit folgenden Komponenten und Konfigurationen getestet.
 
 
-|Tester|Batterie| Inverter Batterie | Inverter Solar | Inverter Smart |Auflade Helfer| SoC |Spannung|Kompensation|Limiter|Resistor berechnet|
+|Tester|Batterie| Inverter Batterie | Inverter Solar | Inverter Smart |Auflade Helfer| SoC |Spannung|Kompensation|Limiter|DC-Puls Widerstand berechnet|
 |------|--------|-------------------| ---------------|----------------|   :------:   |:---:|:------:|:----------:|:-----:|:----------------:|
 |SW-Nico|SmartShunt|HM-300|-|-|X|X|X|X|X|14 mOhm|
 |Manos1966|Pylontech|?|-|-|X|X|-|-|-|?|
