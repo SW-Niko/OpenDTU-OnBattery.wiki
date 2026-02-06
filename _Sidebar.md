@@ -14,4 +14,4 @@
 * [[Stop-Spannungs Limiter|Stop Spannungs Limiter]]
 * [[Auflade Helfer|Auflade Helfer]]
 * [[DC-Pulse Widerstand|Batterie Widerstand]]
-* [[Test|Test]]
+* [[Test-Status|Test]]
