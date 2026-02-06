@@ -2,12 +2,6 @@
 
 * [[Wichtig|Home]]
 
-## Unterstützende Funktionen
-
-* [[Runtime File|Runtime File]]
-* [[Standby|Standby]]
-* [[100% SoC Zeitpunkt|100% SoC Zeitpunkt]]
-
 ## Battery Guard
 
 * [[Übersicht|Übersicht]]
@@ -15,3 +9,9 @@
 * [[Stop-Spannungs Limiter|Stop Spannungs Limiter]]
 * [[Auflade Helfer|Auflade Helfer]]
 * [[DC-Puls Widerstand|DC Puls Widerstand]]
+
+## Weitere Funktionen
+
+* [[Runtime File|Runtime File]]
+* [[Standby|Standby]]
+* [[100% SoC Zeitpunkt|100% SoC Zeitpunkt]]
