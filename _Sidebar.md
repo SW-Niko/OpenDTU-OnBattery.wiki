@@ -10,7 +10,7 @@
 
 ## Battery Guard
 
-* [[Überblick|Test]]
+* [[Überblick|Überblick]]
 * [[Batteriestrom-Kompensation|Batteriestrom-Kompensation]]
 * [[Stop-Spannungs Limiter|Stop Spannungs Limiter]]
 * [[Auflade Helfer|Auflade Helfer]]
