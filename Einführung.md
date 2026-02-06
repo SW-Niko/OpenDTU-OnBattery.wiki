@@ -12,7 +12,7 @@ Limiter für die Stop-Schwelle. Kommt die Batteriespannung in die Nähe der Stop
 [[Auflade Helfer:|Auflade Helfer]]
 Der Auflade Helfer unterstützt beim Kalibrieren des SoC, indem die Batterie in definierbaren Zeitabständen auf 100% SoC aufgeladen wird.
 
-[[DC-Puls Widerstand:|DC Pulse Widerstand]]
+[[DC-Puls Widerstand:|DC Puls Widerstand]]
 Kontinuierliche automatische Ermittelung des DC-Pulse-Innenwiderstands der Batterie. Dieser Wert wird für die Batteriestrom-Kompensation und für den Stop-Spannungs Limiter benötigt   
  
 
