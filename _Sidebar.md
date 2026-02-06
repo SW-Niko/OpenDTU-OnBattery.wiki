@@ -12,6 +12,6 @@
 
 ## Weitere Funktionen
 
-* [[Runtime File|Runtime File]]
+* [[Laufzeitdaten|Runtime File]]
 * [[Standby|Standby]]
 * [[100% SoC Zeitpunkt|100% SoC Zeitpunkt]]
