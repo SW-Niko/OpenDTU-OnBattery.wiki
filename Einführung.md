@@ -1,0 +1,28 @@
+
+***
+Der **Battery Guard** überwacht und unterstützt die Batterie mit folgenden Funktionen:
+
+[[Batteriestrom-Kompensation:|Batteriestrom Kompensation]]
+Kompensation von Entlade- und Ladeströmen über eine kontinuierliche Berechnung der Leerlaufspannung der Batterie.
+Ein zu frühes Ausschalten des Inverters bei Annäherung an die Stop-Schwelle und zu frühes Einschalten bei Annäherung an die Start-Schwelle wird verhindert.   
+
+[[Stop-Spannungs Limiter:|Stop Spannungs Limiter]]
+Limiter für die Stop-Schwelle. Kommt die Batteriespannung in die Nähe der Stop-Schwellwerte, dann greift der Limiter ein und begrenzt die Inverter Leistung. Der Inverter wird abgeschaltet wenn das untere Inverterlimit erreicht wurde und die Stop-Schwelle unterschritten wird. 
+
+[[Auflade Helfer:|Auflade Helfer]]
+Der Auflade Helfer unterstützt beim Kalibrieren des SoC, indem die Batterie in definierbaren Zeitabständen auf 100% SoC aufgeladen wird.
+
+[[DC-Puls Widerstand:|DC Pulse Widerstand]]
+Automatische Ermittelung des DC-Pulse-Innenwiderstands der Batterie.  
+ 
+
+***
+
+### Test-Status
+Bis jetzt wurde der **Battery Guard** mit folgenden Komponenten und Konfigurationen getestet.
+
+
+|Tester|Batterie| Inverter Batterie | Inverter Solar | Inverter Smart |Auflade Helfer| SoC |Spannung|Kompensation|Limiter|Resistor berechnet|
+|------|--------|-------------------| ---------------|----------------|   :------:   |:---:|:------:|:----------:|:-----:|:----------------:|
+|SW-Nico|SmartShunt|HM-300|-|-|X|X|X|X|X|14 mOhm|
+|Manos1966|Pylontech|?|-|-|X|X|-|-|-|?|
