@@ -3,13 +3,13 @@ Der **Battery Guard** überwacht und unterstützt die Batterie von batteriebetri
 ### Batteriestrom-Kompensation: [[Link|Batteriestrom Kompensation]]
 Kompensation von Entlade- und Ladeströmen über die Berechnung der Leerlaufspannung der Batterie.  
 
-### Stop-Spannungs Limiter: [[Link|Stop Limiter]]
+### Stop-Spannungs Limiter: [[Link|Stop Spannungs Limiter]]
 Sinkt die Batteriespannung in die Nähe des Stop-Schwellwertes ab greift der Limiter ein und begrenzt die Inverter Leistung
 
 ### Auflade Helfer: [[Link|Auflade Helfer]]
 Der Auflade Helfer unterstützt beim Kalibrieren des SoC, indem die Batterie in definierbaren Zeitabständen auf 100% SoC aufgeladen wird.
 
-### DC-Puls Widerstand 
+### DC-Puls Widerstand: [[Link|DC Pulse Widerstand]]
 Automatische Ermittelung des DC-Pulse-Innenwiderstands der Batterie.  
 
 ### Test-Status
