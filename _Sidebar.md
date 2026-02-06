@@ -11,7 +11,7 @@
 ## Battery Guard
 
 * [[Überblick|Überblick]]
-* [[Batteriestrom-Kompensation|Batteriestrom-Kompensation]]
+* [[Batteriestrom-Kompensation|Batteriestrom Kompensation]]
 * [[Stop-Spannungs Limiter|Stop Spannungs Limiter]]
 * [[Auflade Helfer|Auflade Helfer]]
 * [[DC-Pulse Widerstand|Batterie Widerstand]]
