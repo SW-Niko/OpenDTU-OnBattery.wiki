@@ -14,6 +14,6 @@ Eine automatische Speicherung der Daten erfolgt bei folgenden Ereignissen:
 
 ***
 ### Liste der Daten, die aktuell gespeichert werden.
-* Batterie: Zeitpunkt wann zum letzten mal 100% SoC erreicht wurden.
-* DPL: Zustand der Batterie wenn sie zwischen Stop-Schwelle und Start-Schwelle ist
-* Battery Guard: Der berechnete Innenwiderstand der Batterie
+**Batterie:** Zeitpunkt wann zum letzten mal 100% SoC erreicht wurden.<br>
+**DPL:** Zustand der Batterie wenn sie zwischen Stop-Schwelle und Start-Schwelle ist<br>
+**Battery Guard:** Der berechnete DC-Puls Widerstand der Batterie<br>
