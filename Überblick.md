@@ -1,3 +1,5 @@
+
+***
 Der **Battery Guard** überwacht und unterstützt die Batterie von batteriebetriebenen Invertern mit folgenden Funktionen.
 
 ### Batteriestrom-Kompensation: [[Link|Batteriestrom Kompensation]]
@@ -11,6 +13,9 @@ Der Auflade Helfer unterstützt beim Kalibrieren des SoC, indem die Batterie in 
 
 ### DC-Puls Widerstand: [[Link|DC Pulse Widerstand]]
 Automatische Ermittelung des DC-Pulse-Innenwiderstands der Batterie.  
+ 
+
+***
 
 ### Test-Status
 Bis jetzt wurde der **Battery Guard** mit folgenden Komponenten und Konfigurationen getestet.
