@@ -7,7 +7,7 @@ Bei einem Neustart werden die Daten automatisch wieder geladen.
 Eine automatische Speicherung der Daten erfolgt bei folgenden Ereignissen:
 1. Wenn über die WebUI eine neue Version eingespielt wird
 2. Wenn über die WebUI ein Reset ausgelöst wird
-3. Immer um Mitternacht 00:00
+3. Immer um Mitternacht 00:00 Uhr
 
 Den Zeitpunkt der letzten Speicherung und die Anzahl der Speicherungen findet man unter Info->System.
 
