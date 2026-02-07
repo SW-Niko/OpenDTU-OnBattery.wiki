@@ -2,7 +2,7 @@
 ***
 ### Beschreibung
 Im Laufzeitdaten File werden Daten die zur Laufzeit des Programms entstehen persistent in einem JSON-File gespeichert.
-Bei einem Neustart werden die Daten automatisch wieder geladen.
+Bei einem Neustart werden die Daten automatisch wieder geladen. Das ist für einige Daten sehr wichtig. Zum Beispiel wird im Laufzeitdaten File das Datum der letzten Aufladung der Batterie auf 100% SoC gespeichert. 
 
 Eine automatische Speicherung der Daten erfolgt bei folgenden Ereignissen:
 1. Wenn über die WebUI eine neue Version eingespielt wird
