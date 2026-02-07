@@ -14,7 +14,13 @@ Der „Recharge Helper“ unterstützt die Batterie mit folgenden Funktionen:
 
 Es handelt sich dabei strenggenommen um eine Art indirekter Unterstützung, weil die Batterie nicht aktiv z.B. über einen AC-Charger geladen wird. Sondern eher passiv, weil die verfügbare Sonnenenergie verstärkt in die Batterie geleitet wird. Bei entsprechender Konfigurierung kann man z.B erreichen, das der „Recharge Helper“ im Sommer gar nicht eingreift und im Winter alle 4 Wochen die Batterie auf 100% SoC auflädt.
 <br>
-Das Prinzip funktioniert folgendermaßen:
+<br>
+Um dies zu erreichen, arbeitet der Recharge Helper mit vier verschiedenen Bereichen:
+
+**Bereich 1 / Idle:** Der "Auflade Helfer" ist nicht aktiv. Der DPL verwendet seine konfigurierten Werte.<br>
+**Bereich 2 / Erhöhe-Schwellwerte:** Der "Auflade Helfer" erhöht täglich schrittweise die Start/Stop-Schwellwerte (Prozent oder Spannung), sodass die Batterie auf einen höheren Wert aufgeladen wird.<br>
+**Bereich 3 / Reduziere-Leistungslimit:** Der "Auflade Helfer" verringert täglich schrittweise die maximale Inverter Leistung, sodass mehr Energie in der  Batterie landet. Die Start/Stop-Schwellwerte behalten den Ziel-Wert von Bereich 2.<br>
+**Bereich 4 / Halte die Ziel-Werte:** Der "Auflade Helfer" behält die Ziel-Werte von Bereich 2 und 3.<br>
 
 * Von der Batterie benutzen wir die Zeitinformation, wann die Batterie zuletzt 100% SoC hatte.
 * Vom DPL verwenden wir die beiden Start/Stop-Schwellenwerte und die Maximale Gesamtausgangsleistung als Anfangs-Werte.
