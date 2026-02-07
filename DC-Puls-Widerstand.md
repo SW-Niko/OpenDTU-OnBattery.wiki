@@ -5,15 +5,14 @@ Der "DC-Pulse Widerstand" ist der Innenwiderstand einer Batterie bei einer sprun
 
 Falls der Innenwiderstand der Batterie nicht bekannt ist, dann einfach den Startwert auf 0 mOhm lassen und nach einigen Stunden / Tagen überprüfen, ob eine Berechnung möglich war.
 
-Der "DC-Pulse Widerstand" wird im laufenden Betrieb automatisch aus den Daten vom Batterie Datenanbieter berechnet.
-Dazu müssen folgende Bedingungen von der Batterie erfüllt werden:
+Damit eine automatische Berechnung möglich ist müssen folgende Bedingungen von der Batterie erfüllt werden:
 
 * Über die Messeinheit (z.B. Smart Shunt oder BMS) muss der gesamte Batteriestrom fließen.
-* Die Messeinheit muss folgende 4 Bedingungen erfüllen: Spannungsauflösung ≤ 20mV, Stromauflösung ≤ 200mA, Messperiode ≤ 4s und Zeitversatz Strom- zu Spannungsmessung ≤ 1s.
+* Die Messeinheit muss folgende vier Grenzwerte erfüllen: Spannungsauflösung ≤ 20mV, Stromauflösung ≤ 200mA, Messperiode ≤ 4s und Zeitversatz Strom- zu Spannungsmessung ≤ 1s.
 * Der Strom in oder aus der Batterie muss sich ausreichend ändern. 
 * Erst wenn mindestens 5 Widerstandsberechnungen gemacht wurden, wird der Wert als gültig angesehen.
 
-Ist eine der Bedingungen nicht erfüllt, dann ist eine automatische Berechnung nicht möglich.
+Ist eine der Bedingungen nicht erfüllt, dann ist eine automatische Berechnung nicht möglich. Ist eine Berechnung möglich, dann wird der Wert auch im Laufzeitdaten File gespeichert und steht nach einem Systemstart sofort zur Verfügung.
 
 ***
 ### Konfiguration
