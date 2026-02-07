@@ -17,4 +17,22 @@ Tagsüber wenn wenig Energie von der Sonne kommt wird der Inverter quasi auf die
 
 ***
 ### Konfiguration
-Konfiguriert wird der „Stop-Spannungs Limiter“ über Einstellungen -> Battery Guard.
+Konfiguriert wird der „Stop-Spannungs Limiter“ über Einstellungen -> Battery Guard.<br>
+<br>
+<img width="600" height="240" alt="grafik" src="https://github.com/user-attachments/assets/bbc54cfe-a665-489b-a489-6e1a4003ddbc" />
+<br>
+<br>
+**Aktiviere Stop-Spannungs Limiter:** Aktiviert oder Deaktiviert den "Stop-Spannungs Limiter".<br>
+<br>
+
+***
+Informationen bekommt man über Info -> Battery Guard.<br>
+<br>
+<img width="600" height="240" alt="grafik" src="https://github.com/user-attachments/assets/863cf1a4-b7ec-45f9-a8ec-a9ea723001da" />
+<br>
+<br>
+**Status:** „Stop-Spannungs Limiter“ aktiviert oder nicht aktiviert.<br>
+**Zustand:** Zeigt an in welchen Zustand sich der „Stop-Spannungs Limiter“ befindet.<br>
+**Momentanes Leistungslimit:** Das aktuelle Leistungslimit für alle Batterie-Versorgten-Inverter. „---“ zeigt an das der DPL mit seinen normalen Wert arbeitet.<br>
+**Qualität der Regelung:** xx<br>
+**Zeit im Limitbereich:** Zeitbereich in dem der Limiter aktiv ist oder war.<br>
