@@ -1,12 +1,27 @@
 
 ***
 ### Funktionsweise
-Die Batterie Leerlaufspannung (Open Circuit Voltage) ist die Spannung, die an den Polen der Batterie anliegt, wenn kein Strom fließt. Wenn die Batterie entladen oder geladen wird dann bewirkt der Strom am Innenwiderstand der Batterie einen Spannungsabfall. Je nach Richtung des Stroms ist die gemessene Batteriespannung dann niedriger oder höher als die Leerlaufspannung.
+Die Batterie Leerlaufspannung (Open Circuit Voltage) ist die Spannung, die an den Polen der Batterie anliegt, wenn kein Strom fließt. Wenn die Batterie entladen oder geladen wird dann bewirkt der Strom am Innenwiderstand der Batterie einen Spannungsabfall. Je nach Richtung des Stroms ist die an den Polen gemessene Batteriespannung dann niedriger oder höher als die Leerlaufspannung.
 
-Der Spannungsabfall führt beim „Start-Schwellwert“ und beim „Stop-Schwellwert“ zu einer Abweichung. Im Endeffekt wird der Inverter zu früh eingeschaltet oder zu früh ausgeschaltet.
+Der Spannungsabfall führt zu einem Fehler beim Vergleich mit dem Start-Schwellwert und dem Stop-Schwellwert. Im Endeffekt wird der Inverter dann zu früh eingeschaltet oder zu früh ausgeschaltet.
 
-Hier greift die Batteriestrom-Kompensation ein. Im Prinzip macht sie das gleiche wie die DPL-Lastkompensation bietet aber einige Vorteile.
+Hier greift die Batteriestrom-Kompensation ein und reduziert den Fehler. Eine 100% Kompensation ist wegen des stark schwankenden Innenwiderstandes der Batterie nicht möglich.<br>
+<br>
+Im Prinzip macht die Batteriestrom-Kompensation das gleiche wie die DPL-Lastkompensation bietet aber einige entscheidende Vorteile.
 
-<img width="650" height="450" alt="grafik" src="https://github.com/user-attachments/assets/94a36209-d748-4907-afb9-0da94ea5a08f" />
+|    | Batteriestrom-Kompensation | DPL-Lastkompensation |
+| -- | -------------------------- | -------------------- |
+| Ort der Spannungsmessung | Immer an der Batterie | So nahe an der Batterie wie möglich |
+| Strommessung / Leistung | Immer an der Batterie | Immer am Inverter |
+| DC-Puls Widerstand | Wird kontinuierlich und automatisch ermittelt | --- |
+| Load correction factor | --- | Statisch konfiguriert |
+| Funktioniert wenn die Batterie geladen wird | ja | Nein|
+| Zusätzliche aktive Energiequellen verfälschen das Ergebnis | Nein | Ja |
+| Arbeitet auch ohne Batterie Datenanbieter | Nein | Ja |
+| Gefahr der Überkompensation | Nein | Ja|
+<br>
+<br>
+<img width="600" height="150" alt="grafik" src="https://github.com/user-attachments/assets/1449423a-b98f-445c-b600-17467dbddf60" />
+
 
 
