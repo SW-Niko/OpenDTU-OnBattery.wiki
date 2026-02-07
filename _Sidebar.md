@@ -1,6 +1,6 @@
 ## Vorwort
 
-* [[Wichtig|Home]]
+* [[Home|Home]]
 
 ## Battery Guard
 
