@@ -2,8 +2,8 @@
 ***
 ### Beschreibung
 Mit "Standby erlauben" wird das Verhalten des Inverters festgelegt, wenn der Verbrauch unter die untere Leistungsgrenze des Inverters fällt.
-Ist Standby erlaubt dann wird der Inverter in den Standby versetzt. Ist Standby **nicht** erlaubt, dann wird der Inverter auf die untere Leistungsgrenze gesetzt.<br>
-Diese Option gibt es schon länger für Solar-Betriebene-Inverter, für Smart-Battery-Betriebene-Inverter und jetzt auch für Batterie-Betriebene-Inverter.
+Ist Standby erlaubt, dann wird der Inverter in den Standby versetzt. Ist Standby **nicht** erlaubt, dann wird der Inverter auf die untere Leistungsgrenze gesetzt.<br>
+Diese Option gibt es schon länger für Solar-Betriebene-Inverter und für Smart-Battery-Betriebene-Inverter und **jetzt** auch für Batterie-Betriebene-Inverter.
 
 ***
 ### Konfiguration
