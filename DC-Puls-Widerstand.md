@@ -1,26 +1,34 @@
 
 ***
 ### Funktionsweise
-Für die Berechnung der Leerlaufspannung wird der Innenwiderstand der Batterie benötigt. Dieser Innenwiderstand ist sehr dynamisch und wird deshalb automatisch und kontinuierlich im normalen Betrieb aus Laständerungen berechnet. Allerdings dauert das nach dem Systemstart eine Zeit und ist auch nicht auf jedem System möglich. Für diese Fälle kann ein Startwert konfiguriert werden.
+Der "DC-Pulse Widerstand" ist der Innenwiderstand einer Batterie bei einer sprunghaften Leistungsänderung. Dieser Widerstand wird für die Berechnung der Leerlaufspannung, der "Batteriestrom-Kompensation" und für den "Stop-Spannungs Limiter" benötigt. Er ist sehr dynamisch und wird deshalb automatisch und kontinuierlich im normalen Betrieb aus Laständerungen berechnet. Allerdings nimmt die Berechnung einige Zeit in Anspruch und ist auch nicht für jede Batterie möglich. Für diese Fälle kann als Ersatz ein Startwert konfiguriert werden.
 
-Falls der Innenwiderstand der Batterie nicht bekannt ist, dann einfach den Startwert auf 0 Ohm lassen und nach einigen Stunden / Tagen überprüfen, ob eine Berechnung möglich war. Diesen Wert kann man dann als Startwert eintragen.
+Falls der Innenwiderstand der Batterie nicht bekannt ist, dann einfach den Startwert auf 0 mOhm lassen und nach einigen Stunden / Tagen überprüfen, ob eine Berechnung möglich war.
 
 Der "DC-Pulse Widerstand" wird im laufenden Betrieb automatisch aus den Daten vom Batterie Datenanbieter berechnet.
-Damit das möglich ist müssen folgende Bedingungen erfüllt sein:
+Dazu müssen folgende Bedingungen von der Batterie erfüllt werden:
 
 * Über die Messeinheit (z.B. Smart Shunt oder BMS) muss der gesamte Batteriestrom fließen.
 * Die Messeinheit muss folgende 4 Bedingungen erfüllen: Spannungsauflösung ≤ 20mV, Stromauflösung ≤ 200mA, Messperiode ≤ 4s und Zeitversatz Strom- zu Spannungsmessung ≤ 1s.
-* Der Strom in oder aus der Batterie muss sich um mindestens 4A ändern.
-* Erst wenn mindestens 5 Berechnungen gemacht wurden, wird der Wert als gültig angesehen. Es wird ein gleitender Mittelwert gebildet.
+* Der Strom in oder aus der Batterie muss sich ausreichend ändern. 
+* Erst wenn mindestens 5 Widerstandsberechnungen gemacht wurden, wird der Wert als gültig angesehen.
 
-Sind die Bedingungen nicht erfüllt, dann ist eine Berechnung nicht möglich.
-
+Ist eine der Bedingungen nicht erfüllt, dann ist eine automatische Berechnung nicht möglich.
 
 ***
 ### Konfiguration
+Konfiguriert wird der "DC-Pulse Widerstand" über Einstellungen -> Battery Guard 
+<br>
+<img width="600" height="150" alt="grafik" src="https://github.com/user-attachments/assets/d5508308-fc58-41bc-ac65-ef7c350e3a11" />
+<br>
+<br>
+**DC-Pulse Widerstand:** Der DC-Pulse Widerstand der Batterie. Nicht zwingend erforderlich, da er auch automatisch berechnet wird.
+<br>
 
 
 ***
 ### Information
-Informationen bekommt man über Info -> Battery Guard
+Informationen über die Widerstandsberechnung bekommt man über Info -> Battery Guard.<br>
+<br>
+<img width="600" height="350" alt="grafik" src="https://github.com/user-attachments/assets/114552e7-cc7f-41fa-a2ee-6bee3eb19e00" />
 
