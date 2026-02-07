@@ -1,37 +1,29 @@
 
 ***
 ### Funktionsweise
-
-Bitte PDF öffnen: 
-[RechargeHelper.pdf](https://github.com/user-attachments/files/25111491/RechargeHelper.pdf)
-
-
-***
-### Funktionsweise
-Der „Recharge Helper“ unterstützt die Batterie mit folgenden Funktionen:
+Der „Auflade Helfer“ unterstützt die Batterie mit folgenden Funktionen:
 * Kalibrieren des SoC, indem die Batterie in definierbaren Zeitabständen auf 100% SoC aufgeladen wird.
 * Verhindert das die Batterie bei reduzierter Sonnenenergie (Winter), die meiste Zeit in der Nähe der Stop-Schwelle festhängt.
 
-Es handelt sich dabei strenggenommen um eine Art indirekter Unterstützung, weil die Batterie nicht aktiv z.B. über einen AC-Charger geladen wird. Sondern eher passiv, weil die verfügbare Sonnenenergie verstärkt in die Batterie geleitet wird. Bei entsprechender Konfigurierung kann man z.B erreichen, das der „Recharge Helper“ im Sommer gar nicht eingreift und im Winter alle 4 Wochen die Batterie auf 100% SoC auflädt.
+Es handelt sich dabei strenggenommen um eine Art indirekter Unterstützung, weil die Batterie nicht aktiv z.B. über einen AC-Charger geladen wird. Sondern eher passiv, weil die verfügbare Sonnenenergie verstärkt in die Batterie geleitet wird. Bei entsprechender Konfigurierung kann man z.B erreichen, das der „Auflade Helfer“ im Sommer gar nicht eingreift und im Winter alle 4 Wochen die Batterie auf 100% SoC auflädt.
 <br>
 <br>
-Um dies zu erreichen, arbeitet der Recharge Helper mit vier verschiedenen Bereichen:
+Um dies zu erreichen, arbeitet der „Auflade Helfer“ mit vier verschiedenen Bereichen, die zeitlich durchlaufen werden:
 
-**Bereich 1 / Idle:** Der "Auflade Helfer" ist nicht aktiv. Der DPL verwendet seine konfigurierten Werte.<br>
-**Bereich 2 / Erhöhe-Schwellwerte:** Der "Auflade Helfer" erhöht täglich schrittweise die Start/Stop-Schwellwerte (Prozent oder Spannung), sodass die Batterie auf einen höheren Wert aufgeladen wird.<br>
-**Bereich 3 / Reduziere-Leistungslimit:** Der "Auflade Helfer" verringert täglich schrittweise die maximale Inverter Leistung, sodass mehr Energie in der  Batterie landet. Die Start/Stop-Schwellwerte behalten den Ziel-Wert von Bereich 2.<br>
-**Bereich 4 / Halte die Ziel-Werte:** Der "Auflade Helfer" behält die Ziel-Werte von Bereich 2 und 3.<br>
+**Bereich-1 / Idle Zeitdauer**<br>
+Der "Auflade Helfer" ist nicht aktiv. Der DPL verwendet seine konfigurierten Werte.<br>
+**Bereich-2 / Erhöhe-Schwellwerte Zeitdauer**<br>
+Der "Auflade Helfer" erhöht täglich schrittweise die Batterie Start/Stop-Schwellwerte (Prozent oder Spannung), sodass die Batterie immer höher aufgeladen wird.<br>
+**Bereich-3 / Reduziere-Leistungslimit Zeitdauer**<br>
+Der "Auflade Helfer" verringert täglich schrittweise die maximale Inverter Leistung, sodass mehr Sonnenenergie in der  Batterie fließt. Die Start/Stop-Schwellwerte behalten den Ziel-Wert von Bereich-2.<br>
+**Bereich-4 / Halte Zeitdauer**<br>
+Der "Auflade Helfer" behält die Ziel-Werte von Bereich-2 und Bereich-3.<br>
 
-* Von der Batterie benutzen wir die Zeitinformation, wann die Batterie zuletzt 100% SoC hatte.
-* Vom DPL verwenden wir die beiden Start/Stop-Schwellenwerte und die Maximale Gesamtausgangsleistung als Anfangs-Werte.
-* Im „Recharge Helper“ definieren wir zusätzlich noch Start/Stop-Schwellenwerte und eine Maximale Gesamtausgangsleistung als Ziel-Werte.
-* Und dann werden zuerst die Schwellenwerte täglich um 12:00 Uhr prozentual vom Anfangs-Wert auf den Ziel-Wert angehoben.
-* Nachdem die Ziel-Werte bei den Schwellen erreicht wurden wird die Maximale Gesamtausgangsleistung täglich um 12:00 abgesenkt.
-* Nachdem auch die Maximale Gesamtausgangsleistung auf den Ziel-Wert abgesenkt wurde sind alle drei Ziel-Werte erreicht und bleiben in diesem Zustand.
-* Auf diese Weise durchlaufen wir 4 unterschiedliche konfigurierbare Stufen.
-* Wenn zu irgendeinem Zeitpunkt, die Batterie wieder 100% SoC erreicht, startet der Zyklus wieder vom Anfang (Idle).
+Wenn zu irgendeinem Zeitpunkt, die Batterie wieder 100% SoC erreicht, startet der Zyklus wieder vom Bereich-1. Als Start-Werte werden die konfigurierten DPL Werte verwendet und die Ziel-Werte werden im "Auflade Helfer" konfiguriert.<br>
 <br>
-<img width="500" height="260" alt="grafik" src="https://github.com/user-attachments/assets/c67032fe-f756-429f-95fa-c22856eb5538" />
+Eine grafische Darstellung des Verlaufs:<br>
+<br>
+<img width="600" height="310" alt="grafik" src="https://github.com/user-attachments/assets/c67032fe-f756-429f-95fa-c22856eb5538" />
 <br>
 
 ***
