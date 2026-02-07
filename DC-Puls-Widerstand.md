@@ -22,3 +22,5 @@ Sind die Bedingungen nicht erfüllt, dann ist eine Berechnung nicht möglich.
 
 ***
 ### Information
+Informationen bekommt man über Info -> Battery Guard
+
