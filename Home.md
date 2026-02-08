@@ -3,6 +3,7 @@
 Die Hintergründe warum es diesen Fork gibt:
 * Mit diesem Fork will ich Pre-Tests ermöglichen.
 * Ich habe nicht vor eine OpenDTU-OnBattery Release zu erstellen.
+* Meine Test-Hardware ist sehr eingeschränkt und darum benötige ich freiwillige Tester.
 * Nach wie vor werde ich versuchen alle vorteilhaften Erweiterungen in das Upstream-Projekt zu bringen. 
  
 Deshalb stelle ich hier, aufbauend auf die aktuelle Version: [2025.10.11](https://github.com/hoylabs/OpenDTU-OnBattery/releases/tag/2025.10.11), einige zusätzliche Funktionen zum Testen bereit.<br>
@@ -20,8 +21,8 @@ nach den Build Artifacts suchen.<br>
 <img width="550" height="350" alt="grafik" src="https://github.com/user-attachments/assets/a511fbb9-5722-44c7-888f-cd7c2294ebe7" />
 <br>
 **Achtung!**<br>
-Das deinstallieren der Testversion und zurück Release solle problemlos klappen.
-Ich würde aber trotzdem sicherheitshalber empfehlen vor dem installieren der Testversion die "config.json" und die "pin_mapping.json" zu sichern.
+Das deinstallieren der Test-Version und zurückspringen auf die Release-Version solle problemlos klappen.
+Ich würde aber trotzdem empfehlen vor dem installieren der Testversion die "config.json" und die "pin_mapping.json" zu sichern.
 
 
 
