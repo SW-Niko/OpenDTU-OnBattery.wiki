@@ -5,20 +5,23 @@ Die Hintergründe warum es diesen Fork gibt:
 * Ich habe nicht vor eine OpenDTU-OnBattery Release zu erstellen.
 * Nach wie vor werde ich versuchen alle vorteilhaften Erweiterungen in das Upstream-Projekt zu bringen. 
  
-Deshalb stelle ich hier, aufbauend auf die aktuelle Version: [2025.10.11](https://github.com/hoylabs/OpenDTU-OnBattery/releases/tag/2025.10.11), einige zusätzliche Funktionen zum testen bereit.<br>
+Deshalb stelle ich hier, aufbauend auf die aktuelle Version: [2025.10.11](https://github.com/hoylabs/OpenDTU-OnBattery/releases/tag/2025.10.11), einige zusätzliche Funktionen zum Testen bereit.<br>
 Eine kurze Beschreibung der zusätzlichen Funktionen inklusive Konfiguration und weiteren Informationen findet man hier in diesem Wiki.
 
 Verständliche Beschreibungen zu erstellen ist nicht wirklich mein Ding, und deshalb ist das Wiki für jeden editierbar. Ich hoffe, das der eine oder der andere auch davon Gebrauch macht.
 
 
 ***
-### Testversion
+### Testversion "Battery Guard"
 
-Aber Testversionen sind verfügbar.
-Um den Battery Guard zu testen bitte in diesem Pull-Request: [#7](https://github.com/SW-Niko/OpenDTU-OnBattery/pull/7#issue-3877272017)
+Um den "Battery Guard" zu testen bitte in diesem Pull-Request: [#7](https://github.com/SW-Niko/OpenDTU-OnBattery/pull/7#issue-3877272017)
 nach den Build Artifacts suchen.<br>
 <br>
 <img width="550" height="350" alt="grafik" src="https://github.com/user-attachments/assets/a511fbb9-5722-44c7-888f-cd7c2294ebe7" />
+<br>
+**Achtung!**<br>
+Das deinstallieren der Testversion und zurück Release solle problemlos klappen.
+Ich würde aber trotzdem sicherheitshalber empfehlen vor dem installieren der Testversion die "config.json" und die "pin_mapping.json" zu sichern.
 
 
 
