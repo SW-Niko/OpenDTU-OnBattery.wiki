@@ -32,10 +32,10 @@ Informationen bekommt man über Info -> Battery Guard.<br>
 <br>
 <br>
 **Status:** „Stop-Spannungs Limiter“ aktiviert oder nicht aktiviert.<br>
-**Zustand:** Zeigt an in welchen Zustand sich der „Stop-Spannungs Limiter“ befindet.<br>
+**Zustand:** Zeigt an, in welchen Zustand sich der „Stop-Spannungs Limiter“ befindet.<br>
 **Momentanes Leistungslimit:** Das aktuelle Leistungslimit für alle Batterie-Versorgten-Inverter. „---“ zeigt an das der DPL mit seinem normalen Wert arbeitet.<br>
-**Qualität der Regelung:** Zeigt an ob die Regelschleife stabil ist. Es gibt 4 Stufen: Excellent, G....<br>
-**Zeit im Limitbereich:** Zeitbereich in dem der Limiter aktiv ist oder war.<br>
+**Qualität der Regelung:** Zeigt an, ob die Limiter-Regelschleife stabil ist. Es gibt 5 Stufen: "No Data", "Excellent", "Good", "Bad" und "Very bad". Wenn permanent die beiden letzten Werte angezeigt werden, dann ist es besser den Limiter zu deaktivieren.<br>
+**Zeit im Limitbereich:** Start- und Stop-Zeitpunkt des Limiters in dem der Limiter aktiv war oder noch .<br>
 **Last stop time:** Zeitpunkt der Inverter Abschaltung.<br>
 **Last stop reason:** Mechanismus der Abschaltung. Dort sollte immer "Stopped by voltage limiter" stehen. Aber es gibt einen 2 Minuten Fallback, der eingreift, wenn der Limiter es nicht rechtzeitig schafft die Leistung zu reduzieren. Dann wird "xx" angezeigt.
 
