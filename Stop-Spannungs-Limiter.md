@@ -36,3 +36,6 @@ Informationen bekommt man über Info -> Battery Guard.<br>
 **Momentanes Leistungslimit:** Das aktuelle Leistungslimit für alle Batterie-Versorgten-Inverter. „---“ zeigt an das der DPL mit seinem normalen Wert arbeitet.<br>
 **Qualität der Regelung:** Zeigt an ob die Regelschleife stabil ist. Es gibt 4 Stufen: Excellent, G....<br>
 **Zeit im Limitbereich:** Zeitbereich in dem der Limiter aktiv ist oder war.<br>
+**Last stop time:** Zeitpunkt der Inverter Abschaltung.<br>
+**Last stop reason:** Mechanismus der Abschaltung. Dort sollte immer "Stopped by voltage limiter" stehen. Aber es gibt einen 2 Minuten Fallback, der eingreift, wenn der Limiter es nicht rechtzeitig schafft die Leistung zu reduzieren. Dann wird "xx" angezeigt.
+
