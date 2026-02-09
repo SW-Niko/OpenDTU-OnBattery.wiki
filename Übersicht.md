@@ -1,11 +1,18 @@
 ***
-### Problem
-Bei den Schwellwerten kann muss man sich entscheiden ob man SoC oder Spannung verwendet. Allerdings haben beide Optionen Nachteile.
+### Kern-Problem
+Bei den Schwellwerten muss man sich entscheiden, ob man SoC oder Spannung verwendet. Allerdings haben beide Optionen spezifische Nachteile.
 
 **SoC - Problem**<br>
-Der von den BMS berechnete SoC-Wert driftet mit der Zeit vom realen Wert weg. Mit der Zeit wird der Unterschied immer größer und das verursacht Fehler bei allen Vergleichen mit irgendwelchen SoC-Schwellwerten.<br>
+Der vom BMS berechnete SoC-Wert driftet vom realen Wert weg. Mit der Zeit wird der Unterschied immer größer und das verursacht Fehler bei allen Vergleichen mit irgendwelchen SoC-Schwellwerten. Im schlimmsten Fall wird der Inverter nicht abgeschaltet, was zur Folge hat, das die Notabschaltung des BMS eingreift und die Batterie abschaltet.<br>
+Das Driften kann verhindert werden, wenn der SoC in regelmäßigen Abständen kalibriert wird. Und das funktioniert über eine Vollladung der Batterie auf 100% SoC. <br>
+<br>
+**Spannung - Problem**<br>
+Die Spannung der Batterie wird stark vom Innenwiderstand und von der Entnahmeleistung oder Ladeleistung beeinflusst. Und das verursacht Fehler bei allen Vergleichen mit irgendwelchen Spannungs-Schwellwerten.<br>
+Auch das kann verhindert werden, wenn für die Vergleiche die Leerlaufspannung der Batterie verwendet wird.<br>
+<br>
+Und jetzt kommt der "Battery Guard" ins Spiel, weil er für beide Probleme eine Lösung anbietet.
+<br>
 
-s
 ***
 ### Merkmale
 Der "Battery Guard" überwacht und unterstützt die Batterie mit mehreren optional aktivierbaren Funktionen:
