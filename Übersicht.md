@@ -7,10 +7,10 @@ Der vom BMS berechnete SoC-Wert driftet vom realen Wert weg. Mit der Zeit wird d
 Das Driften kann verhindert werden, wenn der SoC in regelmäßigen Abständen kalibriert wird. Und das funktioniert über eine Vollladung der Batterie auf 100% SoC. <br>
 <br>
 **Spannung - Problem**<br>
-Die Spannung der Batterie wird stark vom Innenwiderstand und von der Entnahmeleistung oder Ladeleistung beeinflusst. Und das verursacht Fehler bei allen Vergleichen mit irgendwelchen Spannungs-Schwellwerten.<br>
-Auch das kann verhindert werden, wenn für die Vergleiche die Leerlaufspannung der Batterie verwendet wird.<br>
+Die Ausgangsspannung der Batterie wird stark vom Innenwiderstand und von der Entnahmeleistung oder Ladeleistung beeinflusst. Und das verursacht Fehler bei allen Vergleichen mit irgendwelchen Spannungs-Schwellwerten.<br>
+Auch das kann verhindert werden, wenn für die Vergleiche die Leerlaufspannung der Batterie verwendet wird. Und die Leerlaufspannung kann man berechnen.<br>
 <br>
-Und jetzt kommt der "Battery Guard" ins Spiel, weil er für beide Probleme eine Lösung anbietet.
+Jetzt kommt der "Battery Guard" ins Spiel, weil er für beide Probleme eine Lösung anbietet.
 <br>
 
 ***
