@@ -16,14 +16,19 @@ Ich hoffe... dass einige diese Möglichkeit benutzen werden. 🤗
 ***
 ### Testversion "Battery Guard"
 
-Um den "Battery Guard" zu testen bitte in diesem Pull-Request: [#7](https://github.com/SW-Niko/OpenDTU-OnBattery/pull/7#issue-3877272017)
-nach den Build Artifacts suchen.<br>
+Um den "Battery Guard" zu testen bitte:
+* In diesem Pull-Request: [#7](https://github.com/SW-Niko/OpenDTU-OnBattery/pull/7#issue-3877272017) nach den Build Artifacts suchen.
+* Passendes Zip herunterladen und entpacken.
+* Über die WebUI die Test-Version installieren<br>
+
+Achtung: Das Zurückspringen auf die Release-Version solle problemlos klappen.<br>
+Ich würde aber trotzdem empfehlen, vor dem installieren der Testversion, die "config.json" und die "pin_mapping.json" zu sichern.
+<br>
+<br>
 <br>
 <img width="550" height="350" alt="grafik" src="https://github.com/user-attachments/assets/a511fbb9-5722-44c7-888f-cd7c2294ebe7" />
 <br>
-**Achtung!**<br>
-Das deinstallieren der Test-Version und zurückspringen auf die Release-Version solle problemlos klappen.
-Ich würde aber trotzdem empfehlen vor dem installieren der Testversion die "config.json" und die "pin_mapping.json" zu sichern.
+
 
 
 
