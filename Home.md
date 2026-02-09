@@ -10,7 +10,7 @@ Deshalb stelle ich hier, aufbauend auf die aktuelle Version: [2025.10.11](https:
 Eine kurze Beschreibung der zusätzlichen Funktionen, inklusive Konfiguration und weiteren Informationen, findet man hier in diesem Wiki.
 
 Verständliche Beschreibungen zu erstellen ist nicht wirklich mein Ding, und deshalb ist das Wiki für jeden editierbar.<br>
-Ich hoffe, dass einige diese Möglichkeit benutzen werden. 🤗 
+Ich hoffe... dass einige diese Möglichkeit benutzen werden. 🤗 
 
 
 ***
