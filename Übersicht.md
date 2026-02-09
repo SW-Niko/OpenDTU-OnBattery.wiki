@@ -1,4 +1,12 @@
 ***
+### Problem
+Bei den Schwellwerten kann muss man sich entscheiden ob man SoC oder Spannung verwendet. Allerdings haben beide Optionen Nachteile.
+
+**SoC - Problem**<br>
+Der von den BMS berechnete SoC-Wert driftet mit der Zeit vom realen Wert weg. Mit der Zeit wird der Unterschied immer größer und das verursacht Fehler bei allen Vergleichen mit irgendwelchen SoC-Schwellwerten.<br>
+
+s
+***
 ### Merkmale
 Der "Battery Guard" überwacht und unterstützt die Batterie mit mehreren optional aktivierbaren Funktionen:
 
