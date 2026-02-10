@@ -34,7 +34,7 @@ Konfiguriert wird die "Batteriestrom-Kompensation" über Einstellungen -> Batter
 <img width="600" height="240" alt="grafik" src="https://github.com/user-attachments/assets/bbc54cfe-a665-489b-a489-6e1a4003ddbc" />
 <br>
 <br>
-**Aktiviere Batteriestrom-Kompensation:** Aktivieren/Deaktivieren des „Batteriestrom-Kompensation“. Das Aktivieren der Batteriestrom-Kompensation deaktiviert automatisch die DPL-Lastkompensation.<br>
+**Aktiviere Batteriestrom-Kompensation:** Aktivieren/Deaktivieren der „Batteriestrom-Kompensation“. Das Aktivieren der "Batteriestrom-Kompensation" deaktiviert automatisch die DPL-Lastkompensation.<br>
 **Aktiviere Stop-Spannungs Limiter:** Der Limiter kann optinal aktiviert werden. Ein ausführliche Beschreibung ist unter "Stop-Spannungs Limiter" zu finden.<br>
 **DC-Puls Widerstand:** Der DC-Puls Widerstand wird automatisch ermittelt, was allerdings einige Zeit in Anspruch nimmt. Falls der Wert im Datenblatt der Batterie angegeben oder bekannt ist, dann kann er hier als "Start-Wert" hinterlegt werden. <br>
 **DPL Start-Schwellwert:** Anzeige des im DPL konfigurierten Wertes. Wert ändern ist hier nicht möglich.<br> 
