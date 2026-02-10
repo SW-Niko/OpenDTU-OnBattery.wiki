@@ -15,6 +15,9 @@ Damit eine automatische Berechnung möglich ist müssen folgende Bedingungen von
 
 Ist eine der Bedingungen nicht erfüllt, dann ist eine automatische Berechnung nicht möglich. Ist eine Berechnung möglich, dann wird der Wert auch im Laufzeitdaten File gespeichert und steht nach einem Systemstart sofort zur Verfügung.
 
+Vorneweg muss ich nochmal deutlich darauf hinweisen, dass der Innenwiderstand einer LiFePo4 Batterie etwas komplex ist. Neben Faktoren wie Temperatur, Ladezustand, Lastwechsel, Chemie usw. gibt es eine sehr starke Zeitabhängigkeit. Es ist völlig normal das der DC-Puls Widerstand sich verändert.
+An meiner Batterie sehe ich das am Besten am Ladezustand. Bei kleinen SoC Werten bekomme ich ~15mOhm angezeigt und bei hohen SoC Werten ~12mOhm.
+
 ***
 ### Konfiguration
 Konfiguriert wird der "DC-Pulse Widerstand" über Einstellungen -> Battery Guard 
