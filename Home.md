@@ -23,13 +23,12 @@ Um den "Battery Guard" zu testen bitte:
 * Das Wiki zum "Battery Guard" lesen.
 * Das Wiki zu "Weitere Funktionen" lesen. Auch diese Funktionen sind in der Testversion enthalten.
 <br>
-<br>
 Achtung: Das Zurückspringen auf die Release-Version solle problemlos klappen.<br>
 Ich würde aber trotzdem empfehlen, vor dem installieren der Testversion, die "config.json" und die "pin_mapping.json" zu sichern.
 <br>
 <br>
-<br>
-<img width="550" height="350" alt="grafik" src="https://github.com/user-attachments/assets/a511fbb9-5722-44c7-888f-cd7c2294ebe7" />
+So sollten die Build Artifacts aussehen ...<br>
+<img width="400" height="250" alt="grafik" src="https://github.com/user-attachments/assets/a511fbb9-5722-44c7-888f-cd7c2294ebe7" />
 <br>
 
 
