@@ -1,11 +1,11 @@
 ***
 ### Problem
-Ein kurzzeitiges Unterschreiten der unteren Leistungsgrenze des Inverters führt dazu das der Inverter in den Standby versetzt wird. Der Inverter wird zwar wieder aus dem Standby geholt, aber das dauert ein paar Sekunden. Das kurzzeitige Unterscheiten kann durch folgende Ereignisse ausgelöst werden:
+Ein kurzzeitiges Unterschreiten der unteren Leistungsgrenze des Inverters führt dazu das der Inverter in den Standby versetzt wird. Der Inverter wird zwar wieder aus dem Standby geholt, aber das dauert ein paar Sekunden. Das kurzzeitige Unterscheiten kann z.B. durch folgende Ereignisse ausgelöst werden:
 * Integrationszeit des Powermeters zu kurz.
-* Inverter liefert falsche AC Power Werte
+* Inverter liefert falsche oder ungenaue AC Power Werte
 * Abschaltung von Verbrauchern mit hoher Leistung
 * Zwei oder mehr Inverter in Kombination mit dynamischen Lasten
-* Die Messwerterfassung von Inverter und Powermeter sind nicht synchronisiert.
+* Die Messwerterfassung von Inverter und Powermeter sind nicht synchron.
 
 ***
 ### Beschreibung
