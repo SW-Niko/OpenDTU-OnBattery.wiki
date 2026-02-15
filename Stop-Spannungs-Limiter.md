@@ -23,7 +23,7 @@ Konfiguriert wird der „Stop-Spannungs Limiter“ über Einstellungen -> Batter
 <img width="600" height="240" alt="grafik" src="https://github.com/user-attachments/assets/bbc54cfe-a665-489b-a489-6e1a4003ddbc" />
 <br>
 <br>
-**Aktiviere Stop-Spannungs Limiter:** Aktiviert oder Deaktiviert den "Stop-Spannungs Limiter".<br>
+**Aktiviere Stop-Spannungs Limiter:** Aktiviert oder Deaktiviert den "Stop-Spannungs Limiter". Es wird die Spannungs Stop-Schwelle verwendet. Die SoC Stop-Schwelle wird nicht mehr beachtet.<br>
 <br>
 
 ***
