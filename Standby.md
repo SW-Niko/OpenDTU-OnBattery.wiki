@@ -1,9 +1,18 @@
+***
+### Problem
+Ein kurzzeitiges Unterschreiten der unteren Leistungsgrenze des Inverters führt dazu das der Inverter in den Standby versetzt wird. Der Inverter wird zwar wieder aus dem Standby geholt, aber das dauert ein paar Sekunden. Das kurzzeitige Unterscheiten kann durch folgende Ereignisse ausgelöst werden:
+* Integrationszeit des Powermeters zu kurz.
+* Inverter liefert falsche AC Power Werte
+* Abschaltung von Verbrauchern mit hoher Leistung
+* Zwei oder mehr Inverter in Kombination mit dynamischen Lasten
+* Die Messwerterfassung von Inverter und Powermeter sind nicht synchronisiert.
 
 ***
 ### Beschreibung
 Mit "Standby erlauben" wird das Verhalten des Inverters festgelegt, wenn der Energiebedarf unter die untere Leistungsgrenze des Inverters fällt.
 Ist Standby erlaubt, dann wird der Inverter in den Standby versetzt. Ist Standby **nicht** erlaubt, dann wird der Inverter auf die untere Leistungsgrenze gesetzt.<br>
-Diese Option gibt es schon länger für Solar-Betriebene-Inverter und für Smart-Battery-Betriebene-Inverter und **jetzt** auch für Batterie-Betriebene-Inverter.
+<br>
+Diese Option gibt es schon länger für Solar-Betriebene-Inverter und für Smart-Battery-Betriebene-Inverter und **jetzt auch für Batterie-Betriebene-Inverter.**
 
 ***
 ### Konfiguration
