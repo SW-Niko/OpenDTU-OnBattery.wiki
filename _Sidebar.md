@@ -13,5 +13,5 @@
 ## Weitere Funktionen
 
 * [[Laufzeitdaten|Runtime File]]
-* [[Standby|Standby]]
+* [[Standby (Stromquelle: Batterie)|Standby]]
 * [[100% SoC Zeitpunkt|100% SoC Zeitpunkt]]
