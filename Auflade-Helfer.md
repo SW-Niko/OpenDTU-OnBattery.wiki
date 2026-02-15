@@ -1,25 +1,28 @@
 
 ***
 ### Funktionsweise
-Der „Auflade Helfer“ unterstützt die Batterie mit folgenden Funktionen:
-* Kalibrieren des SoC, indem die Batterie in definierbaren Zeitabständen auf 100% SoC aufgeladen wird.
+Der „Auflade Helfer“ bietet folgenden Funktionen:
+* Kalibrieren des SoC, indem der Batterie geholfen wird, in definierbaren Zeitabständen, 100% SoC zu erreichen.
 * Verhindert das die Batterie bei reduzierter Sonnenenergie (Winter), die meiste Zeit in der Nähe der Stop-Schwelle festhängt.
 
 Es handelt sich dabei strenggenommen um eine Art indirekter Unterstützung, weil die Batterie nicht aktiv z.B. über einen AC-Charger geladen wird. Sondern eher passiv, weil die verfügbare Sonnenenergie verstärkt in die Batterie geleitet wird. Bei entsprechender Konfigurierung kann man z.B erreichen, das der „Auflade Helfer“ im Sommer gar nicht eingreift und im Winter alle 4 Wochen die Batterie auf 100% SoC auflädt.
 <br>
 <br>
-Um dies zu erreichen, arbeitet der „Auflade Helfer“ mit vier verschiedenen Bereichen, die zeitlich hintereinander durchlaufen werden. Er berechnet dabei neue Werte von den Batterie Start/Stop-Schwellwerten und der maximalen Inverter Leistung.
+Um dies zu erreichen, arbeitet der „Auflade Helfer“ mit vier verschiedenen Bereichen, die zeitlich hintereinander durchlaufen werden. In zwei Bereichen werden täglich um 12:00 Uhr neue Werte für den Batterie Start/Stop-Schwellwerten und für die maximale Inverter Leistung berechnet.
 
 **Bereich-1 / Idle Zeitdauer**<br>
-Der "Auflade Helfer" ist nicht aktiv. Der DPL verwendet seine konfigurierten Werte.<br>
+Der "Auflade Helfer" ist nicht aktiv. Der DPL verwendet seine eigenen Werte.<br>
+<br>
 **Bereich-2 / Erhöhe-Schwellwerte Zeitdauer**<br>
 Der "Auflade Helfer" erhöht täglich schrittweise die Batterie Start/Stop-Schwellwerte (Prozent oder Spannung), sodass die Batterie immer höher aufgeladen wird.<br>
+<br>
 **Bereich-3 / Reduziere-Leistungslimit Zeitdauer**<br>
 Der "Auflade Helfer" verringert täglich schrittweise die maximale Inverter Leistung, sodass mehr Sonnenenergie in der  Batterie fließt. Die letzten Start/Stop-Schwellwerte von Bereich-2 bleiben erhalten.<br>
+<br>
 **Bereich-4 / Halte Zeitdauer**<br>
 Der "Auflade Helfer" behält die Ziel-Werte von Bereich-2 und Bereich-3.<br>
 
-Wenn zu irgendeinem Zeitpunkt, die Batterie wieder 100% SoC erreicht, startet der Zyklus wieder vom Bereich-1. Als Start-Werte werden die konfigurierten DPL Werte verwendet, als Ziel-Werte werden die im "Auflade Helfer" konfigurierten Werte verwendet.<br>
+Wenn zu irgendeinem Zeitpunkt, die Batterie wieder 100% SoC erreicht, startet der Zyklus wieder vom Bereich-1. Als Start-Werte werden die im DPL konfigurierten Werte verwendet, als Ziel-Werte werden die im "Auflade Helfer" konfigurierten Werte verwendet.<br>
 <br>
 Eine grafische Darstellung des Verlaufs:<br>
 <br>
@@ -28,12 +31,13 @@ Eine grafische Darstellung des Verlaufs:<br>
 
 ***
 ### Konfiguration
-Konfiguriert wird der „Auflade Helfer“ über Einstellungen -> Battery Guard.<br>
+Konfiguriert wird der „Auflade Helfer“ über Einstellungen -> Battery Guard -> Abschnitt: Auflade Helfer.<br>
 <br>
 <img width="500" height="350" alt="grafik" src="https://github.com/user-attachments/assets/a8c4a8aa-8add-44b9-b734-5c8b78d8c2c7" />
 <br>
 
-**Aktiviere Auflade Helfer:** Aktivieren/Deaktivieren des „Auflade Helfers“<br>
+
+**Aktiviere Auflade Helfer:** Aktivieren/Deaktivieren des „Auflade Helfers“.<br>
 **Deaktiviere Überschüssige Solarenergie:** Funktionen wie Full Solar-Passthrough werden automatisch deaktiviert, wenn die Idle Zeitdauer überschritten wird. Dadurch landet mehr Sonnenenergie in der Batterie und sie wird schneller wieder aufgeladen.<br>
 **Verwende Spannungs-Schwellwerte:** Umschalten der Schwellwerte von SoC auf Spannung. Die DPL Start/Stop-Schwellenwerte und die „Recharge Helper“ Ziel-Start/Stop-Schwellenwerte müssen identische physikalische Größen verwenden. Entweder alle in SoC oder alle in Spannung.<br>
 **Idle Zeitdauer:** Definiert wie viele Tage der „Auflade Helfer“ im Idle Zustand bleibt. In dieser Zeitdauer ist der "Auflade Helfer" passiv. Der DPL arbeitet ganz normal mit seinen Werten. Mit 0 kann man Idle Zeitdauer überspringen.<br>
@@ -73,29 +77,8 @@ Um weitere Informationen zu erhalten kann man den Batterie Logging Level auf Deb
 
 [18:13:32.021] D (721220) battery: [Guard]<br> 
 [18:13:32.021] D (721220) battery: [Guard] ------------- Battery Guard Report (every minute) -------------<br>
-[18:13:32.021] D (721221) battery: [Guard] <br>
-[18:13:32.021] D (721221) battery: [Guard] Quality of the battery data: Sufficient<br>
-[18:13:32.021] D (721221) battery: [Guard] Voltage resolution: 1mV, Current resolution: 1mA<br>
-[18:13:32.073] D (721221) battery: [Guard] Measurement period: 1001ms, V-I time stamp delay: 0ms<br>
-[18:13:32.073] D (721221) battery: [Guard] <br>
-[18:13:32.073] D (721221) battery: [Guard] Voltage Drop Compensation: Enabled<br>
-[18:13:32.073] D (721221) battery: [Guard] State: Active<br>
-[18:13:32.073] D (721221) battery: [Guard] Open circuit voltage: 26.045V, Actual battery voltage: 26.044V<br>
-[18:13:32.073] D (721221) battery: [Guard] Resistance in use: 14.4mOhm [Calculated: 14.4mOhm, Configured: 14.0mOhm]<br>
-[18:13:32.073] D (721221) battery: [Guard] Resistance calc.: 14.4mOhm_avg [Min: 14.4mOhm, Max: 14.4mOhm, Amount: 10]<br>
-[18:13:32.073] D (721221) battery: [Guard] Resistance calculation state: Start data available<br>
-[18:13:32.282] D (721222) battery: [Guard] <br>
-[18:13:32.282] D (721222) battery: [Guard] Stop-Voltage Limiter: Enabled<br>
-[18:13:32.282] D (721222) battery: [Guard] State: Idle<br>
-[18:13:32.282] D (721222) battery: [Guard] Limiting active: No<br>
-[18:13:32.282] D (721222) battery: [Guard] Inside limiting area: No<br>
-[18:13:32.282] D (721222) battery: [Guard] Actual limit: 150W [22W-150W]<br>
-[18:13:32.282] D (721222) battery: [Guard] Regulation quality: No data<br>
-[18:13:32.282] D (721222) battery: [Guard] Regulation quality counter: 0.00 avg [Max: 0, Amount: 0]<br>
-[18:13:32.282] D (721222) battery: [Guard] Safety counter: 0, Use lower power limit: 0<br>
-[18:13:32.282] D (721222) battery: [Guard] Last active time: No data<br>
-[18:13:32.333] D (721222) battery: [Guard] Target voltage range: 25.400V - 25.400V<br>
-[18:13:32.333] D (721222) battery: [Guard] Delta to target voltage: 0mV_avg [Min: 0mV, Max: 0mV, Amount: 0]<br>
+...<br>
+...<br>
 [18:13:32.333] D (721222) battery: [Guard] <br>
 [18:13:32.333] D (721222) battery: [Guard] Recharge Helper: Enabled<br>
 [18:13:32.333] D (721222) battery: [Guard] State: Idle<br>
