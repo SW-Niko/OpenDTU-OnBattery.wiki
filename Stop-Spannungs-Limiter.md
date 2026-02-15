@@ -47,17 +47,8 @@ Um weitere Informationen zu erhalten kann man den Batterie Logging Level auf Deb
 [18:13:32.021] D (721220) battery: [Guard]<br> 
 [18:13:32.021] D (721220) battery: [Guard] ------------- Battery Guard Report (every minute) -------------<br>
 [18:13:32.021] D (721221) battery: [Guard] <br>
-[18:13:32.021] D (721221) battery: [Guard] Quality of the battery data: Sufficient<br>
-[18:13:32.021] D (721221) battery: [Guard] Voltage resolution: 1mV, Current resolution: 1mA<br>
-[18:13:32.073] D (721221) battery: [Guard] Measurement period: 1001ms, V-I time stamp delay: 0ms<br>
-[18:13:32.073] D (721221) battery: [Guard] <br>
-[18:13:32.073] D (721221) battery: [Guard] Voltage Drop Compensation: Enabled<br>
-[18:13:32.073] D (721221) battery: [Guard] State: Active<br>
-[18:13:32.073] D (721221) battery: [Guard] Open circuit voltage: 26.045V, Actual battery voltage: 26.044V<br>
-[18:13:32.073] D (721221) battery: [Guard] Resistance in use: 14.4mOhm [Calculated: 14.4mOhm, Configured: 14.0mOhm]<br>
-[18:13:32.073] D (721221) battery: [Guard] Resistance calc.: 14.4mOhm_avg [Min: 14.4mOhm, Max: 14.4mOhm, Amount: 10]<br>
-[18:13:32.073] D (721221) battery: [Guard] Resistance calculation state: Start data available<br>
-[18:13:32.282] D (721222) battery: [Guard] <br>
+...<br>
+...<br>
 [18:13:32.282] D (721222) battery: [Guard] Stop-Voltage Limiter: Enabled<br>
 [18:13:32.282] D (721222) battery: [Guard] State: Idle<br>
 [18:13:32.282] D (721222) battery: [Guard] Limiting active: No<br>
@@ -70,16 +61,7 @@ Um weitere Informationen zu erhalten kann man den Batterie Logging Level auf Deb
 [18:13:32.333] D (721222) battery: [Guard] Target voltage range: 25.400V - 25.400V<br>
 [18:13:32.333] D (721222) battery: [Guard] Delta to target voltage: 0mV_avg [Min: 0mV, Max: 0mV, Amount: 0]<br>
 [18:13:32.333] D (721222) battery: [Guard] <br>
-[18:13:32.333] D (721222) battery: [Guard] Recharge Helper: Enabled<br>
-[18:13:32.333] D (721222) battery: [Guard] State: Idle<br>
-[18:13:32.333] D (721222) battery: [Guard] Configuration error: No<br>
-[18:13:32.333] D (721222) battery: [Guard] Using 100% SoC time from: Battery<br>
-[18:13:32.333] D (721222) battery: [Guard] Time since the start of the cycle: 4 days<br>
-[18:13:32.333] D (721222) battery: [Guard] Start day of state 'Increase Thresholds: 6<br>
-[18:13:32.380] D (721222) battery: [Guard] Start day of state 'Decrease Power': 20<br>
-[18:13:32.380] D (721223) battery: [Guard] Start day of state 'Keep Limits': 26<br>
-[18:13:32.380] D (721223) battery: [Guard] Voltage Start Threshold: 0.000V [25.80V-27.00V]<br>
-[18:13:32.380] D (721223) battery: [Guard] Voltage Stop Threshold: 0.000V [25.40V-26.80V]<br>
-[18:13:32.380] D (721223) battery: [Guard] Power Limit: 0W [50W-150W]<br>
+...<br>
+...<br>
 [18:13:32.380] D (721223) battery: [Guard] ---------------------------------------------------------------<br>
 [18:13:32.380] D (721223) battery: [Guard] <br>
