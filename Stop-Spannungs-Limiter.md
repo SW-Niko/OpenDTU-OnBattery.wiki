@@ -5,7 +5,9 @@ Der "Stop-Spannungs Limiter" begrenzt nahe der Batterie-Stopschwelle die maximal
 * Dynamisch: Das Limit folgt der Batteriespannung. Je näher man der  Batterie-Stopschwelle kommt desto kleiner wird die entnehmbare Leistung.
 * Vorausschauend: Es werden nur Leistungen zugelassen, die nicht zu einer Unterschreitung des Batterie-Stop-Schwellenwertes führen würden.
 
-Erst wenn die Inverter Leistung bis zum minimalen Leistungslimit reduziert wurde und der Batterie-Stop-Schwellenwert unterschritten ist, wird die Energieentnahme aus der Batterie gestoppt.
+Erst wenn die Inverter Leistung bis zum minimalen Leistungslimit reduziert wurde und der Batterie-Stop-Schwellenwert unterschritten ist, wird die Energieentnahme aus der Batterie gestoppt.<br>
+<br>
+**Achtung:** Wenn der "Stop-Spannungs Limiter" aktiviert ist, dann wird auch die DPL Spannungs Stop-Schwelle verwendet. Die DPL SoC Stop-Schwelle ist deaktiviert.
 
 Der Limiter Ansatz bietet noch weitere Vorteile:
 
