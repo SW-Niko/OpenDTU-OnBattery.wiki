@@ -51,11 +51,10 @@ Konfiguriert wird der „Auflade Helfer“ über Einstellungen -> Battery Guard 
 ***
 ### Hinweise
 
-* Der „Auflade Helfer“ überprüft den logischen Zusammenhang der Schwellenwerte und des Leistungslimits. Bei einem Fehler geht der Zustand auf Error.
-* Einige Batterien liefern nativ keine Zeitinformation, wann zuletzt 100% SoC erreicht wurden. Um diesen Mangel zu beheben, wurden alle Batterie Provider mit einer allgemeinen Erkennung ausgestattet. Werden 100% SoC erreicht, dann wird die Zeit festgehalten und persistent im Runtime-File gespeichert. Falls beim Start des „Recharge Helpers“ kein gültiger Wert verfügbar ist, wird als Fallback die aktuelle Systemzeit verwendet.
-* In der Hold Zeitdauer verwendet der DPL alle drei Ziel-Werte.
-* Bei gemischten Systemen (Solar, Batterie, Smart-Batterie) gilt das Ziel-Leistungslimit nur für Batterie-Versorgte-Inverter. Alle anderen Inverter arbeiten mit dem im DPL konfiguriertem Wert.
-* Wenn der „Auflade Helfer“ mit SoC Werten arbeitet, dann kann der "Low-Voltage Limiter" nicht verwendet werden.
+* Der „Auflade Helfer“ überprüft den logischen Zusammenhang der Schwellenwerte und des Leistungslimits. Bei einem Konfigurationsfehler geht der Zustand das "Auflade Helfers" auf Error.
+* Falls beim Start des „Recharge Helpers“ kein gültiger 100% SoC Zeitpunkt bekannt ist, wird als Fallback die aktuelle Systemzeit verwendet.
+* Das Ziel-Leistungslimit gilt nur für Batterie-Versorgte-Inverter. Alle anderen Inverter arbeiten mit dem im DPL konfiguriertem Wert.
+* Wenn der „Auflade Helfer“ auf SoC Werte konfiguriert wird, dann kann der "Low-Voltage Limiter" nicht verwendet werden.
 
 ***
 ### Informationen
@@ -65,7 +64,7 @@ Informationen bekommt man über Info -> Battery Guard
 <br>
 
 **Status:** „Auflade Helfer“ aktiviert oder nicht aktiviert.<br>
-**Zustand:** Off: Nicht aktiviert, Error: Konfigurationsfehler, Startup: „Auflade Helfer“ ist in wenigen Sekunden aktiv, Idle: Idle Zustand, Increase-Thresholds Duration: Erhöhe-Schwellwerte Zeitdauer, Decrease-Power Duration: Reduziere-Leistungslimit Zeitdauer, Hold: Alle Ziel-Werte erreicht.<br>
+**Zustand:** Off = Nicht aktiviert, Error = Konfigurationsfehler, Startup = „Auflade Helfer“ ist in wenigen Sekunden aktiv, Idle = Idle Zustand, Increase-Thresholds Duration = Erhöhe-Schwellwerte Zeitdauer, Decrease-Power Duration = Reduziere-Leistungslimit Zeitdauer, Keep Limits = Alle Ziel-Werte werden gehalten.<br>
 **Tage seit der SoC Kalibrierung:** Wie viele Tage sind seit der letzten Kalibrierung vergangen.<br>
 **Momentaner Start-Schwellenwert:** Zeigt den aktuellen Schwellenwert an. „---“ zeigt an das der DPL mit seinen normalen Wert arbeitet.<br>
 **Momentaner Start-Schwellenwert:** Zeigt den aktuellen Schwellenwert an. „---“ zeigt an das der DPL mit seinen normalen Wert arbeitet.<br>
