@@ -49,6 +49,15 @@ Konfiguriert wird der „Auflade Helfer“ über Einstellungen -> Battery Guard 
 <br>
 
 ***
+### Hinweise
+
+* Der „Auflade Helfer“ überprüft den logischen Zusammenhang der Schwellenwerte und des Leistungslimits. Bei einem Fehler geht der Zustand auf Error.
+* Einige Batterien liefern nativ keine Zeitinformation, wann zuletzt 100% SoC erreicht wurden. Um diesen Mangel zu beheben, wurden alle Batterie Provider mit einer allgemeinen Erkennung ausgestattet. Werden 100% SoC erreicht, dann wird die Zeit festgehalten und persistent im Runtime-File gespeichert. Falls beim Start des „Recharge Helpers“ kein gültiger Wert verfügbar ist, wird als Fallback die aktuelle Systemzeit verwendet.
+* In der Hold Zeitdauer verwendet der DPL alle drei Ziel-Werte.
+* Bei gemischten Systemen (Solar, Batterie, Smart-Batterie) gilt das Ziel-Leistungslimit nur für Batterie-Versorgte-Inverter. Alle anderen Inverter arbeiten mit dem im DPL konfiguriertem Wert.
+* Wenn der „Auflade Helfer“ mit SoC Werten arbeitet, dann kann der "Low-Voltage Limiter" nicht verwendet werden.
+
+***
 ### Informationen
 Informationen bekommt man über Info -> Battery Guard
 <br>
@@ -62,13 +71,6 @@ Informationen bekommt man über Info -> Battery Guard
 **Momentaner Start-Schwellenwert:** Zeigt den aktuellen Schwellenwert an. „---“ zeigt an das der DPL mit seinen normalen Wert arbeitet.<br>
 **Momentanes Leistungs-Limit:** Zeigt das aktuelle Leistungslimit an. „---“ zeigt an das der DPL mit seinen normalen Wert arbeitet.<br>
 
-***
-### Hinweise
-
-* Der „Recharge Helper“ überprüft den logischen Zusammenhang der Schwellenwerte und des Leistungslimits. Bei einem Fehler geht der Zustand auf Error.
-* Einige Batterien liefern nativ keine Zeitinformation, wann zuletzt 100% SoC erreicht wurden. Um diesen Mangel zu beheben, wurden alle Batterie Provider mit einer allgemeinen Erkennung ausgestattet. Werden 100% SoC erreicht, dann wird die Zeit festgehalten und persistent im Runtime-File gespeichert. Falls beim Start des „Recharge Helpers“ kein gültiger Wert verfügbar ist, wird als Fallback die aktuelle Systemzeit verwendet.
-* In der Hold Zeitdauer verwendet der DPL alle drei Ziel-Werte.
-* Bei gemischten Systemen (Solar, Batterie, Smart-Batterie) gilt das Ziel-Leistungslimit nur für batterieversorgte Inverter. Alle anderen Inverter arbeiten mit dem im DPL konfiguriertem Wert.
 
 ***
 ### Logging
