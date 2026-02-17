@@ -11,18 +11,18 @@ Es handelt sich dabei strenggenommen um eine Art indirekter Unterstützung, weil
 Um dies zu erreichen, arbeitet der „Auflade Helfer“ mit vier verschiedenen Bereichen, die zeitlich hintereinander durchlaufen werden. In zwei Bereichen werden täglich um 12:00 Uhr neue Werte für den Batterie Start/Stop-Schwellwerten und für die maximale Inverter Leistung berechnet.
 
 **Bereich-1 / Idle Zeitdauer**<br>
-Der "Auflade Helfer" ist nicht aktiv. Der DPL verwendet seine eigenen Werte.<br>
+Der "Auflade Helfer" ist nicht aktiv. Der DPL verwendet seine eigenen unter DPL konfigurierten Werte.<br>
 <br>
 **Bereich-2 / Erhöhe-Schwellwerte Zeitdauer**<br>
-Der "Auflade Helfer" erhöht täglich schrittweise die Batterie Start/Stop-Schwellwerte (Prozent oder Spannung), sodass die Batterie immer höher aufgeladen wird.<br>
+Der "Auflade Helfer" erhöht täglich schrittweise die Batterie Start/Stop-Schwellwerte (Prozent oder Spannung), sodass die Batterie täglich immer höher aufgeladen wird.<br>
 <br>
 **Bereich-3 / Reduziere-Leistungslimit Zeitdauer**<br>
-Der "Auflade Helfer" verringert täglich schrittweise die maximale Inverter Leistung, sodass mehr Sonnenenergie in der  Batterie fließt. Die letzten Start/Stop-Schwellwerte von Bereich-2 bleiben erhalten.<br>
+Der "Auflade Helfer" verringert täglich schrittweise die maximale Inverter Leistung, sodass ein größerer Anteil der Sonnenenergie in der  Batterie fließt. Die Ziel-Start/Stop-Schwellwerte vonm vorherigen Bereich bleiben erhalten.<br>
 <br>
 **Bereich-4 / Halte Zeitdauer**<br>
-Der "Auflade Helfer" behält die Ziel-Werte von Bereich-2 und Bereich-3.<br>
+Der "Auflade Helfer" behält die Ziel-Werte von den vorherigen Bereichen.<br>
 
-Wenn zu irgendeinem Zeitpunkt, die Batterie wieder 100% SoC erreicht, startet der Zyklus wieder vom Bereich-1. Als Start-Werte werden die im DPL konfigurierten Werte verwendet, als Ziel-Werte werden die im "Auflade Helfer" konfigurierten Werte verwendet.<br>
+Wenn zu irgendeinem Zeitpunkt, die Batterie wieder 100% SoC erreicht, startet der Zyklus wieder vom vorne. Als Start-Werte werden die im DPL konfigurierten Werte verwendet, als Ziel-Werte werden die im "Auflade Helfer" konfigurierten Werte verwendet.<br>
 <br>
 Eine grafische Darstellung des Verlaufs:<br>
 <br>
