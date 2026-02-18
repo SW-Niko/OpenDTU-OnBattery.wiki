@@ -49,3 +49,23 @@ Konfiguriert wird die "Batteriestrom-Kompensation" über Einstellungen -> Batter
 Informationen bekommt man über Info -> Battery Guard<br>
 <br>
 <img width="600" height="150" alt="grafik" src="https://github.com/user-attachments/assets/66b72595-dc47-41c4-a89f-33362f3c9210" />
+<br>
+<br>
+[18:13:32.021] D (721220) battery: [Guard]<br>
+[18:13:32.021] D (721220) battery: [Guard] ------------- Battery Guard Report (every minute) -------------<br>
+[18:13:32.021] D (721221) battery: [Guard]<br>
+[18:13:32.021] D (721221) battery: [Guard] Quality of the battery data: Sufficient<br>
+[18:13:32.021] D (721221) battery: [Guard] Voltage resolution: 1mV, Current resolution: 1mA<br>
+[18:13:32.073] D (721221) battery: [Guard] Measurement period: 1001ms, V-I time stamp delay: 0ms<br>
+[18:13:32.073] D (721221) battery: [Guard]<br>
+[18:13:32.073] D (721221) battery: [Guard] Voltage Drop Compensation: Enabled<br>
+[18:13:32.073] D (721221) battery: [Guard] State: Active<br>
+[18:13:32.073] D (721221) battery: [Guard] Open circuit voltage: 26.045V, Actual battery voltage: 26.044V<br>
+[18:13:32.073] D (721221) battery: [Guard] Resistance in use: 14.4mOhm [Calculated: 14.4mOhm, Configured: 14.0mOhm]<br>
+[18:13:32.073] D (721221) battery: [Guard] Resistance calc.: 14.4mOhm_avg [Min: 14.4mOhm, Max: 14.4mOhm, Amount: 10]<br>
+[18:13:32.073] D (721221) battery: [Guard] Resistance calculation state: Start data available<br>
+[18:13:32.282] D (721222) battery: [Guard]<br>
+...<br>
+...<br>
+[18:13:32.380] D (721223) battery: [Guard] ---------------------------------------------------------------<br>
+[18:13:32.380] D (721223) battery: [Guard]<br> 
