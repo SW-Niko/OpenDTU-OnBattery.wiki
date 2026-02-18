@@ -28,10 +28,9 @@ Im Prinzip macht die Batteriestrom-Kompensation das gleiche wie die DPL-Lastkomp
 
 ***
 ### Achtung
-Die Leerlaufspannung / Batteriestrom-Kompensation wird dem "DPL" als mögliche Option zur Verfügung gestellt. Damit der "DPL" von dieser Möglichkeit auch Gebrauch macht, muss er zwingend auf die Verwendung von Spannungs-Schwellwerten konfiguriert werden. Solange er nur auf SoC-Schellen schaut, bleibt die Batteriestrom-Kompensation de-facto ungenutzt.
+* Die Leerlaufspannung / Batteriestrom-Kompensation wird dem "DPL" als mögliche Option zur Verfügung gestellt. Damit der "DPL" von dieser Möglichkeit auch Gebrauch macht, muss er zwingend auf die Verwendung von Spannungs-Schwellwerten konfiguriert werden. Solange er nur auf SoC-Schellen schaut, bleibt die Batteriestrom-Kompensation de-facto ungenutzt.
 Das Gleiche gilt im übrigen auch für die DPL-Lastkorrektur.
-
-Die"Batteriestrom-Kompensation" hat eine höhere Priorität als die DPL-Lastkorrektur 
+* Die"Batteriestrom-Kompensation" hat eine höhere Priorität als die "DPL-Lastkorrektur". Sollte die Berechnung der Leerlaufspannung nicht möglich sein dann wird als Fallback wieder die "DPL-Lastkorrektur" verwendet. 
 
 ***
 ### Konfiguration
@@ -49,6 +48,16 @@ Konfiguriert wird die "Batteriestrom-Kompensation" über Einstellungen -> Batter
 Informationen bekommt man über Info -> Battery Guard<br>
 <br>
 <img width="600" height="150" alt="grafik" src="https://github.com/user-attachments/assets/66b72595-dc47-41c4-a89f-33362f3c9210" />
+<br>
+**Status:** Aktiviert oder nicht aktiviert<br>
+**Zustand:** Zeigt an ob eine Berechnung möglich ist.<br>
+**DC-Pulse Widerstand:** Der für die Berechnung verwendete Widerstand. Wenn kein Wert zur Verfügung steht wird "---" angezeigt.<br>
+**Berechnete Leerlaufspannung:** Die aktuelle Leerlaufspannung der Batterie. Wenn kein Wert zur Verfügung steht wird "---" angezeigt.<br>
+
+
+***
+### Logging
+Um weitere Informationen zu erhalten kann man den Batterie Logging Level auf Debug stellen. Man bekommt dann einmal in der Minute einen Report.
 <br>
 <br>
 [18:13:32.021] D (721220) battery: [Guard]<br>
