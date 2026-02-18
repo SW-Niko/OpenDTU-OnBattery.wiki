@@ -25,7 +25,13 @@ Im Prinzip macht die Batteriestrom-Kompensation das gleiche wie die DPL-Lastkomp
 <br>
 <br>
 <img width="600" height="150" alt="grafik" src="https://github.com/user-attachments/assets/1449423a-b98f-445c-b600-17467dbddf60" />
+<br>
+<br>
+<br>
 
+**Achtung**<br>
+Die Leerlaufspannung / Batteriestrom-Kompensation wird dem "DPL" als mögliche Option zur Verfügung gestellt. Damit der "DPL" diese Option auch verwendet muss er zwingend auf Spannungs-Schwellwerte konfiguriert werden. Solange er auf SoC-Werte schaut, bleibt die Batteriestrom-Kompensation ungenutzt.
+Das Gleiche gilt im übrigen auch für die DPL-Lastkorrektur. 
 
 ***
 ### Konfiguration
