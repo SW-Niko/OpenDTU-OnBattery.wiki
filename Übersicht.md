@@ -10,8 +10,13 @@ Das Driften kann begrenzt werden, wenn der SoC in regelmäßigen Abständen kali
 Die Ausgangsspannung der Batterie wird stark vom Innenwiderstand und von der Entnahmeleistung oder Ladeleistung beeinflusst. Und das verursacht Fehler bei allen Vergleichen mit irgendwelchen Spannungs-Schwellwerten. Bei der Stop-Schwelle wird meistens zu früh ausgeschaltet und man lässt einen Teil der Energie ungenutzt in der Batterie und bei der Start-Schwelle wird zu früh eingeschaltet. Man ist also gezwungen, den Abstand zwischen den Schwellwerten unnötig groß zu machen, um mehrfache kurzzeitige Zustandswechsel zu vermeiden.<br>
 Auch das kann verhindert werden, wenn für die Vergleiche die Leerlaufspannung der Batterie verwendet wird. Und die Leerlaufspannung kann man berechnen.<br>
 <br>
-Jetzt kommt der "Battery Guard" ins Spiel, weil er für beide Probleme individuelle Lösungen anbietet.
+Jetzt kommt der "Battery Guard" ins Spiel, weil er für beide Probleme individuelle Lösungen anbietet.<br>
 <br>
+**Bitte Beachten**<br>
+Der "Batterie Guard" ist keine eigenständige Inverter-Steuerung neben dem DPL. Vielmehr liefert er für den DPL zusätzliche Informationen wie die Leerlaufspannung oder angepasste Schwellenwerte.
+Ob für die Inverter-Steuerung, Spannungs-Werte oder SoC-Werte verwendet werden, ist einzig und allein von der DPL Konfiguration abhängig. 
+Es gibt nur eine Ausnahme. Der "Stop-Spannungs Limiter" verwendet wie der Name schon sagt die DPL Stop-Spannungs-Schwelle für die Batterie und damit wird die DPL Stop-SoC-Schwelle für die Batterie ignoriert. Hier verliert der DPL seine Entscheidungsfreiheit ob Spannung oder SoC verwendet wird.
+
 
 ***
 ### Merkmale
@@ -38,8 +43,8 @@ Bis jetzt wurde der "Battery Guard" mit folgenden Komponenten und Konfiguratione
 
 |Tester|Batterie| Inverter Batterie | Inverter Solar | Inverter Smart |Auflade Helfer| SoC |Spannung|Kompensation|Limiter|DC-Puls Widerstand berechnet|
 |------|--------|-------------------| ---------------|----------------|   :------:   |:---:|:------:|:----------:|:-----:|:----------------:|
-|SW-Nico|SmartShunt|HM-300|-|-|X|X|X|X|X|12-15 mOhm|
+|SW-Nico|SmartShunt|HM-300|-|-|X|-|X|X|X|12-15 mOhm|
 |Manos1966|2 x Pylontech US5000|HM-1200|-|-|X|X|-|-|-|?|
-|Snusme83|3 x Pylontech US3000C|?|?|?|X|X|-|X|-|11-13 mOhm|
+|Snusme83|3 x Pylontech US3000C|HM-1500, TSun-M800DE, TSun-M800DE2|-|-|X|X|-|X|-|11-13 mOhm|
 <br>
 Falls jemand neue Testergebnisse hat, dann bitte eintragen oder mich informieren. -- Danke --
