@@ -12,14 +12,9 @@ Auch das kann verhindert werden, wenn für die Vergleiche die Leerlaufspannung d
 <br>
 Jetzt kommt der "Battery Guard" ins Spiel, weil er für beide Probleme individuelle Lösungen anbietet.<br>
 <br>
-**Bitte Beachten**<br>
-Der "Batterie Guard" ist keine eigenständige Inverter-Steuerung neben dem DPL. Vielmehr liefert er für den DPL zusätzliche Informationen wie die Leerlaufspannung oder angepasste Schwellenwerte.
-Ob für die Inverter-Steuerung, Spannungs-Werte oder SoC-Werte verwendet werden, ist einzig und allein von der DPL Konfiguration abhängig. 
-Es gibt nur eine Ausnahme. Der "Stop-Spannungs Limiter" verwendet wie der Name schon sagt die DPL Stop-Spannungs-Schwelle für die Batterie und damit wird die DPL Stop-SoC-Schwelle für die Batterie ignoriert. Hier verliert der DPL seine Entscheidungsfreiheit ob Spannung oder SoC verwendet wird.
-
 
 ***
-### Merkmale
+### Funktionen
 Der "Battery Guard" überwacht und unterstützt die Batterie mit mehreren optional aktivierbaren Funktionen:
 
 [[Batteriestrom-Kompensation:|Batteriestrom Kompensation]]<br>
@@ -34,7 +29,22 @@ Der Auflade Helfer unterstützt die Batterie beim Kalibrieren des SoC. Die Batte
 
 [[DC-Puls Widerstand:|DC Puls Widerstand]]<br>
 Kontinuierliche automatische Ermittelung des DC-Pulse Widerstands der Batterie. Dieser Wert wird für die Batteriestrom-Kompensation und für den Stop-Spannungs Limiter benötigt.   
- 
+
+<br>
+
+**Wichtig, Bitte beachten!**<br>
+Der "Batterie Guard" ist keine eigenständige Inverter-Steuerung neben dem DPL. Vielmehr liefert er für den DPL zusätzliche Informationen wie die Leerlaufspannung oder angepasste Schwellenwerte.
+Ob für die Inverter-Steuerung, Spannungs-Werte oder SoC-Werte verwendet werden, ist einzig und allein von der DPL Konfiguration abhängig. 
+Es gibt nur eine Ausnahme. Der "Stop-Spannungs Limiter" verwendet wie der Name schon sagt die DPL Stop-Spannungs-Schwelle für die Batterie und damit wird die DPL Stop-SoC-Schwelle für die Batterie ignoriert. Hier verliert der DPL seine Entscheidungsfreiheit ob Spannung oder SoC verwendet wird.
+
+Um es noch mal deutlich in vier einfachen Regeln zu sagen: 
+1. Wenn der "DPL" mit SoC-Schwellen arbeitet, dann muss auch der "Battery Guard" mit SoC-Schwellen arbeiten.
+2. Wenn der "DPL" mit Spannungs-Schwellen arbeitet, dann muss auch der "Battery Guard" mit Spannungs-Schwellen arbeiten.
+3. Wenn der "Auflade Helfer" mit SoC-Schwellen arbeitet, dann kann der "Stop-Voltage Limiter" nicht verwendet werden.
+4. Wenn der "Stop-Voltage Limiter" aktiviert ist, dann wird die Stop-SoC-Schwelle nicht beachtet.
+
+<br> 
+
 ***
 
 ### Test-Status
