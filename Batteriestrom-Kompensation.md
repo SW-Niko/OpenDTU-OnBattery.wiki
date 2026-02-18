@@ -18,7 +18,7 @@ Im Prinzip macht die Batteriestrom-Kompensation das gleiche wie die DPL-Lastkomp
 | Strommessung / Leistung | Immer an der Batterie | _Immer am Inverter_ |
 | DC-Puls Widerstand | Wird automatisch ermittelt | --- |
 | Lastkorrekturfaktor | --- | _Manuelles Messen erforderlich_ |
-| Funktioniert wenn die Batterie geladen wird | Ja | _Nein_ |
+| Funktioniert auch, wenn die Batterie geladen wird | Ja | _Nein_ |
 | Energiequellen (Ladegeräte) verfälschen das Ergebnis | Nein | _Ja_ |
 | Arbeitet auch ohne Batterie Datenanbieter | _Nein_ | Ja |
 | Gefahr der Überkompensation | Nein | _Ja_ |
