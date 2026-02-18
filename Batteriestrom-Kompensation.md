@@ -1,14 +1,12 @@
 
 ***
 ### Funktionsweise
-Kompensation von Entlade- und Ladeströmen, über eine kontinuierliche Berechnung der Batterie-Leerlaufspannung.
-Ein zu frühes Ausschalten des Inverters bei Annäherung an die Stop-Schwelle und ein zu frühes Einschalten bei Annäherung an die Start-Schwelle wird verhindert.<br>
-Die Batterie Leerlaufspannung ist die Spannung, die an den Polen der Batterie anliegt, wenn kein Strom fließt. Wenn die Batterie entladen oder geladen wird dann bewirkt der Strom am Innenwiderstand der Batterie eine Spannungsänderung. Je nach Richtung des Stroms ist die an den Polen gemessene Batteriespannung dann niedriger oder höher als die Leerlaufspannung.
+Kompensation von Entlade- und Ladeströmen, über eine kontinuierliche Berechnung der Batterie-Leerlaufspannung.<br>
+Die Batterie Leerlaufspannung ist die Spannung, die an den Polen der Batterie anliegt, wenn kein Strom fließt. Wenn die Batterie entladen oder geladen wird dann bewirkt der Strom, der über den Innenwiderstand der Batterie fließt eine Spannungsabfall. Je nach Richtung des Stroms, ist die an den Polen gemessene Batteriespannung dann niedriger oder höher als die Leerlaufspannung.
 
-Diese Änderung führt zu einem Fehler beim Vergleich der Batteriespannung mit dem Start-Schwellwert und dem Stop-Schwellwert. Im Endeffekt wird der Inverter dann zu früh eingeschaltet oder zu früh ausgeschaltet.
+Dieser Spannungsabfall führt zu einem Fehler beim Vergleich der Batteriespannung mit einem Start-Spannungs-Schwellwert oder Stop-Spannungs-Schwellwert. Im Endeffekt führt es dazu, das z.B. der Inverter zu früh eingeschaltet oder zu früh ausgeschaltet wird.
 
-Hier greift die Batteriestrom-Kompensation ein und reduziert den Fehler.<br>
-Aber... eine 100% Kompensation ist wegen des stark schwankenden Innenwiderstandes der Batterie nicht möglich.<br>
+Hier greift die Batteriestrom-Kompensation ein und reduziert den Fehler. Eine 100% Kompensation ist wegen des stark schwankenden Innenwiderstandes der Batterie und der damit verbundenen Gefahr einer Überkompensation nicht möglich.<br>
 <br>
 Im Prinzip macht die Batteriestrom-Kompensation das gleiche wie die DPL-Lastkompensation bietet aber einige entscheidende Vorteile.
 
