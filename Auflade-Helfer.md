@@ -56,6 +56,17 @@ Konfiguriert wird der „Auflade Helfer“ über Einstellungen -> Battery Guard 
 * Das Ziel-Leistungslimit gilt nur für Batterie-Versorgte-Inverter. Alle anderen Inverter arbeiten mit dem im DPL konfiguriertem Wert.
 * Wenn der „Auflade Helfer“ auf SoC Werte konfiguriert wird, dann kann der "Low-Voltage Limiter" nicht verwendet werden.
 
+
+Ein Konfigurationsfehler liegt vor wenn **eine** der folgenden Bedingungen nicht erfüllt ist:<br>
+* "DPL" und "Auflade Helfer" müssen bei den Start/Stop-Schwellen mit den gleichen physikalischen Größen (SoC oder Spannung) arbeiten. 
+* Wenn im "DPL" "Nur Spannungs-Schwellwerte nutzen" aktiviert ist dann muss im "Auflade Helfer" ebenfalls "Verwende Spannungs-Schwellwerte" aktiviert sein.
+* Im "DPL" muss die Start-Schwelle > Stop-Schwelle sein.
+* Im „Auflade Helfer“ muss die Ziel Start-Schwelle > Ziel Stop-Schwelle sein. 
+* Die „Auflade Helfer“ Ziel-Start-Schwelle > "DPL" Start-Schwelle.
+* Die „Auflade Helfer“ Ziel-Stop-Schwelle > "DPL" Stop-Schwelle.
+* Die „Auflade Helfer“ Ziel-Leistung < "DPL" Maximale Gesamtausgangsleistung.
+* Die „Auflade Helfer“ Ziel-Leistung < "DPL" Summe vom "Maximalen Leistungslimit" von allen Batterie-Betriebenen-Invertern sein.
+
 ***
 ### Informationen
 Informationen bekommt man über Info -> Battery Guard
