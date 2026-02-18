@@ -29,20 +29,20 @@ Im Prinzip macht die Batteriestrom-Kompensation das gleiche wie die DPL-Lastkomp
 ***
 ### Achtung
 Die Leerlaufspannung / Batteriestrom-Kompensation wird dem "DPL" als mögliche Option zur Verfügung gestellt. Damit der "DPL" von dieser Möglichkeit auch Gebrauch macht, muss er zwingend auf die Verwendung von Spannungs-Schwellwerten konfiguriert werden. Solange er nur auf SoC-Schellen schaut, bleibt die Batteriestrom-Kompensation de-facto ungenutzt.
-Das Gleiche gilt im übrigen auch für die DPL-Lastkorrektur. 
+Das Gleiche gilt im übrigen auch für die DPL-Lastkorrektur.
+
+Die"Batteriestrom-Kompensation" hat eine höhere Priorität als die DPL-Lastkorrektur 
 
 ***
 ### Konfiguration
 Konfiguriert wird die "Batteriestrom-Kompensation" über Einstellungen -> Battery Guard <br>
 <br>
-<img width="600" height="240" alt="grafik" src="https://github.com/user-attachments/assets/bbc54cfe-a665-489b-a489-6e1a4003ddbc" />
+<img width="600" height="170" alt="grafik" src="https://github.com/user-attachments/assets/f78146ea-76c9-4cba-9ea5-95d7f3d3183a" />
 <br>
 <br>
-**Aktiviere Batteriestrom-Kompensation:** Aktivieren/Deaktivieren der „Batteriestrom-Kompensation“. Die"Batteriestrom-Kompensation" hat eine höhere Priorität als die DPL-Lastkorrektur.<br>
+**Aktiviere Batteriestrom-Kompensation:** Aktivieren/Deaktivieren der „Batteriestrom-Kompensation“.<br>
 **Aktiviere Stop-Spannungs Limiter:** Der Limiter kann optinal aktiviert werden. Ein ausführliche Beschreibung ist unter "Stop-Spannungs Limiter" zu finden.<br>
-**DC-Puls Widerstand:** Der DC-Puls Widerstand wird automatisch ermittelt, was allerdings einige Zeit in Anspruch nimmt. Falls der Wert im Datenblatt der Batterie angegeben oder bekannt ist, dann kann er hier als "Start-Wert" hinterlegt werden. <br>
-**DPL Start-Schwellwert:** Anzeige des im DPL konfigurierten Wertes. Wert ändern ist hier nicht möglich.<br> 
-**DPL Stop-Schwellwert:** Anzeige des im DPL konfigurierten Wertes. Wert ändern ist hier nicht möglich.<br> 
+**DC-Puls Widerstand:** Der DC-Puls Widerstand wird automatisch ermittelt, was allerdings einige Zeit in Anspruch nimmt. Falls der Wert im Datenblatt der Batterie angegeben oder bekannt ist, dann kann er hier als "Start-Wert" hinterlegt werden.<br>
 
 ***
 ### Information
