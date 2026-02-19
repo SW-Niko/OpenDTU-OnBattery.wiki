@@ -20,4 +20,4 @@
 * [[Laufzeitdaten|Laufzeitdaten]]
 * [[Standby (Stromquelle: Batterie)|Standby]]
 * [[Batterie, 100% SoC Zeitpunkt|100% SoC Zeitpunkt]]
-* [[Batterie, Kapazität|Batterie Kapazität]]
+* [[Batterie, Nennkapazität|Batterie Kapazität]]
