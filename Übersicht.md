@@ -55,6 +55,7 @@ Bis jetzt wurde der "Battery Guard" mit folgenden Komponenten und Konfiguratione
 |------|--------|-------------------| ---------------|----------------|   :------:   |:---:|:------:|:----------:|:-----:|:----------------:|
 |SW-Nico|SmartShunt|HM-300|-|-|X|-|X|X|X|12-15 mOhm|
 |Manos1966|2 x Pylontech US5000|HM-1200|-|-|X|X|-|-|-|?|
+|Manos1966 Huwaii-R4850|Pylontech ?|?|-|-|X|X|-|-|-|?|
 |Snusme83|3 x Pylontech US3000C|HM-1500, TSun-M800DE, TSun-M800DE2|-|-|X|X|-|X|-|11-13 mOhm|
 <br>
 Falls jemand neue Testergebnisse hat, dann bitte eintragen oder mich informieren. -- Danke --
