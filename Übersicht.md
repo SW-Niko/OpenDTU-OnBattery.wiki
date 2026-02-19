@@ -56,8 +56,8 @@ Bis jetzt wurde der "Battery Guard" mit folgenden Komponenten und Konfiguratione
 |SW-Nico|SmartShunt|HM-300|-|-|X|-|X|X|X|12-15 mOhm|
 |Snusme83|3 x Pylontech US3000C|HM-1500, TSun-M800DE, TSun-M800DE2|-|-|X|X|-|X|-|11-13 mOhm|
 |Manos1966 Huwai-R4850|2 x Pylontech US5000|HM-1200|-|-|X|X|-|-|-|?|
-|Manos1966 Felicity|2 x Pylontech US5000|HM-1500 HM-800|Victron 250/60 150/45|-|-|-|-|-|-|?|
-|Manos1966 Victron|Felicity 15kWh|3 x HM-1200|Victron 250/85|-|-|-|-|-|-|?|
+|Manos1966 Victron|2 x Pylontech US5000|HM-1500 HM-800|Victron 250/60 150/45|-|-|-|-|-|-|?|
+|Manos1966 Felicity|Felicity 15kWh|3 x HM-1200|Victron 250/85|-|-|-|-|-|-|?|
 
 <br>
 Falls jemand neue Testergebnisse hat, dann bitte eintragen oder mich informieren. -- Danke --
