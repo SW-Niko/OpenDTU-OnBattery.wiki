@@ -58,9 +58,10 @@ Konfiguriert wird der „Auflade Helfer“ über Einstellungen -> Battery Guard 
 
 
 Ein Konfigurationsfehler liegt vor wenn **eine** der folgenden Bedingungen nicht erfüllt ist:<br>
-* "DPL" und "Auflade Helfer" müssen bei den Start/Stop-Schwellen mit den gleichen physikalischen Größen (SoC oder Spannung) arbeiten. 
+* "DPL" und "Auflade Helfer" müssen bei den Batterie Start/Stop-Schwellen mit den gleichen physikalischen Größen (SoC oder Spannung) arbeiten. 
 * Wenn im "DPL" "Nur Spannungs-Schwellwerte nutzen" aktiviert ist dann muss im "Auflade Helfer" ebenfalls "Verwende Spannungs-Schwellwerte" aktiviert sein.
-* Im "DPL" muss die Start-Schwelle > Stop-Schwelle sein.
+* Keiner der vier Schwellen-Werte darf 0 sein.
+* Im "DPL" muss die Batterie Start-Schwelle > Stop-Schwelle sein.
 * Im „Auflade Helfer“ muss die Ziel Start-Schwelle > Ziel Stop-Schwelle sein. 
 * Die „Auflade Helfer“ Ziel-Start-Schwelle > "DPL" Start-Schwelle.
 * Die „Auflade Helfer“ Ziel-Stop-Schwelle > "DPL" Stop-Schwelle.
