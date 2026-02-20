@@ -1,5 +1,5 @@
 ***
-### Generelle-Probleme bei Batterien
+### Probleme bei Batterien
 Bei den Schwellwerten muss man sich entscheiden, ob man SoC oder Spannung verwendet. Allerdings haben beide Optionen spezifische Nachteile.
 
 **SoC - Problem**<br>
