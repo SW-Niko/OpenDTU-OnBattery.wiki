@@ -13,7 +13,8 @@
 ## Surplus
 
 * [[Übersicht|Übersicht Surplus]]
-
+* [[Mode 1|Surplus Mode 1]]
+* [[Mode 2|Surplus Mode 2]]
 
 ## Weitere Funktionen
 
