@@ -7,6 +7,7 @@ Zum Beispiel:
 * Wie lange dauert es noch bis die Batterie vollgeladen ist?
 * Wie viel Energie ist in der Batterie gespeichert?
 * Reicht die Energie bis zum Sonnenaufgang?
+* Der "Battery Guard" verwendet die Nennspannung für die DC-Pulse Widerstands Berechnung.
 
 <br>
 
@@ -16,4 +17,5 @@ Zum Beispiel:
 Die Konfiguration der Nennkapazität und der Nennspannung findet man unter Einstellungen --> Batterie.
 <br>
 
-<img width="600" height="125" alt="grafik" src="https://github.com/user-attachments/assets/ca0ad1ca-70f9-463e-b7ec-c9539c3cd118" />
+<img width="600" height="125" alt="grafik" src="https://github.com/user-attachments/assets/9c0f30f2-c89a-4068-b9fe-1b9970b79c65" />
+
