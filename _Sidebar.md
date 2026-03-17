@@ -9,6 +9,7 @@
 * [[Stop-Spannungs Limiter|Stop Spannungs Limiter]]
 * [[Auflade Helfer|Auflade Helfer]]
 * [[DC-Puls Widerstand|DC Puls Widerstand]]
+* [[MQTT Topics|Battery Guard MQTT Topics]]
 
 ## Surplus
 
