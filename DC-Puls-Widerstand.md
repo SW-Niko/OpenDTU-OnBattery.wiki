@@ -30,6 +30,10 @@ Konfiguriert wird der "DC-Pulse Widerstand" über Einstellungen -> Battery Guard
 
 
 ***
+### Achtung
+* Wenn ein konfigurierter Widerstand und ein berechneter Widerstand vorhanden sind, dann wird der berechnete Widerstand für die Berechnung der Leerlaufspannung und für den "Stop-Spannungs Limiter" verwendet.
+
+***
 ### Information
 Informationen über die Widerstandsberechnung bekommt man über Info -> Battery Guard.<br>
 <br>
