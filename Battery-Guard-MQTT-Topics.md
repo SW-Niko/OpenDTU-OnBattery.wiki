@@ -4,5 +4,5 @@ Additional topics from the Battery Guard
 
 Topic |  R / W  | Description | Value / Unit
  --   | :--:    | --          | :--:
-battery/openCircuitVoltage | R | Leerlaufspannung | V
-battery/calculatedResistance | R | berechneter DC-Pulse Widerstand | Ohm
+battery/open_circuit_voltage | R | Leerlaufspannung | V
+battery/calculated_resistance | R | Berechneter DC-Pulse Widerstand | Ohm
