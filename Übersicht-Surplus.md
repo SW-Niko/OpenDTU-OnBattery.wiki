@@ -21,6 +21,19 @@ Wenn die maximal mögliche Leistung eingespeist wird, dann ist es egal ob ein Ve
 * Aktive Verwendung des Überschusses
 Z.B kann man in dieser Zeit Geräte mit internem Akku laden. (Staubsauger, Akkubohrer usw.)
 
+***
+### Stage-I und Stage-II
+
+"Solar-Surplus" kann angewendet werden, wenn die Batterie vollgeladen ist bzw. wenn der Solar-Charger sich im Absorption/Float-Mode befindet, aber auch wenn die Batterie noch nicht vollgeladen ist und der Solar-Charger sich im Bulk-Mode befindet.
+
+<img width="600" height="215" alt="grafik" src="https://github.com/user-attachments/assets/9633ec75-09dc-468c-a582-e1d0831f6363" />
+
+Die wesentlichen Unterschiede sind:
+In Stage-I
+* Ein Teil der verfügbaren Solarenergie wird für das weitere Aufladen der Batterie reserviert, der Rest wird für Surplus verwendet.
+
+In Stage-II
+* Die gesamte verfügbare Solarenergie kann für Surplus verwendet werden
 
 ***
 ### Vergleich von Solar-Surplus mit Full Solar-Passthrough
