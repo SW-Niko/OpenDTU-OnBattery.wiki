@@ -42,4 +42,12 @@ Intern werden für die zwei Bereiche unterschiedliche Regelungen verwendet und a
 ### Vergleich von Solar-Surplus mit Full Solar-Passthrough
 
 Beide Methoden nutzen zwar die überschüssige Solarleistung, aber sie haben unterschiedliche Regelungen, haben unterschiedliche Ziele und unterschiedliche Voraussetzungen. Welche Methode für die eigene Anlage die Günstigere ist kann ich nicht sagen. Vielleicht hilft eine Gegenüberstellung.
- 
+
+ text |  Solar-Passthrough  | Full Solar-Passthrough | Solar-Surplus
+ --   | :--:             | :--:                     |  :--: 
+Ziel / Absicht | Die Batterie nicht entladen aber versuchen den Bedarf zu decken | Die Batterie nicht über einen definierten SoC Wert laden | Ein vollladen der Batterie nicht verhindern. Nur die überschüssige Energie verwenden.
+Einhaltung der Nulleinspeisung | Ja | Nein | Nein
+Entladen der Batterie zur Deckung des Bedarfs erlaubt | Nein | Ja | Ja
+Batterie auf 100% laden | Ja | Bedingt | Ja
+Funktioniert im Bulk-Mode | Ja | Ja | Ja
+Funktioniert im Absorption/Float-Mode | Ja | Bedingt | Ja
