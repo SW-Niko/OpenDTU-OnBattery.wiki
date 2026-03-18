@@ -11,3 +11,20 @@ In Stage-II ist die Batterie bereits vollgeladen. Die „Batterie Reserve Leistu
 Surplus = „Solar Leistung“.
 
 <img width="500" height="170" alt="grafik" src="https://github.com/user-attachments/assets/b6f8fb7b-532e-4e25-8e83-c0879b4fcea7" />
+
+Wenn die Solar-Leistung höher ist als die maximale Surplus-Leistung dann wird die Inverter-Leistung auf die Surplus-Leistung begrenzt.
+Wenn die Solar-Leistung kleiner ist als die maximale Surplus-Leistung dann wird die Inverter-Leistung auf die Solar-Leistung begrenzt.
+Wenn die Verbrauchs-Leistung höher ist als die Surplus-Leistung dann wird die fehlende Leistung aus der Batterie bezogen damit der Verbrauch gedeckt werden kann.
+
+Hinweise: 
+* Die Solar-Leistung ist immer etwas höher als die Surplus-Leistung um die Verluste zu decken.
+* Die Regelgeschwindigkeit in Stage-II ist sehr langsam. Das hat damit zu tun das die Solarladeregler im Absorption- Float-Mode die maximal verfügbare Solarleistung nicht automatisch zur Verfügung stellen und wir nur langsam und schrittweise uns dieser Grenze nähern können.
+
+Per Default wird die maximale Surplus-Leistung auf die Summe aller batteriebetriebenen Inverter festgelegt. Wer lieber einen kleineren Wert möchte kann das über die Feineinstellung konfigurieren.
+
+***
+### Konfiguration
+
+
+***
+### Information
