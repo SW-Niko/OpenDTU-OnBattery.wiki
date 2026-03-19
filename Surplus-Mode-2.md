@@ -24,7 +24,12 @@ Per Default wird die maximale Surplus-Leistung auf die Summe aller batteriebetri
 
 ***
 ### Konfiguration
+Konfiguriert wird "Solar-Surplus" über Einstellungen -> Dynamic-Power-Limiter
 
+ 
 
+Status: Aktiviert oder nicht aktiviert
+Zustand: Zeigt an ob eine Berechnung möglich ist.
+DC-Pulse Widerstand: Der für die Berechnung verwendete Widerstand. Wenn kein Wert zur Verfügung steht wird "---" angezeigt.
 ***
 ### Information
