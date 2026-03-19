@@ -51,3 +51,4 @@ Entladen der Batterie zur Deckung des Bedarfs erlaubt | Nein | Ja | Ja
 Batterie auf 100% laden | Ja | Bedingt | Ja
 Funktioniert im Bulk-Mode | Ja | Ja | Ja
 Funktioniert im Absorption/Float-Mode | Ja | Bedingt | Ja
+Eigenes Powerlimit | Nein | Nein | Ja
