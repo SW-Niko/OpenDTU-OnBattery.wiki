@@ -34,7 +34,7 @@ Konfiguriert wird "Solar-Surplus" über Einstellungen -> Dynamic Power Limiter
 
 
 **Aktiviere Solar-Surplus:** Aktiviert Solar-Surplus<br>
-**Solar-Surplus Leistungslimit:** Legt die maximale Leistung für Surplus fest.<br>
+**Solar-Surplus Leistungslimit:** Legt die maximale Leistung für Surplus fest. Bei einem Wert von 0W wird automatisch die Gesamtleistung aller batteriebetriebenen Inverter verwendet.<br>
 
 ***
 ### Information
