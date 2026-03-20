@@ -27,6 +27,9 @@ Per Default wird die maximale Surplus-Leistung auf die Summe aller batteriebetri
 Konfiguriert wird "Solar-Surplus" über Einstellungen -> Dynamic Power Limiter
 
 <img width="600" height="150" alt="grafik" src="https://github.com/user-attachments/assets/66e4d378-47c6-4b49-8588-9f40ff9968ef" />
+<br>
+<br>
+<img width="600" height="155" alt="grafik" src="https://github.com/user-attachments/assets/d7f9909f-a637-4590-95f2-122eefa6f5ee" />
 
 <br>
 <br>
@@ -35,6 +38,19 @@ Konfiguriert wird "Solar-Surplus" über Einstellungen -> Dynamic Power Limiter
 
 **Aktiviere Solar-Surplus:** Aktiviert Solar-Surplus<br>
 **Solar-Surplus Leistungslimit:** Legt die maximale Leistung für Surplus fest. Bei einem Wert von 0W wird automatisch die Gesamtleistung aller batteriebetriebenen Inverter verwendet.<br>
+**Solar-Surplus Start-Schwellenwert.** Legt den Start-Schwellenwert fest. Es können wahlweise SoC oder Spannungswerte verwendet werden.
+
+
+***
+### Hinweise
+* Stage-2 wird erst gestartet wenn der Solar-Charger in den Absorption-Mode geht.
+* Die Regelung ist langsam. Es dauert 1-2 Minuten bis die volle Leistung erreicht wird.
+* Beim Wechsel von Absorption-Mode in Float-Mode wird vom Charger keine Energie geliefert bis die Spannung der Batterie bis zu Float-Spannung abgesunken ist. In dieser Zeit ruht Solar-Surplus auch.
+* Wenn der Bedarf höher ist als die Surplus-Leistung dann wird der Inverter auf den Bedarf gestellt.
+* Anders als bei Stufe-I ist in der Stufe-II keine Feinabstimmung nötig oder möglich. 
+ 
+
+
 
 ***
 ### Information
