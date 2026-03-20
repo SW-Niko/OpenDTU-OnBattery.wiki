@@ -54,3 +54,16 @@ Konfiguriert wird "Solar-Surplus" über Einstellungen -> Dynamic Power Limiter
 
 ***
 ### Information
+Informationen bekommt man über Info -> Solar-Surplus
+
+<img width="600" height="155" alt="grafik" src="https://github.com/user-attachments/assets/8613b12b-c30b-46ef-85f8-714880729060" />
+
+<br>
+<br>
+
+**Status:** Aktiviert oder Nicht aktiviert.<br>
+**Zustand:** Aktiv oder Nicht aktiv.<br>
+**Qualität der Regelung:** Gibt Auskunft wie gut die Stufenregelung auf dem System funktioniert.<br>
+**Zuletzt aktiv:** Zeigt den Zeitbereich als Stage-II zu letzten mal aktiv war.<br>
+
+
