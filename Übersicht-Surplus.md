@@ -1,12 +1,14 @@
 
 ***
-### Was macht "Solar-Surplus"?
+### Grundprinzip "Solar-Surplus"
 Surplus regelt die Inverter-Leistung auf Basis einer überschüssigen Solar-Leistung. Überschüssige Solar-Leistung ist dann vorhanden, wenn folgende Bedingungen erfüllt sind:
 * Die verfügbare Solar-Leistung muss höher sein als die durchschnittliche Leistung, die noch benötigt wird, um die Batterie bis zum Sonnenuntergang voll zu laden.
 * Die verfügbare Surplus Leistung muss höher sein, als die Leistung, die gerade im Haushalt verbraucht wird.
 
+<img width="600" height="260" alt="grafik" src="https://github.com/user-attachments/assets/5b7128bc-3dca-41b6-b047-e447a76bff71" />
+
 ***
-### Vorteile von "Solar-Surplus"
+### Vorteile
 Im Prinzip wird mehr Leistung ins AC-Netz eingespeist als im Haushalt gerade verbraucht wird.
 Jetzt stellt sich vermutlich die Frage: „Warum soll ich Energie verschenken?“
 Nun, da hat jeder seine eigene Philosophie. Man sollte aber auch bedenken, dass Solar-Surplus nicht nur Energie verschenkt, sondern auch die Rentabilität der Anlage erhöht.
@@ -24,17 +26,17 @@ Vorteile:
 <img width="600" height="215" alt="grafik" src="https://github.com/user-attachments/assets/9633ec75-09dc-468c-a582-e1d0831f6363" />
 <br>
 <br>
-Intern werden für die zwei Bereiche unterschiedliche Regelungen verwendet und auch nach außen gibt es Unterschiede.
+Weil die Solar-Charger sich in den beiden Bereichen unterschiedlich verhalten gibt es intern auch zwei unterschiedliche Regelungen.
 <br>
 <br>
 
 **Stage-I (Bulk-Mode)**
-* Ein Teil der verfügbaren Solarenergie wird für das weitere Aufladen der Batterie verwendet, der Rest wird für Surplus benutzt.
+* Ein Teil der verfügbaren Solarenergie wird für das weitere Aufladen der Batterie reserviert, der Rest wird für Surplus verwendet.
 * Die reservierte Leistung für die Batterie wird laufend angepasst.
 * Man geht ein Risiko ein, das die Batterie im Laufe des Tages nicht vollgeladen wird.
 
 **Stage-II (Absorption/Float-Mode)**
-* Die Batterie ist vollgeladen, es muss keine Leistung reserviert werden.
+* Die Batterie ist bereits vollgeladen, es muss keine Leistung reserviert werden.
 * Die gesamte verfügbare Solarenergie kann für Surplus verwendet werden.
 
 
