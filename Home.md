@@ -14,14 +14,14 @@ Ich hoffe... dass einige diese Möglichkeit benutzen werden. 🤗
 
 
 ***
-### Testversion "Battery Guard"
+### Testversion "Solar-Surplus"
 
-Um den "Battery Guard" zu testen bitte:
-* In diesem Pull-Request: [#7](https://github.com/SW-Niko/OpenDTU-OnBattery/pull/7#issue-3877272017) nach den Build Artifacts suchen.
+Um den "Solar-Surplus" zu testen bitte:
+* In diesem Pull-Request: [#12](https://github.com/SW-Niko/OpenDTU-OnBattery/pull/12) nach den Build Artifacts suchen.
 * Passendes Zip herunterladen und entpacken.
 * Über die WebUI die Testversion installieren.
-* Das Wiki zum "Battery Guard" lesen.
-* Das Wiki zu "Weitere Funktionen" lesen. Auch diese Funktionen sind in der Testversion enthalten.
+* Das Wiki zu "Solar-Surplus" lesen.
+* Das Wiki zum "Battry Guard" und "Weitere Funktionen" lesen. Auch diese Funktionen sind in der Testversion enthalten.
 <br>
 Achtung: Das Zurückspringen auf die Release-Version solle problemlos klappen.<br>
 Ich würde aber trotzdem empfehlen, vor dem installieren der Testversion, die "config.json" und die "pin_mapping.json" zu sichern.
