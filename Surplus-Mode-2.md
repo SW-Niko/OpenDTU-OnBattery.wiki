@@ -6,17 +6,21 @@
 ***
 ### Funktionsweise
 
-In Stage-II ist die Batterie bereits vollgeladen. Die „Batterie Reserve Leistung“ = 0W. Anders als bei Stage-I geht man in Stage-II kein Risiko ein und kann problemlos die gesamte verfügbare Solarleistung für Surplus nutzen.
+Solar-Surplus Stage-II wird nur aktiv, wenn der Solar-Charger sich im Absorption/Float-Mode befindet. Die Batterie ist bereits vollgeladen oder nahezu vollgeladen. Für die Batterie muss keine Leistung reserviert werden. Anders als bei Stage-I geht man in Stage-II kein Risiko ein und kann problemlos die gesamte verfügbare Solar-Leistung für Surplus nutzen.
 
-Surplus = „Solar Leistung“.
+<img width="600" height="230" alt="grafik" src="https://github.com/user-attachments/assets/05d3defb-7048-42c9-9cfe-d5053735c21c" />
 
-<img width="500" height="170" alt="grafik" src="https://github.com/user-attachments/assets/b6f8fb7b-532e-4e25-8e83-c0879b4fcea7" />
+<br>
+<br>
 
-Wenn die Solar-Leistung höher ist als die maximale Surplus-Leistung dann wird die Inverter-Leistung auf die Surplus-Leistung begrenzt.
-Wenn die Solar-Leistung kleiner ist als die maximale Surplus-Leistung dann wird die Inverter-Leistung auf die Solar-Leistung begrenzt.
-Wenn die Verbrauchs-Leistung höher ist als die Surplus-Leistung dann wird die fehlende Leistung aus der Batterie bezogen damit der Verbrauch gedeckt werden kann.
+Die Inverter AC-Leistung wird nach folgenden Regeln gebildet:
+* Wenn die Solar-Leistung höher ist als die maximale Surplus-Leistung, dann wird die Inverter-Leistung auf die Surplus-Leistung begrenzt.
+* Wenn die Solar-Leistung kleiner ist als die maximale Surplus-Leistung, dann wird die Inverter-Leistung auf die Solar-Leistung begrenzt.
+* Wenn die Verbrauchs-Leistung höher ist als die Surplus-Leistung, dann wird die fehlende Leistung aus der Batterie bezogen damit der Verbrauch gedeckt werden kann.
 
-Hinweise: 
+
+***
+### Hinweise: 
 * Die Solar-Leistung ist immer etwas höher als die Surplus-Leistung um die Verluste zu decken.
 * Die Regelgeschwindigkeit in Stage-II ist sehr langsam. Das hat damit zu tun das die Solarladeregler im Absorption- Float-Mode die maximal verfügbare Solarleistung nicht automatisch zur Verfügung stellen und wir nur langsam und schrittweise uns dieser Grenze nähern können.
 
