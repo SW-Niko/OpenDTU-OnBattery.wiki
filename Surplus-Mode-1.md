@@ -6,11 +6,12 @@
 ***
 ### Funktionsweise
 
-Stage-I wird beim Erreichen eines konfigurierbaren Schwellenwertes (SoC oder Spannung) gestartet und spätestens beim Erreichen vom Absorption-Mode gestoppt. In Stage-I wird ein Teil der Sonnen-Energie, die normalerweise für das Laden der Batterie bestimmt ist, für Surplus abgezweigt. Der andere Teil wird für die „Batterie Reserve Leistung“ reserviert.
+Solar-Surplus Stage-I (Bulk) wird beim Erreichen eines konfigurierbaren Schwellenwertes (SoC oder Spannung) gestartet und spätestens beim Erreichen vom Absorption-Mode gestoppt. In Stage-I wird ein Teil der Solar-Energie, die normalerweise für das Laden der Batterie bestimmt ist, für Surplus abgezweigt. Der andere Teil wird für eine „Batterie Reserve Leistung“ reserviert.
 
 Für die Berechnung, der „Batterie Reserve Leistung“ wird der aktuelle SoC, die aktuelle Uhrzeit und die verbleibende Zeit bis zum Sonnenuntergang verwendet. Das Vollladen der Batterie dauert damit länger und der Absorption Mode wird erst später erreicht. Trotzdem wird versucht die Batterie vor Sonnenuntergang auf 100% SoC zu laden.
 Die Berechnung der „Batterie Reserve Leistung“ ist mehr eine Art Prognose in die Zukunft und diese Prognose wird nicht immer zutreffen. Wenn sich die Wetterlage dramatisch ändert oder wenn der Verbrauch sich erheblich erhöht, dann wird höchstwahrscheinlich die Prognose der „Batterie Reserve Leistung“ falsch sein.
 Bei Verwendung von Stage-I geht man anders als in Stage-II ein Risiko ein, dass die Batterie nicht vollgeladen wird. Wer das nicht will, muss den Start-SoC auf 100% stellen.
+Für Stage-I gibt es verschiedene Optionen und Feinabstimmungen. Ich würde empfehlen erst mal alles auf Default zu lassen und erst nach und nach an der Feinabstimmung zu drehen. 
 
 **Normal-Mode:**
 
@@ -36,7 +37,11 @@ Konfiguriert wird "Solar-Surplus" über Einstellungen -> Dynamic Power Limiter
 **Aktiviere Solar-Surplus:** Aktiviert Solar-Surplus<br>
 **Solar-Surplus Leistungslimit:** Legt die maximale Leistung für Surplus fest. Bei einem Wert von 0W wird automatisch die Gesamtleistung aller batteriebetriebenen Inverter verwendet.<br>
 **Solar-Surplus Feinabstimmung:** Ermöglicht den Zugang zu weiteren Konfigurationsdaten.<br>
-**Solar-Surplus Sicherheits-Zeit:** <br>
+**Solar-Surplus Sicherheits Zeit:** Für die Berechnung, der für die Batterie zu reservierenden Leistung, wird die Zeit bis zum Sonnenuntergang verwendet. Die „Sicherheits Zeit' wird zusätzlich von der verbleibenden Zeit abgezogen. Richtwert = 60min.<br>
+**Solar-Surplus Sicherheits Faktor:** Die für die Batterie reservierte Leistung wird zusätzlich um einen Sicherheitsfaktor erhöht. Richtwert = 30%.<br>
+**Surplus Slope:** Aktiviert den Slope-Mode.<br>
+**Slope Netzbezug:** Netzbezug für den Slope Mode. Richtwert = -30W<br>
+**Slope Fall-Geschwindigkeit:** Geschwindigkeit mit der die Slope Leistung einem fallenden Verbrauch folgt. Richtwert = - Surplusl Leistungslimit / 100.<br>
 **Solar-Surplus Start-Schwellenwert:** Legt den Start-Schwellenwert fest. Es können wahlweise SoC oder Spannungswerte verwendet werden.
 
 ***
