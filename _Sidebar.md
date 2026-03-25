@@ -11,11 +11,11 @@
 * [[DC-Puls Widerstand|DC Puls Widerstand]]
 * [[MQTT Topics|Battery Guard MQTT Topics]]
 
-## Surplus
+## Solar Surplus
 
 * [[Übersicht|Übersicht Surplus]]
-* [[Stage-I / Bulk|Surplus Mode 1]]
-* [[Stage-II / Absorption|Surplus Mode 2]]
+* [[Stage-I / Bulk|Surplus Bulk]]
+* [[Stage-II / Absorption|Surplus Absorption]]
 
 ## Weitere Funktionen
 
