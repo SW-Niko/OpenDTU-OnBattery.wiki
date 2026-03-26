@@ -5,7 +5,7 @@ Surplus regelt die Inverter-Leistung auf Basis einer überschüssigen Solar-Leis
 * Die verfügbare Solar-Leistung muss höher sein als die durchschnittliche Leistung, die noch benötigt wird, um die Batterie bis zum Sonnenuntergang voll zu laden.
 * Die verfügbare Surplus Leistung muss höher sein, als die Leistung, die gerade im Haushalt verbraucht wird.
 
-<img width="600" height="260" alt="grafik" src="https://github.com/user-attachments/assets/5b7128bc-3dca-41b6-b047-e447a76bff71" />
+<img width="500" height="230" alt="grafik" src="https://github.com/user-attachments/assets/5b7128bc-3dca-41b6-b047-e447a76bff71" />
 
 ***
 ### Vorteile
@@ -43,14 +43,21 @@ Weil die Solar-Charger sich in den beiden Bereichen unterschiedlich verhalten gi
 ***
 ### Vergleich von Solar-Surplus mit Full Solar-Passthrough
 
-Beide Methoden nutzen zwar die überschüssige Solarleistung, aber sie haben unterschiedliche Regelungen, haben unterschiedliche Ziele und unterschiedliche Voraussetzungen. Welche Methode für die eigene Anlage die Günstigere ist kann ich nicht sagen. Vielleicht hilft eine Gegenüberstellung.
+Beide Methoden nutzen zwar die überschüssige Solarleistung, aber sie haben unterschiedliche Regelungen, haben unterschiedliche Ziele und unterschiedliche Voraussetzungen. Welche Methode ist für die eigene Anlage die Bessere? Vielleicht hilft eine Gegenüberstellung.
 
  text |  Solar-Passthrough  | Full Solar-Passthrough | Solar-Surplus
  --   | :--:             | :--:                     |  :--: 
-Ziel / Absicht | Die Batterie nicht entladen aber versuchen den Bedarf zu decken | Die Batterie nicht über einen definierten SoC Wert laden | Ein vollladen der Batterie nicht verhindern. Nur die überschüssige Energie verwenden.
+Ziel / Absicht | Die Batterie nicht entladen aber versuchen den Bedarf zu decken | Die Batterie nicht über einen definierten SoC Wert laden | Die Batterie nicht daran hindern 100% SoC zu erreichen. Nur die überschüssige Energie für Surplus verwenden.
 Einhaltung der Nulleinspeisung | Ja | Nein | Nein
 Entladen der Batterie zur Deckung des Bedarfs erlaubt | Nein | Ja | Ja
-Batterie auf 100% laden | Ja | Bedingt | Ja
+Batterie auf 100% laden | Ja | Nein(1) | Ja
 Funktioniert im Bulk-Mode | Ja | Ja | Ja
-Funktioniert im Absorption/Float-Mode | Ja | Bedingt | Ja
+Funktioniert im Absorption/Float-Mode | Ja | Nein(1) | Ja
 Eigenes Powerlimit | Nein | Nein | Ja
+
+
+(1) Full Solar-Passthrough regelt über ein Gleichgewicht der Energieflüsse. **Inverter-AC Power = Solar Power - Verluste**.<br>
+Full Solar-Passthrough kann die AC Power nur dann richtig einstellen, wenn die Verluste exact bekannt sind und wenn Sie sich nicht verändern.<br>
+Wenn die realen Verluste größer sind als die berechneten/konfigurierten Verluste, dann wird die fehlende Energie aus der Batterie genommen.<br>
+Wenn die realen Verluste kleiner sind als die berechneten/konfigurierten Verluste, dann wird im Bulk-Mode die überschüssige Energie in die Batterie geladen und im Absorption-Mode muss der Solarregler Abgabeleistung verringern.<br>
+Das führt dann zu dem Effekt, das die Solar-Leistung langsam immer weiter bis zum Bedarf absinkt.
