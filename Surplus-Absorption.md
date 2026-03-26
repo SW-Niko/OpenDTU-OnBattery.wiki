@@ -72,4 +72,7 @@ Informationen bekommt man über Info -> Solar-Surplus
 ***
 ### Logging
 
-In Arbeit
+Um weitere Informationen zu erhalten kann man den DPL Logging Level auf Debug stellen. Man bekommt dann einmal in der Minute einen Report.
+<br>
+
+[18:13:32.021] D (721220) battery: [Guard]<br> 
