@@ -2,7 +2,7 @@
 ***
 ### Funktionsweise
 
-Solar-Surplus Stage-II wird nur aktiv, wenn der Solar-Charger sich im Absorption/Float-Mode befindet. Hier ist die Batterie bereits/nahezu vollgeladen. Für die Batterie muss keine Leistung reserviert werden. Anders als bei Stage-I geht man in Stage-II kein Risiko ein und kann problemlos die gesamte verfügbare Solar-Leistung für Surplus nutzen.
+Solar-Surplus Stage-II wird nur aktiv, wenn der Solarladeregler sich im Absorption/Float-Mode befindet. Hier ist die Batterie bereits/nahezu vollgeladen. Für die Batterie muss keine Leistung reserviert werden. Anders als bei Stage-I geht man in Stage-II kein Risiko ein und kann problemlos die gesamte verfügbare Solar-Leistung für Surplus nutzen.
 
 
 Der Inverter wird nach folgenden Regeln gesteuert:
@@ -22,10 +22,11 @@ Der Inverter wird nach folgenden Regeln gesteuert:
 ***
 ### Hinweise: 
 * Die Solar-Leistung ist immer etwas höher als die Surplus-Leistung um die Verluste zu decken.
-* Die Surplus-Leistung folgt der Solar-Leistung mit eine spürbaren Verzögerungszeit. Das hat damit zu tun das die Solarladeregler im Absorption/Float-Mode der Solar-Leistung und der Energieentnahme durch die Inverter nur langsam folgen.
-* Beim Wechsel von Absorption-Mode in den Float-Mode wird vom Solar-Charger keine Energie geliefert bis die Spannung der Batterie bis zu Float-Spannung abgesunken ist. In dieser Zeit ruht Solar-Surplus auch.
-* Anders als bei Stufe-I ist in der Stufe-II keine Feinabstimmung nötig.
-* Per Default wird das Solar-Surplus Leistungslimit auf die Summe aller batteriebetriebenen Inverter festgelegt. Kleinere Werte können konfiguriert werden.
+* Die Surplus-Leistung folgt der Solar-Leistung mit einer spürbaren Verzögerungszeit. Das hat damit zu tun das die Solarladeregler im Absorption/Float-Mode der Solar-Leistung und der Energieentnahme durch die Inverter nur langsam folgen.
+* Beim Wechsel von Absorption-Mode in den Float-Mode wird vom Solarladeregler keine Energie geliefert bis die Spannung der Batterie bis zur Float-Spannung abgesunken ist. In dieser Zeit (wenige Minuten) steht auch keine Solar-Surplus Leistung zur Verfügung.
+* Anders als bei Stufe-I ist hier keine Feinabstimmung nötig und auch nicht möglich.
+* Per Default wird das Surplus Leistungslimit auf die Summe aller batteriebetriebenen Inverter festgelegt. Ein kleinerer Wert kann aber konfiguriert werden.
+* Wenn Solar-Surplus aktiviert ist wird Full Solar-Passthrough automatisch deaktiviert.
 
 ***
 ### Konfiguration
@@ -43,9 +44,9 @@ Konfiguriert wird "Solar-Surplus" über Einstellungen -> Dynamic Power Limiter
 
 | Element | Beschreibung |
 | --      | --           |
-| **Aktiviere Solar-Surplus:** | Aktiviert/Deaktiviert Solar-Surplus |
-| **Solar-Surplus Leistungslimit:** | Legt die maximale Leistung für Surplus fest. Bei einem Wert von 0W wird automatisch die Gesamtleistung aller batteriebetriebenen Inverter verwendet |
-| **Solar-Surplus Start-Schwellenwert.** | Legt den Start-Schwellenwert fest. Es können wahlweise SoC- oder Spannungswerte verwendet werden |
+| **Aktiviere Solar-Surplus:** | Aktiviert/Deaktiviert Solar-Surplus. |
+| **Solar-Surplus Leistungslimit:** | Legt die maximale Leistung für Surplus fest. Bei einem Wert von 0W wird automatisch die Gesamtleistung aller batteriebetriebenen Inverter verwendet. |
+| **Solar-Surplus Start-Schwellenwert.** | Legt den Start-Schwellenwert fest. Es können wahlweise SoC- oder Spannungswerte verwendet werden. |
 
 <br>
 
@@ -61,9 +62,9 @@ Informationen bekommt man über Info -> Solar-Surplus
 | Element | Beschreibung |
 | --      | --           |
 | **Status:** | Zeigt an ob Stage-II aktiviert oder nicht aktiviert ist. |
-| **Zustand:** | Stage-II ist Aktiv oder nicht Aktiv. |
+| **Zustand:** | Stage-II ist gerade aktiv oder nicht aktiv. |
 | **Qualität der Regelung:** | Gibt Auskunft wie gut die Stufenregelung auf dem System funktioniert. |
-| **Zuletzt aktiv:** | Zeitbereich wann Stage-II zu letzten mal aktiv war |
+| **Zuletzt aktiv:** | Zeitbereich wann Stage-II zu letzten mal aktiv war. |
 
 <br>
 
@@ -74,4 +75,4 @@ Informationen bekommt man über Info -> Solar-Surplus
 Um weitere Informationen zu erhalten kann man den DPL Logging Level auf Debug stellen. Man bekommt dann einmal in der Minute einen Report.
 <br>
 
-[18:13:32.021] D (721220) battery: [Guard]<br> 
+[18:13:32.021] D (721220) dynamicPowerLimiter: [Surplus]<br> 
