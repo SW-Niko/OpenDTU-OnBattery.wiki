@@ -2,18 +2,30 @@
 ***
 ### Funktionsweise
 
-Solar-Surplus Stage-I (Bulk) wird beim Erreichen eines konfigurierbaren Schwellenwertes (SoC oder Spannung) gestartet und spätestens beim Erreichen vom Absorption-Mode gestoppt. In Stage-I wird ein Teil der Solar-Energie, die normalerweise für das Laden der Batterie bestimmt ist, für Surplus abgezweigt. Der andere Teil wird für eine „Batterie Reserve Leistung“ reserviert.
+Solar-Surplus Stage-I wird nur aktiv, wenn der Solarladeregler sich im Bulk-Mode befindet. Stage-I wird beim Erreichen eines konfigurierbaren Start-Schwellenwertes (SoC oder Spannung) gestartet und spätestens beim Erreichen vom Absorption-Mode wieder gestoppt. In Stage-I wird ein Teil der Solar-Energie für die Batterie reserviert und der andere Teil wird für Surplus verwendet.
 
-Für die Berechnung, der „Batterie Reserve Leistung“ wird der aktuelle SoC, die aktuelle Uhrzeit und die verbleibende Zeit bis zum Sonnenuntergang verwendet. Das Vollladen der Batterie dauert damit länger und der Absorption Mode wird erst später erreicht. Trotzdem wird versucht die Batterie vor Sonnenuntergang auf 100% SoC zu laden.
-Die Berechnung der „Batterie Reserve Leistung“ ist mehr eine Art Prognose in die Zukunft und diese Prognose wird nicht immer zutreffen. Wenn sich die Wetterlage dramatisch ändert oder wenn der Verbrauch sich erheblich erhöht, dann wird höchstwahrscheinlich die Prognose der „Batterie Reserve Leistung“ falsch sein.
-Bei Verwendung von Stage-I geht man anders als in Stage-II ein Risiko ein, dass die Batterie nicht vollgeladen wird. Wer das nicht will, muss den Start-SoC auf 100% stellen.
-Für Stage-I gibt es verschiedene Optionen und Feinabstimmungen. Ich würde empfehlen erst mal alles auf Default zu lassen und erst nach und nach an der Feinabstimmung zu drehen. 
+Für die Berechnung, der „Batterie Reserve“ wird der aktuelle SoC, die aktuelle Uhrzeit und die verbleibende Zeit bis zum Sonnenuntergang verwendet. Surplus-Energie steht nur zur Verfügung wen es rechnerisch möglich ist, die Batterie vor Sonnenuntergang auf 100% SoC zu laden.
+Die Berechnung der „Batterie Reserve“ ist eine Art Prognose in die Zukunft und diese Prognose wird nicht immer eintreffen. Wenn sich die Wetterlage dramatisch ändert oder wenn der Verbrauch sich erheblich erhöht, dann wird höchstwahrscheinlich die Prognose der „Batterie Reserve“ falsch sein.
+Bei Verwendung von Stage-I geht man ein Risiko ein, dass die Batterie doch nicht vollgeladen wird. 
+Wer das nicht will, muss den Start-SoC auf 100% stellen. Dann wird nur Stage-II verwendet und dort gibt es kein Risiko, weil die Batterie bereits aufgeladen ist.
+Für Stage-I gibt es verschiedene Optionen und Feinabstimmungen um das Risiko zu verändern. Ich würde empfehlen erst mal alles auf Default zu lassen und erst nach und nach an der Feinabstimmung zu drehen. 
+
+Im Normal-Mode wird der Inverter wird nach folgenden Regeln gesteuert:
+* Von der Solar-Leistung wird die Batterie Reserve abgezogen. Der Rest steht für Surplus zur Verfügung.
+* Wenn die Surplus-Leistung höher als das Surplus Leistungslimit ist, dann wird die Inverter-Leistung auf das Leistungslimit begrenzt.
+* Wenn die Surplus-Leistung kleiner als das Surplus Leistungslimit ist, dann wird die Inverter-Leistung auf die Surplus-Leistung begrenzt.
+* Wenn die Verbrauchs-Leistung höher als die aktuelle Surplus-Leistung ist, dann wird die Inverter-Leistung auf die Verbrauchs-Leistung geregelt. Die fehlende Leistung wird aus der Batterie bezogen.
 
 **Normal-Mode:**
 
 <img width="600" height="230" alt="grafik" src="https://github.com/user-attachments/assets/05a0c23c-1b0f-4b68-995c-9fe3e5c24f37" />
 
 <img width="600" height="230" alt="grafik" src="https://github.com/user-attachments/assets/5433bc4d-3f9f-4065-a59d-b3007e9a497f" />
+
+
+Im Slope-Mode wird der Inverter wird nach folgenden Regeln gesteuert:
+* Von der Solar-Leistung wird die Batterie Reserve abgezogen. Der Rest steht für Surplus (Slope-Mode) zur Verfügung.
+* 
 
 
 **Slope-Mode:**
