@@ -1,9 +1,5 @@
 
 ***
-### In Arbeit...
-
-
-***
 ### Funktionsweise
 
 Solar-Surplus Stage-I (Bulk) wird beim Erreichen eines konfigurierbaren Schwellenwertes (SoC oder Spannung) gestartet und spätestens beim Erreichen vom Absorption-Mode gestoppt. In Stage-I wird ein Teil der Solar-Energie, die normalerweise für das Laden der Batterie bestimmt ist, für Surplus abgezweigt. Der andere Teil wird für eine „Batterie Reserve Leistung“ reserviert.
@@ -30,19 +26,49 @@ Für Stage-I gibt es verschiedene Optionen und Feinabstimmungen. Ich würde empf
 Konfiguriert wird "Solar-Surplus" über Einstellungen -> Dynamic Power Limiter
 
 <img width="600" height="355" alt="grafik" src="https://github.com/user-attachments/assets/0dacc3fb-1468-4e9a-ae9f-90eba7c8136f" />
-
 <br>
 <br>
+<img width="600" height="155" alt="grafik" src="https://github.com/user-attachments/assets/d7f9909f-a637-4590-95f2-122eefa6f5ee" />
+<br>
+<br>
+<br>
 
-**Aktiviere Solar-Surplus:** Aktiviert Solar-Surplus<br>
-**Solar-Surplus Leistungslimit:** Legt die maximale Leistung für Surplus fest. Bei einem Wert von 0W wird automatisch die Gesamtleistung aller batteriebetriebenen Inverter verwendet.<br>
-**Solar-Surplus Feinabstimmung:** Ermöglicht den Zugang zu weiteren Konfigurationsdaten.<br>
-**Solar-Surplus Sicherheits Zeit:** Für die Berechnung, der für die Batterie zu reservierenden Leistung, wird die Zeit bis zum Sonnenuntergang verwendet. Die „Sicherheits Zeit' wird zusätzlich von der verbleibenden Zeit abgezogen. Richtwert = 60min.<br>
-**Solar-Surplus Sicherheits Faktor:** Die für die Batterie reservierte Leistung wird zusätzlich um einen Sicherheitsfaktor erhöht. Richtwert = 30%.<br>
-**Surplus Slope:** Aktiviert den Slope-Mode.<br>
-**Slope Netzbezug:** Netzbezug für den Slope Mode. Richtwert = -30W<br>
-**Slope Fall-Geschwindigkeit:** Geschwindigkeit mit der die Slope Leistung einem fallenden Verbrauch folgt. Richtwert = - Surplusl Leistungslimit / 100.<br>
-**Solar-Surplus Start-Schwellenwert:** Legt den Start-Schwellenwert fest. Es können wahlweise SoC oder Spannungswerte verwendet werden.
+| Element | Beschreibung |
+| --      | --           |
+| **Aktiviere Solar-Surplus:** | Aktiviert Solar-Surplus. |
+| **Solar-Surplus Leistungslimit:** | Legt die maximale Leistung für Surplus fest. Bei einem Wert von 0W wird automatisch die Gesamtleistung aller batteriebetriebenen Inverter verwendet. |
+| **Solar-Surplus Feinabstimmung:** | Ermöglicht den Zugang zu weiteren Konfigurationsdaten. |
+| **Solar-Surplus Sicherheits Zeit:** | Für die Berechnung, der für die Batterie zu reservierenden Leistung, wird die Zeit bis zum Sonnenuntergang verwendet. Die „Sicherheits Zeit' wird zusätzlich von der verbleibenden Zeit abgezogen. Richtwert = 60min. |
+| **Solar-Surplus Sicherheits Faktor:** | Die für die Batterie reservierte Leistung wird zusätzlich um einen Sicherheitsfaktor erhöht. Richtwert = 30%. |
+| **Surplus Slope:** | Aktiviert den Slope-Mode. |
+| **Slope Netzbezug:** | Netzbezug für den Slope Mode. Richtwert = -30W. |
+| **Slope Fall-Geschwindigkeit:** | Geschwindigkeit mit der die Slope Leistung einem fallenden Verbrauch folgt. Richtwert = - Surplusl Leistungslimit / 100. |
+| **Solar-Surplus Start-Schwellenwert:** | Legt den Start-Schwellenwert fest. Es können wahlweise SoC oder Spannungswerte verwendet werden. |
 
 ***
-### Infos
+### Information
+Informationen bekommt man über Info -> Solar-Surplus
+
+<img width="600" height="215" alt="grafik" src="https://github.com/user-attachments/assets/44f6b9c8-0696-44d4-be85-d14eb0f0f2ae" />
+
+<br>
+<br>
+
+| Element | Beschreibung |
+| --      | --           |
+| **Status:** | Zeigt an ob Stage-II aktiviert oder nicht aktiviert ist. |
+| **Zustand:** | Stage-II ist gerade aktiv oder nicht aktiv. |
+| **Momentane Slope Leistung:** | Die aktuelle Slope-Leistung. |
+| **Maximale Slope Leistung:** | Die maximale Slope-Leistung. |
+| **Reservierte Batterieleistung:** | Diese Leistung wird für die Batterie reserviert, damit sie bis Sonnenuntergang auf 100% SoC geladen wird. |
+| **Zuletzt aktiv:** | Zeitbereich wann Stage-II zu letzten mal aktiv war. |
+
+<br>
+
+***
+### Logging
+
+Um weitere Informationen zu erhalten kann man den DPL Logging Level auf Debug stellen. Man bekommt dann einmal in der Minute einen Report.
+<br>
+
+[18:13:32.021] D (721220) dynamicPowerLimiter: [Surplus]<br> 
