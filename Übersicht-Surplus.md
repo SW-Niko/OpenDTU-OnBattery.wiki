@@ -1,32 +1,38 @@
 
 ***
-### Grundprinzip "Solar-Surplus"
+### Grundprinzip von Solar-Surplus
 Surplus regelt die Inverter-Leistung auf Basis einer überschüssigen Solar-Leistung. Überschüssige Solar-Leistung ist dann vorhanden, wenn folgende Bedingungen erfüllt sind:
-* Die verfügbare Solar-Leistung muss höher sein als die durchschnittliche Leistung, die noch benötigt wird, um die Batterie bis zum Sonnenuntergang voll zu laden.
+* Die verfügbare Solar-Leistung muss höher sein als die durchschnittliche Leistung, die noch benötigt wird, um die Batterie bis zum Sonnenuntergang voll zu laden. Entfällt wenn der Solarregler den Absorption-Mode erreicht hat.
 * Die verfügbare Surplus Leistung muss höher sein, als die Leistung, die gerade im Haushalt verbraucht wird.
+
+<br>
+
+Beispiel:
+Solar-Leistung = 1000W, Reserve für die Batterie = 0W, Surplus-Leistung = 800W, Inverter-Leistung = 800W.<br>
+Es gibt keine Regelverluste bei einer Änderung der Verbrauchsleistung/Interval-Last.
 
 <img width="500" height="230" alt="grafik" src="https://github.com/user-attachments/assets/5b7128bc-3dca-41b6-b047-e447a76bff71" />
 
 ***
-### Vorteile
+### Vorteile von Solar-Surplus
 Im Prinzip wird mehr Leistung ins AC-Netz eingespeist als im Haushalt gerade verbraucht wird.
 Jetzt stellt sich vermutlich die Frage: „Warum soll ich Energie verschenken?“
 Nun, da hat jeder seine eigene Philosophie. Man sollte aber auch bedenken, dass Solar-Surplus nicht nur Energie verschenkt, sondern auch die Rentabilität der Anlage erhöht.
 
 Vorteile:
-* Verringerung von Energiebezug aus dem Netz, um Regelverluste auszugleichen. Immer dann, wenn der Verbrauch ansteigt, benötigt die Verbrauchs-Regelung etwas Zeit, um den Inverter nachzustellen. Dieser Energieanteil wird dann vom Netz bezogen.
+* Verringerung von Energie-Import aus dem Netz. Immer dann, wenn der Verbrauch ansteigt, benötigt die Null-Regelung etwas Zeit, um den Inverter nachzustellen. Dieser Energieanteil wird dann vom Netz bezogen.
 * Optimiertes Verhalten bei stark schwankenden Lasten. Wenn die maximal mögliche Leistung eingespeist wird, dann ist es egal ob ein Verbraucher Intervall-Leistung zieht. Stichwort: Waschmaschine/Intervall-Last.
 * Aktive Verwendung des Überschusses. Z.B kann man in dieser Zeit Geräte mit internem Akku laden. (Staubsauger, Akkubohrer usw.)
 
 ***
 ### Regelungsbereich
 
-"Solar-Surplus" kann angewendet werden, wenn die Batterie vollgeladen ist bzw. wenn der Solar-Charger sich im Absorption/Float-Mode befindet, aber auch wenn die Batterie noch nicht vollgeladen ist und der Solar-Charger sich im Bulk-Mode befindet.
+Solar-Surplus kann angewendet werden, wenn die Batterie vollgeladen ist bzw. wenn der Solarregler sich im Absorption/Float-Mode befindet, aber auch wenn die Batterie noch nicht vollgeladen ist und der Solarregler sich im Bulk-Mode befindet.
 
 <img width="600" height="215" alt="grafik" src="https://github.com/user-attachments/assets/9633ec75-09dc-468c-a582-e1d0831f6363" />
 <br>
 <br>
-Weil die Solar-Charger sich in den beiden Bereichen unterschiedlich verhalten gibt es intern auch zwei unterschiedliche Regelungen.
+Weil die Solarregler sich in den beiden Bereichen unterschiedlich verhalten gibt es intern auch zwei unterschiedliche Regelungen.
 <br>
 <br>
 
@@ -39,6 +45,23 @@ Weil die Solar-Charger sich in den beiden Bereichen unterschiedlich verhalten gi
 * Die Batterie ist bereits vollgeladen, es muss keine Leistung reserviert werden.
 * Die gesamte verfügbare Solarenergie kann für Surplus verwendet werden.
 
+<br>
+
+Mit dem Startwert kann man festlegen ob Stage-I/II oder nur Stage-II verwendet wird.
+
+
+***
+### Anforderungen an das System
+
+Solar-Surplus stellt einige wenige Anforderungen an das System. 
+
+* Surplus funktioniert nur mit Invertern, die an einer Batterie und an einem oder mehreren Solarladereglern betrieben werden. Smart-Batterie Inverter werden nicht unterstützt.
+* Mindestens ein Solarregler muss Informationen über den aktuellen Beriebs-Mode liefern. (Bulk, Absorption, Float)
+* Von der Batterie wird der Strom benötigt.
+* Für Stage-I wird zusätzlich der SoC Wert benötigt.
+
+Surplus überprüft automatisch, ob alle Voraussetzungen erfüllt sind und verweigert gegebenenfalls die Ausführung.<br>
+Im Gegensatz "Full Solar-Passthrough" ist Surplus in der Lage die „gesamte Solarleistung" alternativ auch über die Batterie Leistung und die Inverter Leistung zu berechnen. Damit ist eine Verbindung zu allen Solarladereglern nicht notwendig.
 
 ***
 ### Vergleich von Solar-Surplus mit Full Solar-Passthrough
