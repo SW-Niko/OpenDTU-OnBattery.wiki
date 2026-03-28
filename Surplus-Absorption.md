@@ -55,7 +55,7 @@ Konfiguriert wird "Solar-Surplus" über Einstellungen -> Dynamic Power Limiter
 ### Information
 Informationen bekommt man über Info -> Solar-Surplus
 
-<img width="600" height="155" alt="grafik" src="https://github.com/user-attachments/assets/8613b12b-c30b-46ef-85f8-714880729060" />
+<img width="600" height="700" alt="grafik" src="https://github.com/user-attachments/assets/462a9fc7-718d-4ac0-951c-f385ad7adfd1" />
 
 <br>
 <br>
