@@ -66,13 +66,14 @@ Konfiguriert wird "Solar-Surplus" über Einstellungen -> Dynamic Power Limiter
 ### Information
 Informationen bekommt man über Info -> Solar-Surplus
 
-<img width="600" height="215" alt="grafik" src="https://github.com/user-attachments/assets/44f6b9c8-0696-44d4-be85-d14eb0f0f2ae" />
+<img width="600" height="700" alt="grafik" src="https://github.com/user-attachments/assets/1ba9e010-6b52-4e6c-a3a4-2ca3088362c2" />
 
 <br>
 <br>
 
 | Element | Beschreibung |
 | --      | --           |
+| **System Anforderungen** | Wenn alle Anforderungen an das System erfüllt sind wird "All fulfilled" angezeigt. Ansonsten bekommt man einen Fehler-Hinweis. 
 | **Status:** | Zeigt an ob Stage-II aktiviert oder nicht aktiviert ist. |
 | **Zustand:** | Stage-II ist gerade aktiv oder nicht aktiv. |
 | **Momentane Slope Leistung:** | Die aktuelle Slope-Leistung. |
