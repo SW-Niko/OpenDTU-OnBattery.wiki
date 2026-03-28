@@ -3,11 +3,11 @@
 Bei den Schwellwerten muss man sich entscheiden, ob man SoC oder Spannung verwendet. Allerdings haben beide Optionen spezifische Nachteile.
 
 **SoC - Problem**<br>
-Der von der Batterie/BMS berechnete SoC-Wert driftet vom realen Wert weg. Mit der Zeit wird der Unterschied immer größer und das verursacht Fehler bei allen Vergleichen mit irgendwelchen SoC-Schwellwerten. Im schlimmsten Fall, wird der Inverter wegen dem fehlerhaft berechneten SoC-Wert nicht abgeschaltet, was zur Folge hat, das die Notabschaltung des BMS eingreift und die Batterie abschaltet.<br>
+Der von der Batterie/BMS berechnete SoC-Wert driftet vom realen Wert weg. Mit der Zeit wird der Unterschied immer größer und das verursacht Fehler bei allen Vergleichen mit irgendwelchen SoC-Schwellwerten. Im schlimmsten Fall, wird der Inverter wegen dem falschen SoC-Wert nicht abgeschaltet, was zur Folge hat, das die Notabschaltung des BMS eingreift und die Batterie abschaltet.<br>
 Das Auseinanderdriften der SoC-Werte kann begrenzt werden, wenn der SoC in regelmäßigen Abständen kalibriert wird. Und das funktioniert normalerweise über eine Vollladung der Batterie auf 100% SoC.<br>
 <br>
 **Spannung - Problem**<br>
-Die Ausgangsspannung der Batterie wird stark vom Innenwiderstand und von der Entnahmeleistung oder Ladeleistung beeinflusst. Und das verursacht Fehler bei allen Vergleichen mit irgendwelchen Spannungs-Schwellwerten. Bei der Stop-Schwelle wird meistens zu früh ausgeschaltet und man lässt einen Teil der Energie ungenutzt in der Batterie. Bei der Start-Schwelle wird dagegen zu früh eingeschaltet. Man ist also gezwungen, den Abstand zwischen der Stop-Spannungs-Schwelle und Start-Spannungs-Schwelle unnötig groß zu machen, um mehrfache kurzzeitige Zustandswechsel zu vermeiden.<br>
+Die Ausgangsspannung der Batterie wird stark vom Innenwiderstand und von der Entnahmeleistung oder Ladeleistung beeinflusst. Das verursacht Fehler bei allen Vergleichen mit irgendwelchen Spannungs-Schwellwerten. Bei der Stop-Schwelle wird meistens zu früh ausgeschaltet und man lässt einen Teil der Energie ungenutzt in der Batterie. Bei der Start-Schwelle wird dagegen zu früh eingeschaltet. Man ist also gezwungen, den Abstand zwischen der Stop-Spannungs-Schwelle und Start-Spannungs-Schwelle unnötig groß zu machen, um mehrfache kurzzeitige Zustandswechsel zu vermeiden.<br>
 Auch das kann verhindert werden, wenn für die Vergleiche mit Spannungs-Schwellen die Leerlaufspannung der Batterie verwendet wird. Und die Leerlaufspannung kann man berechnen.<br>
 <br>
 **Batteriezellen Ausgleich - Problem**<br>
@@ -18,7 +18,7 @@ Die BMS haben unterschiedliche Methoden, wie und wann ein Zellen-Ausgleich durch
 
 ***
 ### Funktionen des "Battery Guard"
-Der "Battery Guard" überwacht und unterstützt die Batterie mit mehreren optional aktivierbaren Funktionen:
+Der "Battery Guard" überwacht und unterstützt die Batterie mit mehreren optionalen Funktionen:
 
 [[Batteriestrom-Kompensation:|Batteriestrom Kompensation]]<br>
 Kompensation von Entlade- und Ladeströmen, über eine kontinuierliche Berechnung der Batterie-Leerlaufspannung.<br>
