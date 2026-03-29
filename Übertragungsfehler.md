@@ -28,9 +28,18 @@ Auf meinem System habe ich drei VE.Direct Verbindungen (2xSolarregler, 1xSmartSh
 
 <br>
 
+
+***
+
+### Konfiguration
+
+Eine Konfiguration ist nicht erforderlich.
+
 ***
 ### Informationen
 
+Informationen werden im LiveView bei den Geräten mit VE.Direct angezeigt.
+ 
 
 ***
 ### Logging
