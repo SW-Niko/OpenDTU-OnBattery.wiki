@@ -14,7 +14,7 @@ Sehr häufig erscheint dann auch die Meldung **"124 Switched off by remote contr
 * Standby wegen Unterschreitung des minimalen Leistungslimits.
 
 ***
-### Beschreibung
+### Lösung
 Mit "Standby erlauben" wird das Verhalten des Inverters festgelegt, wenn der Bedarf unter die untere Leistungsgrenze des Inverters fällt.<br>
 Ist Standby erlaubt, dann wird der Inverter in den Standby versetzt.<br>
 Ist Standby **nicht** erlaubt, dann wird der Inverter auf die untere Leistungsgrenze gesetzt.<br>
