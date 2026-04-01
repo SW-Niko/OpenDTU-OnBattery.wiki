@@ -15,7 +15,7 @@ Sehr häufig erscheint dann auch die Meldung **"124 Switched off by remote contr
 
 ***
 ### Beschreibung
-Mit "Standby erlauben" wird das Verhalten des Inverters festgelegt, wenn der Energiebedarf unter die untere Leistungsgrenze des Inverters fällt.<br>
+Mit "Standby erlauben" wird das Verhalten des Inverters festgelegt, wenn der Bedarf unter die untere Leistungsgrenze des Inverters fällt.<br>
 Ist Standby erlaubt, dann wird der Inverter in den Standby versetzt.<br>
 Ist Standby **nicht** erlaubt, dann wird der Inverter auf die untere Leistungsgrenze gesetzt.<br>
 <br>
@@ -23,7 +23,7 @@ Diese Option gibt es schon länger für Solar-Inverter und für Smart-Battery-In
 
 ***
 ### Konfiguration
-Diese Option findet man im DPL und sie muss individuell für jeden Inverter konfiguriert werden.
+Die Standby Option findet man im DPL und sie muss individuell für jeden Inverter konfiguriert werden.
 
 <img width="320" height="160" alt="grafik" src="https://github.com/user-attachments/assets/ecff5ccd-1f7a-4078-9a70-1d3d257c5e9a" /> 
 
