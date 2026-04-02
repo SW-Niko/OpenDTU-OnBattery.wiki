@@ -20,7 +20,7 @@
 ## Weitere Funktionen
 
 * [[Laufzeitdaten|Laufzeitdaten]]
-* [[Standby (Stromquelle: Batterie)|Standby]]
+* [[Standby, Battery-Powered-Inverter|Standby]]
 * [[Batterie, 100% SoC Zeitpunkt|100% SoC Zeitpunkt]]
 * [[Batterie, Nennkapazität|Batterie Kapazität]]
 * [[VE.Direct, Übertragungsfehler|Übertragungsfehler]]
