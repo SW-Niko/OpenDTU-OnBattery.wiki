@@ -88,3 +88,5 @@ Full Solar-Passthrough kann die AC Power nur dann richtig einstellen, wenn die V
 Wenn die realen Verluste größer sind als die berechneten/konfigurierten Verluste, dann wird die fehlende Energie aus der Batterie genommen.<br>
 Wenn die realen Verluste kleiner sind als die berechneten/konfigurierten Verluste, dann wird im Bulk-Mode die überschüssige Energie in die Batterie geladen und im Absorption-Mode ist der Solarregler gezwungen seine Abgabeleistung verringern.<br>
 Das führt dann zu dem Effekt, das die Solar-Leistung im Absorption-Mode langsam immer weiter bis zum Bedarf absinkt.
+
+**Surplus hat dieses Problem nicht**, weil er für den Bulk-Mode und für den Absorption-Mode unterschiedliche Regelungen hat und nicht über ein Gleichgewicht der Energiemengen regelt. 
