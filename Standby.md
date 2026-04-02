@@ -4,7 +4,7 @@ Ein kurzzeitiges Unterschreiten der unteren Leistungsgrenze des Inverters führt
 Sehr häufig erscheint dann auch die Meldung **"124 Switched off by remote control"** in der Ereignisliste. Der Inverter wird zwar wieder aus dem Standby geholt, aber das dauert ein paar Sekunden. Das kurzzeitige Unterscheiten kann z.B. durch folgende Ereignisse ausgelöst werden:
 * Integrationszeit des Powermeters zu kurz.
 * Inverter liefert falsche oder ungenaue AC Power Werte
-* Abschaltung von Verbrauchern mit hoher Leistung
+* Anschalten oder Abschalten von Verbrauchern mit hoher Leistung
 * Zwei oder mehr Inverter in Kombination mit dynamischen Lasten
 * Die Messwerterfassung von Inverter und Powermeter sind nicht synchron.
 
