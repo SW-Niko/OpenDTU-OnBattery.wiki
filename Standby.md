@@ -1,7 +1,8 @@
 ***
 ### Problem
-Ein kurzzeitiges Unterschreiten der unteren Leistungsgrenze des Inverters führt dazu, das der Inverter in den Standby versetzt wird.<br>
-Sehr häufig erscheint dann auch die Meldung **"124 Switched off by remote control"** in der Ereignisliste. Der Inverter wird zwar wieder aus dem Standby geholt, aber das dauert ein paar Sekunden. Das kurzzeitige Unterscheiten kann z.B. durch folgende Ereignisse ausgelöst werden:
+Ein kurzzeitiges Unterschreiten der unteren Leistungsgrenze des Inverters führt dazu, das der Inverter in den Standby versetzt wird. Sehr häufig erscheint dann auch die Meldung **"124 Switched off by remote control"** im Eventlog. Der Inverter wird zwar wieder aus dem Standby geholt, aber das dauert ein paar Sekunden. Wenn das öfter auftritt dann verringert sich dadurch auch die Effektivität der Anlage.<br> 
+<br>
+Das kurzzeitige Unterschreiten kann z.B. durch folgende Ereignisse ausgelöst werden:
 * Integrationszeit des Powermeters zu kurz.
 * Inverter liefert falsche oder ungenaue AC Power Werte
 * Anschalten oder Abschalten von Verbrauchern mit hoher Leistung
@@ -33,5 +34,5 @@ Die Standby Option findet man im DPL und sie muss individuell für jeden Inverte
 
 | Element | Beschreibung |
 | --      | --           |
-| **Standby aktiviert:** | Der Inverter wird in den Standby versetzt. Das ist das Standard Verhalten.|
-| **Standby deaktiviert:** | Der Inverter wird auf das minimale Leistungslimit gesetzt.|
+| **Standby aktiviert:** | Der Inverter wird in den Standby versetzt, wenn der Bedarf unter die untere Leistungsgrenze fällt. Das ist das Standard Verhalten.|
+| **Standby deaktiviert:** | Der Inverter wird auf das minimale Leistungslimit gesetzt, wenn der Bedarf unter die untere Leistungsgrenze fällt.|
