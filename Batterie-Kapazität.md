@@ -2,12 +2,20 @@
 ***
 ### Beschreibung
 
-Die Nennkapazität ist ein wichtiger Batterieparameter. Wenn sie bekannt ist können interessante Dinge berechnet werden.<br>
-Zum Beispiel:
-* Wie lange dauert es noch bis die Batterie vollgeladen ist?
-* Wie viel Energie ist in der Batterie gespeichert?
-* Reicht die Energie bis zum Sonnenaufgang?
-* Der "Battery Guard" verwendet die Nennspannung für die DC-Pulse Widerstands Berechnung.
+Die Nennkapazität und die Nennspannung sind wichtige Batterieparameter. Wenn sie bekannt sind können interessante Werte berechnet werden.<br>
+
+<br>
+
+Aktuell werden beide Werte in folgenden Funktionen verwendet:
+* Der Battery-Guard verwendet die Nennspannung für die DC-Pulse Widerstands Berechnung. Als Fallback wenn kein SoC-Wert zur Verfügung steht.
+* Solar-Surplus verwendet die Nennkapazität um in Stage-I die Batterie Kapazitätsberechnungen zu machen.
+
+<br>
+
+Noch in Entwicklung ist ein "Energie Optimierer, der die beiden Werte für folgende Berechnungen verwendet:
+* Wie lange dauert es noch bis die Batterie vollgeladen ist. 
+* Wie viel Energie ist in der Batterie gespeichert.
+* Reicht die in der Batterie gespeicherte Energie bis zum Sonnenaufgang.
 
 <br>
 
