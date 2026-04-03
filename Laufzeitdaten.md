@@ -6,7 +6,7 @@ Bei einem Neustart werden die Daten automatisch wieder geladen. Zum Beispiel wir
 
 Eine automatische Speicherung der Daten erfolgt nur bei folgenden Ereignissen:
 1. Wenn über die WebUI eine neue Version eingespielt wird.
-2. Wenn über die WebUI ein Reset ausgelöst wird.
+2. Wenn über die WebUI ein Neustart ausgelöst wird.
 3. Immer kurz nach Mitternacht um 00:05 Uhr.
 4. Nach einer Speicherung ist für 10 Minuten keine weitere Speicherung möglich.
 
