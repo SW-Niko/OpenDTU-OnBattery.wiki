@@ -1,5 +1,5 @@
 ***
-### Ursachen für Übertragungsfehler auf der VE.Direct Schnittstelle
+### Problem: Übertragungsfehler auf der VE.Direct Schnittstelle
 
 Auf der VE.Direct Schnittstelle werden die Daten zusammen mit einer Checksumme übertragen. Dadurch ist es möglich Übertragungsfehler zu erkennen. Einige Übertragungsfehler sind kein Problem aber wenn zu viele auftreten kann es zu Problemen führen.
 
@@ -21,7 +21,7 @@ Ausführung der Verbindungen:
 * Leitungslänge ca. 1m.
 * Die Leitung ist nicht geschirmt aber hat verdrillte Adern.
 * Galvanische Trennung über Isolator-IC ADuM 1201.
-* Leitungen nicht zusammen mit Leitungen verlegt die ein hohes Störpotential aufweisen.
+* Leitung nicht zusammen mit anderen Leitungen verlegt, die ein hohes Störpotential aufweisen.
 
 <br>
 
@@ -31,7 +31,12 @@ Ausführung der Verbindungen:
 
 
 ***
+### Lösung
 
+Übertragungsfehler kann man bereits über die Protokollierung erkennen. Allerdings ist das etwas mühsam die Daten zu loggen und dann auszuwerten.
+Einfacher geht es jetzt über eine automatische Fehlersummierung und einer Anzeige der "Übertragungsfehler pro Tag" bei den einzelnen Geräten auf der WebUI.
+
+***
 ### Konfiguration
 
 Eine Konfiguration ist nicht erforderlich.
@@ -47,7 +52,7 @@ Die durchschnittlichen Übertragungsfehler pro Tag werden in der Live-Ansicht be
 <br>
  
 **Hinweis:**<br> 
-Ein Zurücksetzen des Fehlerzählers auf 0 ist nur über einen Software Neustart oder über das erneute Aktivieren der Schnittstelle möglich. Dazu muss man die Schnittstelle deaktivieren/speichern und nach ein paar Sekunden wieder aktivieren/speichern.
+Ein Zurücksetzen des Fehlerzählers auf 0 ist nur über einen Software Neustart möglich.
 
  
 ***
@@ -56,7 +61,7 @@ Ein Zurücksetzen des Fehlerzählers auf 0 ist nur über einen Software Neustart
 Über die Protokollierung werden noch genauere Informationen ausgegeben. Dazu muss die Protokollierung von "VE.Direct" auf "Info" oder höher eingestellt werden.
 
 **Beispiel:**<br>
-veDirect: [MPPT 10/9] Average transmission errors per day: 3.0 1/d<br>
-veDirect: [MPPT 10/9] Total Sum: 3, Frame Timeout: 0, Text Checksum: 1<br>
-veDirect: [MPPT 10/9] Hex Checksum: 0, Hex Buffer: 0, Nested Hex: 0<br>
-veDirect: [MPPT 10/9] Debug Buffer: 0, Unknown Data: 0, Invalid Char: 2<br>
+veDirect: [MPPT 10/9] Average transmit errors per day: 3.0 1/d<br>
+veDirect: [MPPT 10/9] Frame Timeout: 0, Text Checksum: 1, Hex Checksum: 0<br>
+veDirect: [MPPT 10/9] Hex Buffer: 0, Nested Hex: 0, Debug Buffer: 0<br>
+veDirect: [MPPT 10/9] Invalid Char: 2<br>
