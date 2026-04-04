@@ -40,7 +40,8 @@ Beispiel: Normal-Mode
 
 ***
 ### Konfiguration Solar-Surplus
-Konfiguriert wird "Solar-Surplus" über Einstellungen -> Dynamic Power Limiter
+Konfiguriert wird "Solar-Surplus" über Einstellungen -> Dynamic Power Limiter.<br>
+Zusätzlich muss auch noch die [Batteriekapazität](https://github.com/SW-Niko/OpenDTU-OnBattery/wiki/Batterie-Kapazit%C3%A4t) konfiguriert werden.
 
 <img width="600" height="355" alt="grafik" src="https://github.com/user-attachments/assets/0dacc3fb-1468-4e9a-ae9f-90eba7c8136f" />
 <br>
@@ -61,19 +62,6 @@ Konfiguriert wird "Solar-Surplus" über Einstellungen -> Dynamic Power Limiter
 | **Slope Netzbezug:** | Netzbezug für den Slope Mode. Richtwert = -30W. |
 | **Slope Fall-Geschwindigkeit:** | Geschwindigkeit mit der die Slope Leistung einem fallenden Verbrauch folgt. Richtwert = - Surplusl Leistungslimit / 100. |
 | **Solar-Surplus Start-Schwellenwert:** | Legt den Start-Schwellenwert fest. Es können wahlweise SoC oder Spannungswerte verwendet werden. |
-
-
-***
-### Konfiguration Batteriekapazität
-
-Für die Berechnung der "Batterie Reserve" wird die Batteriekapazität benötigt. Die wird über Einstellungen -> Batterie konfiguriert.
-
-Bild
-
-| Element | Beschreibung |
-| --      | --           |
-| **Nennspannung:** | Aktiviert Solar-Surplus. |
-| **Nennkapazität** | Text |
 
 
 ***
