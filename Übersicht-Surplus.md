@@ -81,6 +81,7 @@ Batterie auf 100% laden | Ja | Nein(1) | Ja
 Funktioniert im Bulk-Mode | Ja | Ja | Ja
 Funktioniert im Absorption/Float-Mode | Ja | Nein(1) | Ja
 Eigenes Powerlimit | Nein | Nein | Ja
+Benötigt die Gesamtleistung von allen Solarreglern für die Regelung | Ja | Ja | Nein
 
 
 (1) Full Solar-Passthrough regelt über ein Gleichgewicht der Energiemengen. **Inverter-AC Power = Solar Power - Verluste**.<br>
