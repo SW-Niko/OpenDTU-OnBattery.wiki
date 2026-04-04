@@ -2,7 +2,7 @@
 ***
 ### Grundprinzip von Solar-Surplus
 Surplus regelt die Inverter-Leistung auf Basis einer überschüssigen Solar-Leistung. Überschüssige Solar-Leistung ist dann vorhanden, wenn folgende Bedingungen erfüllt sind:
-* Die verfügbare Solar-Leistung muss höher sein als die durchschnittliche Leistung, die noch benötigt wird, um die Batterie bis zum Sonnenuntergang voll zu laden. Entfällt wenn der Solarregler den Absorption-Mode erreicht hat.
+* Die verfügbare Solar-Leistung muss höher sein als die durchschnittliche Leistung, die noch benötigt wird, um die Batterie bis zum Sonnenuntergang voll zu laden. (Diese Bedingung ist automatisch erfüllt, wenn der Solarregler sich im Absorption/Float-Mode befindet).
 * Die verfügbare Surplus Leistung muss höher sein, als die Leistung, die gerade im Haushalt verbraucht wird.
 
 <br>
@@ -32,7 +32,7 @@ Solar-Surplus kann angewendet werden, wenn die Batterie vollgeladen ist bzw. wen
 <img width="600" height="215" alt="grafik" src="https://github.com/user-attachments/assets/9633ec75-09dc-468c-a582-e1d0831f6363" />
 <br>
 <br>
-Weil die Solarregler sich in den beiden Bereichen unterschiedlich verhalten gibt es intern auch zwei unterschiedliche Regelungen.
+Weil die Solarregler sich in den beiden Bereichen unterschiedlich verhalten, gibt es intern auch zwei unterschiedliche Regelungen.
 <br>
 <br>
 
@@ -47,7 +47,7 @@ Weil die Solarregler sich in den beiden Bereichen unterschiedlich verhalten gibt
 
 <br>
 
-Mit dem Startwert kann man festlegen ob Stage-I/II oder nur Stage-II verwendet wird.
+Mit dem Start-Schwellenwert kann man festlegen ob Stage-I/II oder nur Stage-II verwendet wird. Wenn man beabsichtigt nur Stage-II zu verwenden dann sollte man einen Startwert von 100% SoC oder etwas darunter verwenden.
 
 
 ***
@@ -57,8 +57,8 @@ Solar-Surplus stellt einige wenige Anforderungen an das System.
 
 * Surplus funktioniert nur mit Invertern, die an einer Batterie und an einem oder mehreren Solarladereglern betrieben werden. Smart-Batterie Inverter werden nicht unterstützt.
 * Mindestens ein Solarregler muss Informationen über den aktuellen Beriebs-Mode liefern. (Bulk, Absorption, Float)
-* Von der Batterie wird der Strom benötigt.
-* Für Stage-I wird zusätzlich der SoC Wert benötigt.
+* Von der Batterie wird der aktuelle Strom-Wert benötigt.
+* Für Stage-I wird zusätzlich der SoC-Wert benötigt.
 
 Surplus überprüft automatisch, ob alle Voraussetzungen erfüllt sind und verweigert gegebenenfalls die Ausführung.<br>
 Im Gegensatz "Full Solar-Passthrough" ist Surplus in der Lage die „gesamte Solarleistung" alternativ auch über die Batterie Leistung und die Inverter Leistung zu berechnen. Damit ist eine Verbindung zu allen Solarladereglern nicht notwendig.
@@ -81,7 +81,7 @@ Batterie auf 100% laden | Ja | Nein(1) | Ja
 Funktioniert im Bulk-Mode | Ja | Ja | Ja
 Funktioniert im Absorption/Float-Mode | Ja | Nein(1) | Ja
 Eigenes Powerlimit | Nein | Nein | Ja
-Benötigt die Gesamtleistung von allen Solarreglern für die Regelung | Ja | Ja | Nein
+Benötigt die Gesamtleistung von allen Solarreglern | Ja | Ja | Nein
 
 
 (1) Full Solar-Passthrough regelt über ein Gleichgewicht der Energiemengen. **Inverter-AC Power = Solar Power - Verluste**.<br>
