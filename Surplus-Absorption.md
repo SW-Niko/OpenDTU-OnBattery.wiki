@@ -63,7 +63,7 @@ Informationen bekommt man über Info -> Solar-Surplus
 | --      | --           |
 | **Status:** | Zeigt an ob Stage-II aktiviert oder nicht aktiviert ist. |
 | **Zustand:** | Stage-II ist gerade aktiv oder nicht aktiv. |
-| **Qualität der Regelung:** | Gibt Auskunft wie gut die Stufenregelung auf dem System funktioniert. |
+| **Qualität der Regelung:** | Gibt Auskunft wie gut die Stufenregelung auf dem System funktioniert. Es gibt: No data, Excellent, Good, Bad, Very bad |
 | **Zuletzt aktiv:** | Zeitbereich wann Stage-II zu letzten mal aktiv war. |
 
 <br>
