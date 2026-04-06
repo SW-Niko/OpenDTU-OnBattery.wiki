@@ -91,4 +91,22 @@ Informationen bekommt man über Info -> Solar-Surplus
 Um weitere Informationen zu erhalten kann man den DPL Logging Level auf Debug stellen. Man bekommt dann einmal in der Minute einen Report.
 <br>
 
-[18:13:32.021] D (721220) dynamicPowerLimiter: [Surplus]<br> 
+dynamicPowerLimiter: [Surplus]<br> 
+dynamicPowerLimiter: [Surplus] ---------------- Surplus Report (every minute) ----------------<br> 
+dynamicPowerLimiter: [Surplus] Surplus: Enabled, State: Reserve battery power<br> 
+dynamicPowerLimiter: [Surplus] Surplus power: 222W [0W - 300W]<br> 
+dynamicPowerLimiter: [Surplus] Regulation quality: No data<br> 
+dynamicPowerLimiter: [Surplus] Requirements: All fulfilled<br> 
+dynamicPowerLimiter: [Surplus]<br>  
+dynamicPowerLimiter: [Surplus] 1) Stage-I (Bulk): Enabled / Active<br> 
+dynamicPowerLimiter: [Surplus] Solar power: 435W, Reserved power: 198W, Surplus: 222W<br> 
+dynamicPowerLimiter: [Surplus] Safety factor: 30%, Safety time: 60min<br> 
+dynamicPowerLimiter: [Surplus] Slope Mode: Active, Slope Power: 113W [0W - 222W]<br> 
+dynamicPowerLimiter: [Surplus] Slope Target: -20W, Slope decrease factor: -3W/s<br> 
+dynamicPowerLimiter: [Surplus] Time remaining until exit/sunset: 01:42<br> 
+dynamicPowerLimiter: [Surplus] Last active time: 06-Apr 15:03 - ongoing<br> 
+dynamicPowerLimiter: [Surplus]<br>  
+dynamicPowerLimiter: [Surplus] 2) Stage-II (Absorption/Float): Enabled / Not active<br> 
+dynamicPowerLimiter: [Surplus] Last active time: No data<br> 
+dynamicPowerLimiter: [Surplus] ---------------------------------------------------------------<br> 
+dynamicPowerLimiter: [Surplus]<br>  
