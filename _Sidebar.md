@@ -24,3 +24,4 @@
 * [[Batterie, 100% SoC Zeitpunkt|100% SoC Zeitpunkt]]
 * [[Batterie, Nennkapazität|Batterie Kapazität]]
 * [[VE.Direct, Übertragungsfehler|Übertragungsfehler]]
+* [[DPL, Regelungsgeschwindigkeit|Regelungsgeschwindigkeit]]
