@@ -1,5 +1,13 @@
 In Arbeit ....
 
+***
+### Problem
+
+Die DPL-Regelschleife läuft schon ziemlich schnell, aber an einigen Stellen gibt es noch Luft nach oben.
+Allerdings ist das auch eine gefährliche Stellschraube, wenn zu schnell geregelt wird, dann wird die Regelschleife instabil und es kommt zum Schwingen.
+
+<img width="450" height="750" alt="grafik" src="https://github.com/user-attachments/assets/d9b56f09-8cd2-4e31-8d67-c0484801e211" />
+
 
 ***
 ### Stable-Time
@@ -18,9 +26,10 @@ dynamicPowerLimiter: [Controller] Stable-Time: max power of all active inverters
 
 
 ***
-### Intervall-Time (Powermeter)
+### Powermeter-Intervall-Time
 
 
 
 ***
-### Settle-Time
+### Settling-Time
+***
