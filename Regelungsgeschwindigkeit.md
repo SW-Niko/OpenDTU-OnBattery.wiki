@@ -11,14 +11,16 @@ Allerdings ist das auch eine gefährliche Stellschraube, wenn zu schnell geregel
 
 ***
 ### Stable-Time
-Die Stable-Time verhindert ein unnötiges hochfrequentes Durchlaufen der DPL-Regelschleife. Aber … es gibt einen Fall bei dem die „Stable time“ eher stört und das ist bei einer plötzlichen Leistungsänderung wie z.B. bei Intervall-Lasten.
+Die Stable-Time verhindert ein unnötiges hochfrequentes Durchlaufen der DPL-Regelschleife, wenn kein Verstärker Limit verändert wurde. Aber … es gibt einen Fall bei dem die „Stable time“ eher stört und das ist bei einer plötzlichen Leistungsänderung.
 
-Die Idee ist: Die Stable-Time zu überspringen, wenn eine ausreichende Leistungsänderung über das Powermeter festgestellt wird.
-Damit verkürzt sich die Reaktionszeit zwischen Leistungsänderung und neuem Inverter Limit um ca. 1 Sekunde.
+Die Idee ist, die Stable-Time zu überspringen, wenn eine ausreichende Leistungsänderung festgestellt wird.
+Damit verkürzt sich die Reaktionszeit zwischen einer Leistungsänderung und einem neuem Inverter Limit um 0-1 Sekunden.
+* Bei einem Anstieg des Verbrauchs wird die Inverter-Leistung schneller erhöht und man reduziert importierte Energie aus dem öffentlichen Netz.
+* Bei einem Abfall des Verbrauchs wird die Inverter-Leistung schneller verringert und man reduziert exportierte Energie in das öffentlichen Netz. 
 
-**Protokoll**
+<br>
 
-Zum Testen gibt es eine kleine Information die alle 30 Sekunden angezeigt wird.
+Zum Testen gibt es eine kleine Information, die alle 30 Sekunden angezeigt wird. Dazu muss die DPL Protokollierung auf Info oder höher gestellt werden.
 
 dynamicPowerLimiter: [Controller] Stable-Time: save time total: 232s, less export energy: 0.678Wh, less import energy: 1.037Wh<br>
 dynamicPowerLimiter: [Controller] Stable-Time: max power of all active inverters: 300W, min power of one active inverter: 22W<br>
