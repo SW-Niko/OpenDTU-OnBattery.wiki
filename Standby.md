@@ -1,12 +1,15 @@
 ***
+### Status: Am 10.04.26 im Upstream in den development branch eingepflegt. 👍 
+
+***
 ### Problem
 Ein kurzzeitiges Unterschreiten der unteren Leistungsgrenze des Inverters führt dazu, das der Inverter in den Standby versetzt wird. Sehr häufig erscheint dann auch die Meldung **"124 Switched off by remote control"** im Eventlog. Der Inverter wird zwar wieder aus dem Standby geholt, aber das dauert ein paar Sekunden. Wenn das öfter auftritt dann verringert sich dadurch auch die Effektivität der Anlage.<br> 
 <br>
 Das kurzzeitige Unterschreiten kann z.B. durch folgende Ereignisse ausgelöst werden:
 * Integrationszeit des Powermeters zu kurz.
-* Inverter liefert falsche oder ungenaue AC Power Werte
-* Anschalten oder Abschalten von Verbrauchern mit hoher Leistung
-* Zwei oder mehr Inverter in Kombination mit dynamischen Lasten
+* Inverter liefert falsche oder ungenaue AC Power Werte (24V Systeme).
+* Anschalten oder Abschalten von Verbrauchern mit hoher Leistung.
+* Zwei oder mehr Inverter in Kombination mit dynamischen Lasten.
 * Die Messwerterfassung von Inverter und Powermeter sind nicht synchron.
 
 **Achtung:** Nicht verwechseln mit dem absichtlichen Standby, weil die Batterie unter den Stop-Schwellenwert gefallen ist. Dieser Standby wird nicht beeinflusst. Mit anderen Worten es gibt:
@@ -20,7 +23,7 @@ Mit "Standby erlauben" wird das Verhalten des Inverters festgelegt, wenn der Bed
 Ist Standby erlaubt, dann wird der Inverter in den Standby versetzt.<br>
 Ist Standby **nicht** erlaubt, dann wird der Inverter auf die untere Leistungsgrenze gesetzt.<br>
 <br>
-Diese Option gibt es schon länger für Solar-Inverter und für Smart-Battery-Inverter und **jetzt auch für Batterie-Inverter.**
+Diese Option gibt es schon länger für Solar-Inverter und für Smart-Battery-Inverter und **jetzt auch für Battery-Inverter.**
 
 ***
 ### Konfiguration
