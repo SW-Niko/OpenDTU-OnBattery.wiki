@@ -12,7 +12,7 @@ Aktuell werden beide Werte in folgenden Funktionen verwendet:
 
 <br>
 
-Noch in Entwicklung ist ein "Energie Optimierer, der die beiden Werte für folgende Berechnungen verwendet und daraus das Target optimiert:
+Noch in Entwicklung ist ein "Energie Optimierer, der die beiden Werte für folgende Berechnungen verwendet und daraus den angestrebten Netzbezug optimiert:
 * Wie lange dauert es noch bis die Batterie vollgeladen ist. 
 * Wie viel Energie ist in der Batterie gespeichert.
 * Reicht die in der Batterie gespeicherte Energie bis zum Sonnenaufgang.
