@@ -2,7 +2,7 @@
 ***
 ### Beschreibung
 
-Die Nennkapazität und die Nennspannung sind wichtige Batterieparameter. Wenn sie bekannt sind können interessante Werte berechnet werden.<br>
+Die Nennkapazität und die Nennspannung sind wichtige Batterieparameter. Wenn sie bekannt sind können interessante Werte daraus berechnet werden.<br>
 
 <br>
 
@@ -12,7 +12,7 @@ Aktuell werden beide Werte in folgenden Funktionen verwendet:
 
 <br>
 
-Noch in Entwicklung ist ein "Energie Optimierer, der die beiden Werte für folgende Berechnungen verwendet:
+Noch in Entwicklung ist ein "Energie Optimierer, der die beiden Werte für folgende Berechnungen verwendet und daraus das Target optimiert:
 * Wie lange dauert es noch bis die Batterie vollgeladen ist. 
 * Wie viel Energie ist in der Batterie gespeichert.
 * Reicht die in der Batterie gespeicherte Energie bis zum Sonnenaufgang.
