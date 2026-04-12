@@ -11,11 +11,16 @@ Das kurzzeitige Unterschreiten kann z.B. durch folgende Ereignisse ausgelöst we
 * Anschalten oder Abschalten von Verbrauchern mit hoher Leistung.
 * Zwei oder mehr Inverter in Kombination mit dynamischen Lasten.
 * Die Messwerterfassung von Inverter und Powermeter sind nicht synchron.
+* Die minimale Inverter-Leistung liegt unterhalb des minimalen Verbrauchs. 
 
-**Achtung:** Nicht verwechseln mit dem absichtlichen Standby, weil die Batterie unter den Stop-Schwellenwert gefallen ist. Dieser Standby wird nicht beeinflusst. Mit anderen Worten es gibt:
+**Achtung:**<br> 
+Nicht verwechseln mit dem absichtlichen Standby, weil die Batterie unter den Stop-Schwellenwert gefallen ist. Dieser Standby wird nicht beeinflusst. Mit anderen Worten es gibt:
 
 * Standby wegen Batterie unter dem Stop-Schwellenwert.
 * Standby wegen Unterschreitung des minimalen Leistungslimits.
+
+<br>
+Wenn die minimale Inverter-Leistung unterhalb des minimalen Verbrauchs liegt, dann ist das deaktivieren der Option eher nachteilig, weil dann teilweise Energie in das öffentliche Netz exportiert wird.
 
 ***
 ### Lösung
