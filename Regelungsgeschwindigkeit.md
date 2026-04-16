@@ -28,12 +28,15 @@ Auf meinem System wird eine Leistungsänderung aus ausreichend bewertet, wenn di
 In Arbeit...
 ### Powermeter-Intervall-Time
 
-Die Intervall-Time legt fest wie schnell Daten ausgelesen werden. Generell gilt "Je schneller desto besser", aber zu schnell kann auch zu Problemen führen.
+Die Intervall-Time legt fest wie oft Daten ausgelesen werden. Generell gilt "Je schneller desto besser", aber zu schnell kann auch zu Problemen führen.
 
-Ich habe an meinem Shelly 3PM (Http+Json) einige Untersuchungen durchgeführt.
+Ich habe an meinem Shelly-3em (Http+Json) einige Untersuchungen durchgeführt.
 
-Soweit ich das beurteilen kann misst das 3PM über ein Zeitfenster von 1 Sekunde die Energie und berechnet daraus die Leistung. Man erhält also einen Leistungswert der über 1 Sekunde gemittelt wurde. Dieser Wert wird gespeichert und kann ausgelesen werden bis nach 1 Sekunde der nächste Wert gemessen wurde. Es macht also keinen Sinn, die Messwerte mehrmals in einer Sekunde zu lesen, weil man immer den gleichen Wert erhalten würde.
+Soweit ich das beurteilen kann, misst das 3em über ein Zeitfenster von 1 Sekunde die Energie und berechnet daraus die Leistung. Man erhält also einen Leistungswert der über 1 Sekunde gemittelt wurde. Dieser Wert wird gespeichert und kann dann ausgelesen werden. Nach einer weiteren Sekunde stet der nächste Wert bereit. Es macht also keinen Sinn, die Messwerte mehrmals in einer Sekunde zu lesen, weil man immer den gleichen Wert erhalten würde.
 
+Trotzdem würde ich beim 3em nicht empfehlen eine Intervall-Zeit von 1 Sekunden zu verwenden. Das liegt daran das Shelly-3em und die DTU sind nicht synchronisiert. Wenn beide mit der gleichen Frequenz laufen dann misst man immer zu gleichen Zeitpunkt oder er verschiebt sich langsam in eine oder in die andere Richtung. Besser ist es, wenn man die Intervall-Zeit leicht unterschiedlich zur Shelly Intervall-Zeit macht. 10% mehr oder weniger ist ein in der Technik üblicher Versatz. Ich verwende 0.9 Sekunden. Dann erhält man im Mittel einen Messwert der 0.5 Sekunden alt ist. 
+
+<img width="600" height="190" alt="grafik" src="https://github.com/user-attachments/assets/41e9848e-dcf7-4771-8f78-b9e88c400a0f" />
  
 
 
