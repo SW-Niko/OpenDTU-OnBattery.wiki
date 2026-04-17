@@ -37,8 +37,16 @@ Soweit ich das beurteilen kann, misst das 3em über ein Zeitfenster von 1 Sekund
 Trotzdem würde ich beim 3em nicht empfehlen eine Intervall-Zeit von 1 Sekunden zu verwenden. Das liegt daran das Shelly-3em und die DTU sind nicht synchronisiert. Wenn beide mit der gleichen Frequenz laufen dann misst man immer zu gleichen Zeitpunkt oder er verschiebt sich langsam in eine oder in die andere Richtung. Besser ist es, wenn man die Intervall-Zeit leicht unterschiedlich zur Shelly Intervall-Zeit macht. 10% mehr oder weniger ist ein in der Technik üblicher Versatz. Ich verwende 0.9 Sekunden. Dann erhält man im Mittel einen Messwert der 0.5 Sekunden alt ist. 
 
 <img width="600" height="190" alt="grafik" src="https://github.com/user-attachments/assets/41e9848e-dcf7-4771-8f78-b9e88c400a0f" />
- 
 
+<br>
+<br>
+ 
+Jetzt wird aber nicht jeder ein Shelly-3em verwenden, darum habe ich die Powermeter Protokollierung etwas erweitert. Alle 30 Sekunden werden folgende Informationen ausgegeben.
+
+powerMeter: [HTTP/JSON] Average interval time: 1018ms, [Min: 940, Max: 3877]<br>
+powerMeter: [HTTP/JSON] Average poll time: 117ms, [Min: 39, Max: 2638]<br>
+powerMeter: [HTTP/JSON] Poll/Http errors per day: 100.0<br>
+powerMeter: [HTTP/JSON] Identical data: 0.3% [18 of 5844 polls]<br>
 
 ***
 In Arbeit...
