@@ -25,7 +25,6 @@ _dynamicPowerLimiter: [Controller] Stable-Time: power range: 22W - 300W, minimum
 Auf meinem System wird eine Leistungsänderung aus ausreichend bewertet, wenn die Änderung mindestens 16W beträgt und wenn die Änderung innerhalb 22W-300W bleibt, beginnt oder endet. Zum Beispiel: Ein Sprung von 50W auf 2000W beginnt im Regelbereich und ist damit ausreichend. Ein Sprung von 500W auf 2000W ist nicht im Regelbereich und deshalb auch nicht ausreichend. 
 
 ***
-In Arbeit...
 ### Powermeter-Intervall-Time
 
 Die Intervall-Time legt fest wie oft Daten ausgelesen werden. Generell gilt "Je schneller desto besser", aber zu schnell kann auch zu Problemen führen.
@@ -51,4 +50,11 @@ powerMeter: [HTTP/JSON] Identical data: 0.3% [18 of 5844 polls]<br>
 ***
 In Arbeit...
 ### Settling-Time
+
+Die Settling Time wird angewendet, wenn der Inverter ein neues Limit bekommen hat. Es ist die Zeit zwischen dem Einstellen eines neuen Limits und bis wir einen neuen Wert vom Powermeter akzeptieren.
+
+Es gibt keinen einheitlichen Wert weil es abermals stark vom verwendeten Powermeter abhängt. Und genau dorthin gehört der Wert verschoben. Weg von einem festen Wert im DPL und hin zu einem individuellen Wert für das Powermeter. Notfalls auch konfigurierbar.
+
+Beim Shelly-3em liegt die Settling-Time zwischen 1-2 Sekunden. Ich verwende den Mittelwert bei 1.5 Sekunden.
+ 
 ***
