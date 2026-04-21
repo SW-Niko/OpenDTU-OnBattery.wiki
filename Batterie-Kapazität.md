@@ -39,3 +39,5 @@ Die entsprechenden Eingabefelder werden dann automatisch ausgeblendet.
 
 Wenn gültige Werte (> 0) vorhanden sind, werden sie im Live-View bei den Batteriedaten angezeigt.
 
+<img width="310" height="300" alt="grafik" src="https://github.com/user-attachments/assets/0829013e-6b73-4263-801d-2b507ec011d7" />
+
