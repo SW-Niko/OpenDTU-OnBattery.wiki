@@ -30,7 +30,7 @@ Die Konfiguration der Nennkapazität und der Nennspannung findet man unter Einst
 <br>
 
 **Hinweis:**<br>
-Wenn die Daten im BMS bereits vorhanden sind und vom Batterie Provider ünterstützt werden, dann ist eine manuelle Konfiguration der Daten nicht notwendig.
+Wenn die Daten im BMS bereits vorhanden sind und das Auslesen vom Batterie Datenanbieter unterstützt wird, dann ist eine manuelle Konfiguration nicht notwendig.
 Die entsprechenden Eingabefelder werden dann automatisch ausgeblendet.
 
 
