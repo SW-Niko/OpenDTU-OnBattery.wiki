@@ -61,7 +61,7 @@ Ein Zurücksetzen des Fehlerzählers auf 0 ist nur über einen Software Neustart
 Über die Protokollierung werden noch genauere Informationen ausgegeben. Dazu muss die Protokollierung von "VE.Direct" auf "Info" oder höher eingestellt werden.
 
 **Beispiel:**<br>
-veDirect: [MPPT 10/9] Average transmit errors per day: 3.0 1/d<br>
+veDirect: [MPPT 10/9] Average transmit errors per day: 3.2 1/d<br>
 veDirect: [MPPT 10/9] Frame Timeout: 0, Text Checksum: 1, Hex Checksum: 0<br>
 veDirect: [MPPT 10/9] Hex Buffer: 0, Nested Hex: 0, Debug Buffer: 0<br>
-veDirect: [MPPT 10/9] Invalid Char: 2<br>
+veDirect: [MPPT 10/9] Invalid Char: 3<br>
