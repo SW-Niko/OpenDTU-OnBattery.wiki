@@ -8,21 +8,25 @@ Die DPL-Regelschleife läuft schon ziemlich schnell, aber an einigen Stellen gib
 
 ***
 ### Stable-Time
-Die Stable-Time verhindert ein unnötiges hochfrequentes Durchlaufen der DPL-Regelschleife, wenn kein Verstärker Limit verändert wurde. Aber … es gibt einen Fall bei dem die „Stable time“ eher stört und das ist bei einer plötzlichen Leistungsänderung.
+Die Stable-Time verhindert ein unnötiges hochfrequentes Durchlaufen der DPL-Regelschleife, wenn kein Verstärker Limit verändert wurde. Aber … es gibt einen Fall ... bei dem die „Stable time“ eher stört und das ist wenn das Powermeter eine "hohe" Leistungsänderung meldet aber die DPL-Regelschleife noch die Stable-Time abwartet.
 
 Die Idee ist, die Stable-Time zu überspringen, wenn eine ausreichende Leistungsänderung festgestellt wird.
 Damit verkürzt sich die Reaktionszeit zwischen einer Leistungsänderung und einem neuem Inverter Limit um 0-1 Sekunden.
 * Bei einem Anstieg des Verbrauchs wird die Inverter-Leistung schneller erhöht und man reduziert die importierte Energie aus dem öffentlichen Netz.
 * Bei einem Abfall des Verbrauchs wird die Inverter-Leistung schneller verringert und man reduziert die exportierte Energie in das öffentlichen Netz. 
 
+Eine Leitungsänderung wird als ausreichend betrachtet wenn:
+* Die Änderung muss mindestens dem doppelten Target entsprechen.
+* Die Änderung muss innerhalb des Regelbereichs sein oder zu mindestens dort starten oder enden.
+ 
 <br>
 
-Eine Konfiguration ist nicht notwendig. Testweise habe ich zusätzlich eine Messung der eingesparten Zeit und der Energie eingebaut. Die Informationen werden alle 30 Sekunden im Logging angezeigt. Dazu muss die DPL Protokollierung auf Info oder höher gestellt werden.
+Testweise habe ich zusätzlich eine Messung der eingesparten Zeit und der Energie eingebaut. Die Informationen werden alle 30 Sekunden im Logging angezeigt. Dazu muss die DPL Protokollierung auf Info oder höher gestellt werden.
 
-_dynamicPowerLimiter: [Controller] Stable-Time: save time total: 232s, less export energy: 0.678Wh, less import energy: 1.037Wh<br>_
-_dynamicPowerLimiter: [Controller] Stable-Time: power range: 22W - 300W, minimum power change: 16W"<br>_
+_dynamicPowerLimiter: [Controller] Stable-Time: save time total: 232s, less export energy: 0.678Wh, less import energy: 1.037Wh<br>
+_dynamicPowerLimiter: [Controller] Stable-Time: power range: 22W - 300W, minimum power change: 16W"<br>
 
-Auf meinem System wird eine Leistungsänderung aus ausreichend bewertet, wenn die Änderung mindestens 16W beträgt und wenn die Änderung innerhalb 22W-300W bleibt, beginnt oder endet. Zum Beispiel: Ein Sprung von 50W auf 2000W beginnt im Regelbereich und ist damit ausreichend. Ein Sprung von 500W auf 2000W ist nicht im Regelbereich und deshalb auch nicht ausreichend. 
+Auf meinem System wird eine Leistungsänderung aus ausreichend bewertet, wenn die Änderung mindestens 16W beträgt und wenn die Änderung innerhalb 22W-300W bleibt, beginnt oder endet. Zum Beispiel: Ein Sprung von 50W auf 2000W beginnt im Regelbereich und ist damit ausreichend. Ein Sprung von 500W auf 2000W ist nicht im Regelbereich und deshalb wird die Stable-Time auch nicht übersprungen. 
 
 ***
 ### Powermeter-Intervall-Time
