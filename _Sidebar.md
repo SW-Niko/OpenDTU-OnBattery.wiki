@@ -26,3 +26,4 @@
 * [[Batterie, Nennkapazität|Batterie Kapazität]]
 * [[VE.Direct, Übertragungsfehler|Übertragungsfehler]]
 * [[DPL, Regelungsgeschwindigkeit|Regelungsgeschwindigkeit]]
+* [[nRF24, Übertragungsqualität HM-xxx|NRF24||
