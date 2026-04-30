@@ -16,6 +16,7 @@
 * [[Übersicht|Übersicht Surplus]]
 * [[Stage-I / Bulk|Surplus Bulk]]
 * [[Stage-II / Absorption|Surplus Absorption]]
+* [[Beispiel / Sonniger Tag|Beispiel]]
 
 ## Weitere Funktionen
 
