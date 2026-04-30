@@ -2,7 +2,7 @@
 ***
 ### Ein sonniger Tag
 
-Ich habe den Verlauf von Solar-Surplus an einem sonnigen Tag aufgezeichnet um die Vorteile das Systems zu demonstrieren.
+Ich habe den Verlauf von Solar-Surplus an einem sonnigen Tag aufgezeichnet um die Vorteile demonstrieren.
 
 * Automatische Anpassung des Netzbezugs von +8W auf -20W
 * Verhalten bei Intervall-Last: Waschmaschine
@@ -13,10 +13,15 @@ Ich habe den Verlauf von Solar-Surplus an einem sonnigen Tag aufgezeichnet um di
 ***
 ### Konfiguration von DPL und Solar-Surplus
 
+Solar-Surplus bietet ja einige Optionen. Ich starte bei 60% SoC und verwende in Stage-I (Bulk) den Slope-Mode.
+
+<br>
+
 Konfiguration DPL:<br>
 
 <img width="600" height="160" alt="image" src="https://github.com/user-attachments/assets/57010415-9526-421a-bdc9-71a8891ad188" />
 
+<br>
 <br>
 <br>
 
@@ -71,9 +76,9 @@ Konfiguration Solar-Surplus:<br>
 ***
 ### Fazit
 
-* Solar-Surplus war von 09-59 - 19:32 aktiv.
-* Ab ca. 13:12 stand die maximale Surplus Leistung von 300W zur Verfügung.
-* Von 14:00 - 15:30 lief die Intervall-Last Waschmaschine. Surplus lieferte konstant 300W.
+* Solar-Surplus war von 09:59 - 19:32 aktiv.
+* Ab 13:12 stand die maximale Surplus Leistung im Slope-Mode von 300W zur Verfügung.
+* Von 14:01 - 15:34 lief die Waschmaschine (Intervall-Last). Surplus lieferte konstant 300W.
 * Die Batterie wurde im Laufe des Tages auf 100% SoC aufgeladen.
-* Energieimport aus dem 230V Netz erst wenn die maximale Leistung der Solaranlage überschritten wurde.
-* Problemloser Übergang der Regelung von Bulk auf Absorption. 
+* Energieimport aus dem 230V Netz erst, wenn die maximale Leistung der Solaranlage überschritten wurde.
+* Problemloser Übergang der Regelung von Bulk auf Absorption und von Absorption auf Float. 
