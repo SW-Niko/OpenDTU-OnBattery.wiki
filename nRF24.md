@@ -1,4 +1,3 @@
-In Arbeit ...
 
 ***
 ### Problem
@@ -31,15 +30,17 @@ Und hier haben wir, meiner Meinung nach, ein Software-Problem. Die Kanal-Wechsel
 Diese drei Probleme verhageln jetzt gemeinsam die Funk-Statistik und machen damit die Fehlersuche kompliziert. Viel besser wäre es, wenn man aus der Funk-Statistik ableiten könnte, wo das Hauptproblem liegt.
 
 ***
-### Verbesserung
+### Channel-Hopping / Synchronisierung
 
 Für das Problem Channel-Hopping / Synchronisierung habe ich eine kleine Verbesserung erreicht.
-Auf meinem System mit einem HM-300 habe ich folgende Verbesserung erzielt.
+Auf meinem System mit einem HM-300 habe ich folgendes erreicht.
 
 Vorher:
 
 <img width="600" height="260" alt="grafik" src="https://github.com/user-attachments/assets/6e3dee17-6384-422f-bb79-c330137801eb" />
 
+<br>
+<br>
 
 Nachher:
 
@@ -52,5 +53,5 @@ Jetzt nicht nur auf die Prozentwerte schauen, sondern auf das Verhältnis von "T
 Vorher wurden im Schnitt **1.32** "TX Re-Request Fragmet" pro "RX Success" benötigt.<br>
 Und jetzt werden im Schnitt nur noch **0.42** benötigt.<br>
 
-**Die Regelung der Inverter geht spürbar besser und schneller. Ich arbeite jetzt mit einer Intervall-Zeit von 1 Sekunde.**
+**Die Regelung der Inverter geht spürbar besser und schneller. Ich arbeite jetzt mit einem Inverter Abfrageintervall von 1.2 Sekunden.**
 
