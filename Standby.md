@@ -1,5 +1,5 @@
 ***
-### Status: Am 10.04.26 im Upstream in den development branch eingepflegt. 👍 
+### Status: Im Upstream-Project ist die Funktion ebenfalls verfügbar (Seit Release 2026.05.18). 👍 
 
 ***
 ### Problem
