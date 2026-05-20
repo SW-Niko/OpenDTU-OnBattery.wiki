@@ -6,7 +6,7 @@ Die Hintergründe warum es diesen Fork gibt:
 * Meine Test-Hardware ist sehr eingeschränkt und darum benötige ich freiwillige Tester.
 * Nach wie vor werde ich versuchen alle Funktionen in das Upstream-Projekt zu bringen. 
  
-Deshalb stelle ich hier, aufbauend auf die aktuelle Version: [2026.03.31](https://github.com/hoylabs/OpenDTU-OnBattery/releases/tag/2026.03.31), einige zusätzliche Funktionen zum Testen bereit.<br>
+Deshalb stelle ich hier, aufbauend auf die aktuelle Version: [2026.05.18](https://github.com/hoylabs/OpenDTU-OnBattery/releases/tag/2026.05.18), einige zusätzliche Funktionen zum Testen bereit.<br>
 Eine kurze Beschreibung der zusätzlichen Funktionen, inklusive Konfiguration und weiteren Informationen, findet man hier in diesem Wiki.
 
 Verständliche Beschreibungen zu erstellen ist nicht wirklich mein Ding, und deshalb ist das Wiki für jeden editierbar.<br>
