@@ -18,6 +18,10 @@
 * [[Stage-II / Absorption|Surplus Absorption]]
 * [[Beispiel / Sonniger Tag|Beispiel]]
 
+## Energie Optimierer
+
+* [[Übersicht|Übersicht Energie Optimierer]]
+
 ## Weitere Funktionen
 
 * [[Laufzeitdaten|Laufzeitdaten]]
