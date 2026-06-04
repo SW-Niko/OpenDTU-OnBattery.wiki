@@ -8,4 +8,5 @@ Meine Anlage.
 <br>
 <br>
 
-* Das zusätzliche Inverter-Meter am AC-Ausgang des Inverters benötige ich damit bei 24VDC die volle Leistung des Inverters verwenden kann. 
+* Das zusätzliche Inverter-Meter am AC-Ausgang des Inverters benötige ich damit bei 24VDC die volle Leistung des Inverters verwenden kann.
+* Die Elektronik befindet sich in einem Stahlschrank (Brandschutz) unter dem TV. 
