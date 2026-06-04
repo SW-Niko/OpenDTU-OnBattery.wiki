@@ -5,6 +5,7 @@
 ## Meine Anlage
 
 * [[Plan|Plan]]
+* [[Bilder|Bilder]]
 
 ## Battery Guard
 
