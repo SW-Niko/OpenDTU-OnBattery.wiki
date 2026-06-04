@@ -2,6 +2,10 @@
 
 * [[Bitte Lesen ...|Home]]
 
+## Meine Anlage
+
+* [[Plan|Plan]]
+
 ## Battery Guard
 
 * [[Übersicht|Übersicht]]
