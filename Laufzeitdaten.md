@@ -1,5 +1,5 @@
 ***
-### Status: Am 18.05.26 im Upstream-Project in den Development-Branch eingepflegt. 👍 
+### Status: Version 1 am 18.05.26 im Upstream-Project in den Development-Branch eingepflegt. 👍
 ***
 ### Beschreibung
 Im Laufzeitdaten File (runtime.json) werden Daten, die zur Laufzeit des Programms entstehen, persistent in einem JSON-File gespeichert.
