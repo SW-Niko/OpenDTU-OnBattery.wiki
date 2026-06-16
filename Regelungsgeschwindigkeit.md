@@ -15,9 +15,9 @@ Damit verkürzt sich die Reaktionszeit zwischen einer Leistungsänderung und ein
 * Bei einem Anstieg des Verbrauchs wird die Inverter-Leistung schneller erhöht und man reduziert die importierte Energie aus dem öffentlichen Netz.
 * Bei einem Abfall des Verbrauchs wird die Inverter-Leistung schneller verringert und man reduziert die exportierte Energie in das öffentlichen Netz. 
 
-Eine Leitungsänderung wird als ausreichend betrachtet wenn:
-* Die Änderung muss mindestens dem doppelten Target entsprechen.
-* Die Änderung muss innerhalb des Regelbereichs sein oder zu mindestens dort starten oder enden.
+Eine Leitungsänderung wird als "relevant" betrachtet wenn:
+* Die Änderung mindestens dem doppelten Target entspricht.
+* Die Änderung innerhalb des Inverter Regelbereichs liegt oder zu mindestens dort startet oder endet.
  
 <br>
 
@@ -26,7 +26,9 @@ Testweise habe ich zusätzlich eine Messung der eingesparten Zeit und der Energi
 _dynamicPowerLimiter: [Controller] Stable-Time: save time total: 232s, less export energy: 0.678Wh, less import energy: 1.037Wh<br>_
 _dynamicPowerLimiter: [Controller] Stable-Time: power range: 22W - 300W, minimum power change: 16W"<br>_
 
-Auf meinem System wird eine Leistungsänderung aus ausreichend bewertet, wenn die Änderung mindestens 16W beträgt und wenn die Änderung innerhalb 22W-300W bleibt, beginnt oder endet. Zum Beispiel: Ein Sprung von 50W auf 2000W beginnt im Regelbereich und ist damit ausreichend. Ein Sprung von 500W auf 2000W ist nicht im Regelbereich und deshalb wird die Stable-Time auch nicht übersprungen. 
+Zum Beispiel wird auf meinem System eine Leistungsänderung als "relevant" bewertet, wenn die Änderung im Regelbereich 22W-300W mindestens 16W beträgt.
+Ein Sprung von 50W auf 2000W bewirkt im Regelbereich des Inverters eine Änderung von 250W und ist damit "relevant". 
+Ein Sprung von 500W auf 2000W ist außerhalb des Regelbereichs und deshalb auch nicht "relevant".
 
 ***
 ### Powermeter-Intervall-Time
