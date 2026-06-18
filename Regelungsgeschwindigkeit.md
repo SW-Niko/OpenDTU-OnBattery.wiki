@@ -44,7 +44,7 @@ Trotzdem würde ich beim 3EM nicht empfehlen eine Intervall-Zeit von 1 Sekunde z
 
 <br>
 
-<img width="600" height="190" alt="grafik" src="https://github.com/user-attachments/assets/41e9848e-dcf7-4771-8f78-b9e88c400a0f" />
+<img width="600" height="210" alt="grafik" src="https://github.com/user-attachments/assets/3ee07aff-696e-411d-b664-53aa3085122c" />
 
 <br>
 <br>
