@@ -31,9 +31,9 @@ Ein Sprung von 50W auf 2000W bewirkt im Regelbereich des Inverters eine Änderun
 Ein Sprung von 500W auf 2000W ist außerhalb des Regelbereichs und deshalb auch nicht "relevant".
 
 ***
-### Powermeter Intervall-Time
+### Intervall-Time
 
-Die Intervall-Time legt fest, in welchen Zeitabständen, die Messwerte ausgelesen werden. Generell gilt "Je schneller desto besser", aber zu schnell kann auch Nachteile haben.
+Die Intervall-Time des Powermeters legt fest, in welchen Zeitabständen, die Messwerte ausgelesen werden. Generell gilt "Je schneller desto besser", aber zu schnell kann auch Nachteile haben.
 
 Ich habe an meinem Shelly-3EM (Http+Json) einige Untersuchungen durchgeführt.
 
@@ -49,12 +49,20 @@ Trotzdem würde ich beim 3EM nicht empfehlen eine Intervall-Zeit von 1 Sekunde z
 <br>
 <br>
  
-Für alle die kein Shelly-3EM verwenden, habe ich die Powermeter Protokollierung (Http+Json) etwas erweitert. Alle 30 Sekunden werden zusätzliche Informationen ausgegeben. Damit ist es etwas einfacher, die Verbindungsqualität zum Powermeter einzuschätzen.
+Für alle die kein Shelly-3EM verwenden, habe ich die Powermeter Protokollierung (Http+Json) etwas erweitert. Alle 30 Sekunden werden zusätzliche Informationen ausgegeben. Damit ist es etwas einfacher, die Verbindungsqualität zum Powermeter einzuschätzen. Um belastbare Daten zu erhalten sollte das Powermeter ca, 1-2 Stunden aktiv sein.
 
-_powerMeter: [HTTP/JSON] Average interval time: 1018ms, [Min: 940, Max: 3877]<br>_
+_powerMeter: [HTTP/JSON] Average interval time: 1100ms, [Min: 1100, Max: 3877]<br>_
 _powerMeter: [HTTP/JSON] Average poll time: 117ms, [Min: 39, Max: 2638]<br>_
-_powerMeter: [HTTP/JSON] Poll/Http errors per day: 100.0<br>_
+_powerMeter: [HTTP/JSON] Poll/Http errors: 0.0% [1 of 5844 polls]<br>_
 _powerMeter: [HTTP/JSON] Identical data: 0.3% [18 of 5844 polls]<br>_
+
+| Element | Beschreibung |
+| --      | --           |
+| **Average interval time:** | Die durchschnittliche Intervall-Zeit. Sollte nahezu identisch zum konfigurierten Wert sein. |
+| **Average poll time:** | Die durchschnittliche Zeit von der Anfrage bis zur Ankunft der Daten. |
+| **Http/Poll errors:**| Die Summe aller Http-Fehler. |
+| **Identical data:**| Wenn zwei aufeinander folgende Daten gleich sind, dann wird der Identical-Data-Zähler um 1 erhöht. |
+
 
 ***
 In Arbeit...
