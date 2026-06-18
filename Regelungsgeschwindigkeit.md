@@ -31,27 +31,30 @@ Ein Sprung von 50W auf 2000W bewirkt im Regelbereich des Inverters eine Änderun
 Ein Sprung von 500W auf 2000W ist außerhalb des Regelbereichs und deshalb auch nicht "relevant".
 
 ***
-### Powermeter-Intervall-Time
+### Powermeter Intervall-Time
 
-Die Intervall-Time legt fest wie oft Daten ausgelesen werden. Generell gilt "Je schneller desto besser", aber zu schnell kann auch zu Problemen führen.
+Die Intervall-Time legt fest, in welchen Zeitabständen, die Messwerte ausgelesen werden. Generell gilt "Je schneller desto besser", aber zu schnell kann auch Nachteile haben.
 
-Ich habe an meinem Shelly-3em (Http+Json) einige Untersuchungen durchgeführt.
+Ich habe an meinem Shelly-3EM (Http+Json) einige Untersuchungen durchgeführt.
 
-Soweit ich das beurteilen kann, misst das 3em über ein Zeitfenster von 1 Sekunde die Energie und berechnet daraus die Leistung. Man erhält also einen Leistungswert der über 1 Sekunde gemittelt wurde. Dieser Wert wird gespeichert und kann dann ausgelesen werden. Nach einer weiteren Sekunde stet der nächste Wert bereit. Es macht also keinen Sinn, die Messwerte mehrmals in einer Sekunde zu lesen, weil man immer den gleichen Wert erhalten würde.
+Soweit ich das beurteilen kann, misst das 3EM über ein Zeitfenster von 1 Sekunde die Energie und berechnet daraus die Leistung. Man erhält also einen Leistungswert der über 1 Sekunde gemittelt wurde. Dieser Wert wird dann für 1 Sekunde gespeichert und kann in diesem Zeitraum ausgelesen werden. 
+Nach einer weiteren Sekunde steht der nächste Wert bereit. Es macht beim 3EM also keinen Sinn, die Messwerte mehrmals in einer Sekunde zu lesen, weil man immer den gleichen Wert erhalten würde. Und je nach dem ob das Auslesen am Anfang oder am Ende der Haltezeit erfolgt ist der Wert 0s oder 1s alt.
 
-Trotzdem würde ich beim 3em nicht empfehlen eine Intervall-Zeit von 1 Sekunden zu verwenden. Das liegt daran das Shelly-3em und die DTU sind nicht synchronisiert. Wenn beide mit der gleichen Frequenz laufen dann misst man immer zu gleichen Zeitpunkt oder er verschiebt sich langsam in eine oder in die andere Richtung. Besser ist es, wenn man die Intervall-Zeit leicht unterschiedlich zur Shelly Intervall-Zeit macht. 10% mehr oder weniger ist ein in der Technik üblicher Versatz. Ich verwende 0.9 Sekunden. Dann erhält man im Mittel einen Messwert der 0.5 Sekunden alt ist. 
+Trotzdem würde ich beim 3EM nicht empfehlen eine Intervall-Zeit von 1 Sekunde zu verwenden. Warum? Nun, das 3EM und die DTU sind nicht synchronisiert. Wenn beide annähernd mit dem gleichen Intervall arbeiten, dann kommt es zu einer langsamen fortlaufenden Verschiebung des Lesezeitpunkts. Besser ist es, wenn man die Intervall-Zeiten leicht unterschiedlich macht. 10% mehr oder weniger ist ein in der Technik üblicher Versatz. Im Mittel ist der Messwert trotzdem 0.5s alt, aber man bleibt nicht ewig lange bei einem nahezu gleichbleibenden Zeitversatz stehen. Ich empfehle 1.1 oder 0.9 Sekunden.
+
+<br>
 
 <img width="600" height="190" alt="grafik" src="https://github.com/user-attachments/assets/41e9848e-dcf7-4771-8f78-b9e88c400a0f" />
 
 <br>
 <br>
  
-Jetzt wird aber nicht jeder ein Shelly-3em verwenden, darum habe ich die Powermeter Protokollierung etwas erweitert. Alle 30 Sekunden werden folgende Informationen ausgegeben.
+Für alle die kein Shelly-3EM verwenden, habe ich die Powermeter Protokollierung (Http+Json) etwas erweitert. Alle 30 Sekunden werden zusätzliche Informationen ausgegeben. Damit ist es etwas einfacher, die Verbindungsqualität zum Powermeter einzuschätzen.
 
-powerMeter: [HTTP/JSON] Average interval time: 1018ms, [Min: 940, Max: 3877]<br>
-powerMeter: [HTTP/JSON] Average poll time: 117ms, [Min: 39, Max: 2638]<br>
-powerMeter: [HTTP/JSON] Poll/Http errors per day: 100.0<br>
-powerMeter: [HTTP/JSON] Identical data: 0.3% [18 of 5844 polls]<br>
+_powerMeter: [HTTP/JSON] Average interval time: 1018ms, [Min: 940, Max: 3877]<br>_
+_powerMeter: [HTTP/JSON] Average poll time: 117ms, [Min: 39, Max: 2638]<br>_
+_powerMeter: [HTTP/JSON] Poll/Http errors per day: 100.0<br>_
+_powerMeter: [HTTP/JSON] Identical data: 0.3% [18 of 5844 polls]<br>_
 
 ***
 In Arbeit...
