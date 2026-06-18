@@ -48,12 +48,19 @@ Trotzdem würde ich beim 3EM nicht empfehlen eine Intervall-Zeit von 1 Sekunde z
 
 <br>
 <br>
- 
+
+Das Abfrageintervall für HTTP(s) + JSON Powermeter kann man jetzt von 0.5s - 15s mit einer Schrittweite von 0.1s einstellen.
+
+<img width="600" height="90" alt="grafik" src="https://github.com/user-attachments/assets/b37cb329-d242-4a64-b01a-0cae6df5041e" /> 
+
+<br>
+<br>
+
 Für alle die kein Shelly-3EM verwenden, habe ich die Powermeter Protokollierung (Http+Json) etwas erweitert. Alle 30 Sekunden werden zusätzliche Informationen ausgegeben. Damit ist es etwas einfacher, die Verbindungsqualität zum Powermeter einzuschätzen. Um belastbare Daten zu erhalten sollte das Powermeter ca, 1-2 Stunden aktiv sein.
 
 _powerMeter: [HTTP/JSON] Average interval time: 1100ms, [Min: 1100, Max: 3877]<br>_
-_powerMeter: [HTTP/JSON] Average poll time: 117ms, [Min: 39, Max: 2638]<br>_
-_powerMeter: [HTTP/JSON] Poll/Http errors: 0.0% [1 of 5844 polls]<br>_
+_powerMeter: [HTTP/JSON] Average poll time: 53ms, [Min: 39, Max: 2638]<br>_
+_powerMeter: [HTTP/JSON] Poll/Http errors: 0.1% [6 of 5844 polls]<br>_
 _powerMeter: [HTTP/JSON] Identical data: 0.3% [18 of 5844 polls]<br>_
 
 | Element | Beschreibung |
