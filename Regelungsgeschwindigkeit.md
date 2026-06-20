@@ -70,6 +70,11 @@ _powerMeter: [HTTP/JSON] Identical data: 0.3% [18 of 5844 polls]<br>_
 | **Http/Poll errors:**| Die Summe aller Http-Fehler. |
 | **Identical data:**| Wenn zwei aufeinander folgende Daten gleich sind, dann wird der Identical-Data-Zähler um 1 erhöht. |
 
+<br>
+<br>
+
+ACHTUNG:
+Bei einem Update wird die alte Intervall-Zeit aus den Konfigurations-Daten automatisch übernommen. Bei einem Downgrade ist das nicht möglich und es wird der Default-Wert von 10s verwendet.  
 
 ***
 In Arbeit...
