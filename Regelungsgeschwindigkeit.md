@@ -80,10 +80,22 @@ Bei einem Update wird die alte Intervall-Zeit aus den Konfigurations-Daten autom
 In Arbeit...
 ### Settling-Time
 
-Die Settling Time wird angewendet, wenn der Inverter ein neues Limit bekommen hat. Es ist die Zeit zwischen dem Einstellen eines neuen Limits und bis wir einen neuen Wert vom Powermeter akzeptieren.
+Die Settling-Time wird angewendet, nachdem der Inverter ein neues Limit eingestellt hat. Es ist die Zeit, die wir dem Powermeter geben, um nach einer Änderung des Limits einen neuen aktuellen Messwert zu generieren.
 
-Es gibt keinen einheitlichen Wert weil es abermals stark vom verwendeten Powermeter abhängt. Und genau dorthin gehört der Wert verschoben. Weg von einem festen Wert im DPL und hin zu einem individuellen Wert für das Powermeter. Notfalls auch konfigurierbar.
+Wie lange das dauert hängt stark von der Messmethode des verwendeten Powermeters ab. Wenn wir die im DPL hinterlegte Settling-Time von 2 Sekunden zu der Powermeter-Konfiguration verschieben und dort, wenn nötig konfigurierbar machen, dann kann man die Regelzeit weiter optimieren.
 
-Beim Shelly-3em liegt die Settling-Time zwischen 1-2 Sekunden. Ich verwende den Mittelwert bei 1.5 Sekunden.
- 
+Wie schaut das jetzt beim Shelly-3EM aus? Aus dem vorherigen Abschnitt wissen wir ja wie es misst und das es nicht synchron zur DTU arbeitet. Im idealen Fall fängt das 3EM mit einem neuen Messzyklus an wenn der Inverter gerade ein neues Limit eingestellt hat. Dann landen wir bei einer Settling-Time von 1 Sekunde. Im schlechtesten Fall fängt das 3EM mit einem neuen Messzyklus an kurz bevor der Inverter ein neues Limit eingestellt hat. Dann landen wir bei einer Settling-Time von 2 Sekunden. Mit anderen Worten, das 3EM benötigt 1 Sekunde um den Messwert zu bilden und die fehlende Synchronisierung kostet eine weitere Sekunde.
+
+Mit 2 Sekunden ist man also immer auf der sicheren Seite und mit 1 Sekunde ist das Risiko hoch und eine Änderung des Limits wird nur teilweise erfasst.
+Ich verwende den Mittelwert bei 1.5 Sekunden.
+
+Wer jetzt ein Powermeter über HTTP/JSON verwendet, kann die Settling-Time in einem Bereich von 1 - 10 Sekunden konfigurieren.
+Alle anderen Powermeter-Provider sind fest auf 2 Sekunden eingestellt und benötigen noch ein passendes Codeupdate.
+
 ***
+In Arbeit...
+
+### Zeitpunkt der Messung 
+
+***
+
