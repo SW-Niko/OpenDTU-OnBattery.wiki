@@ -3,12 +3,12 @@
 
 Die DPL-Regelschleife läuft schon ziemlich schnell, aber an einigen Stellen gibt es noch Luft nach oben.
 
-<img width="450" height="750" alt="grafik" src="https://github.com/user-attachments/assets/d9b56f09-8cd2-4e31-8d67-c0484801e211" />
+<img width="750" height="750" alt="image" src="https://github.com/user-attachments/assets/19ef35f6-3bcc-42e2-9257-253eb3afc1c0" />
 
 
 ***
 ### Stable-Time
-Die Stable-Time verhindert ein unnötiges hochfrequentes Durchlaufen der DPL-Regelschleife, wenn kein Verstärker Limit verändert wurde. Aber … es gibt einen Fall ... bei dem die „Stable time“ eher stört und das ist wenn das Powermeter eine "hohe" Leistungsänderung meldet aber die DPL-Regelschleife noch die Stable-Time abwartet.
+Die Stable-Time verhindert ein unnötiges hochfrequentes Durchlaufen der DPL-Regelschleife, wenn kein Verstärker Limit verändert wurde. Aber … es gibt einen Fall ... bei dem die „Stable time“ eher stört und das ist, wenn das Powermeter eine "hohe" Leistungsänderung meldet aber die DPL-Regelschleife noch die Stable-Time abwartet.
 
 Die Idee ist, die Stable-Time zu überspringen, wenn eine ausreichende Leistungsänderung festgestellt wird.
 Damit verkürzt sich die Reaktionszeit zwischen einer Leistungsänderung und einem neuem Inverter Limit um 0-1 Sekunden.
