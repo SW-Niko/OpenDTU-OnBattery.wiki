@@ -85,7 +85,7 @@ Wie lange das dauert hängt stark von der Messmethode des verwendeten Powermeter
 
 Wie schaut das jetzt beim Shelly-3EM aus? Aus dem vorherigen Abschnitt wissen wir ja wie es misst und das es nicht synchron zur DTU arbeitet. Im idealen Fall fängt das 3EM mit einem neuen Messzyklus an wenn der Inverter gerade ein neues Limit eingestellt hat. Dann landen wir bei einer Settling-Time von 1 Sekunde. Im schlechtesten Fall fängt das 3EM mit einem neuen Messzyklus an kurz bevor der Inverter ein neues Limit eingestellt hat. Dann landen wir bei einer Settling-Time von 2 Sekunden. Mit anderen Worten, das 3EM benötigt 1 Sekunde um den Messwert zu bilden und die fehlende Synchronisierung kostet eine weitere Sekunde.
 
-Mit 2 Sekunden ist man also immer auf der sicheren Seite und mit 1 Sekunde ist das Risiko hoch und eine Änderung des Limits wird nur teilweise erfasst.
+Mit 2 Sekunden ist man also immer auf der sicheren Seite und mit 1 Sekunde ist das Risiko hoch und eine Änderung des Limits nur teilweise erfasst wurde.
 Ich verwende den Mittelwert bei 1.5 Sekunden.
 
 Wer jetzt ein Powermeter über HTTP/JSON verwendet, kann die Settling-Time in einem Bereich von 1 - 10 Sekunden konfigurieren.
