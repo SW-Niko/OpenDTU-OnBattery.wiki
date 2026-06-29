@@ -77,7 +77,6 @@ ACHTUNG:
 Bei einem Update wird die alte Intervall-Zeit aus den Konfigurations-Daten automatisch übernommen. Bei einem Downgrade ist das nicht möglich und es wird der Default-Wert von 10s verwendet.  
 
 ***
-In Arbeit...
 ### Settling-Time
 
 Die Settling-Time wird angewendet, nachdem der Inverter ein neues Limit eingestellt hat. Es ist die Zeit, die wir dem Powermeter geben, um nach einer Änderung des Limits einen neuen aktuellen Messwert zu generieren.
@@ -90,12 +89,18 @@ Mit 2 Sekunden ist man also immer auf der sicheren Seite und mit 1 Sekunde ist d
 Ich verwende den Mittelwert bei 1.5 Sekunden.
 
 Wer jetzt ein Powermeter über HTTP/JSON verwendet, kann die Settling-Time in einem Bereich von 1 - 10 Sekunden konfigurieren.
-Alle anderen Powermeter-Provider sind fest auf 2 Sekunden eingestellt und benötigen noch ein passendes Codeupdate.
+Alle anderen Powermeter-Provider sind fest auf 2 Sekunden eingestellt und benötigen noch ein passendes Update.
+
+<img width="600" height="150" alt="grafik" src="https://github.com/user-attachments/assets/251c2f54-7b99-4874-b8a6-cf0cbeb6f33e" />
+
+<br>
 
 ***
 In Arbeit...
 
-### Zeitpunkt der Messung 
+### Zeitpunkt der Messung
+
+Die Messwerte erhalten einen Zeitstempel... 
 
 ***
 
