@@ -79,17 +79,27 @@ Bei einem Update wird die alte Intervall-Zeit aus den Konfigurations-Daten autom
 ***
 ### Settling-Time
 
-Die Settling-Time wird angewendet, nachdem der Inverter ein neues Limit eingestellt hat. Es ist die Zeit, die wir dem Powermeter geben, um nach einer Änderung des Limits einen neuen aktuellen Messwert zu generieren.
+Die Settling-Time wird angewendet, nachdem der Inverter ein neues Limit eingestellt hat. 
+Es ist die Zeit, die wir dem Powermeter geben, um nach einer Änderung des Limits einen aktuellen Leistungswert zu ermitteln.
 
-Wie lange das dauert hängt stark von der Messmethode des verwendeten Powermeters ab. Wenn wir die im DPL hinterlegte Settling-Time von 2 Sekunden zu der Powermeter-Konfiguration verschieben und dort, wenn nötig konfigurierbar machen, dann kann man die Regelzeit weiter optimieren.
+Wie lange das dauert hängt stark von drei Faktoren ab:
+* Der Messmethode.
+* Synchronität
+* Der Schnelligkeit der Datenweitergabe.
 
-Wie schaut das jetzt beim Shelly-3EM aus? Aus dem vorherigen Abschnitt wissen wir ja wie es misst und das es nicht synchron zur DTU arbeitet. Im idealen Fall fängt das 3EM mit einem neuen Messzyklus an wenn der Inverter gerade ein neues Limit eingestellt hat. Dann landen wir bei einer Settling-Time von 1 Sekunde. Im schlechtesten Fall fängt das 3EM mit einem neuen Messzyklus an kurz bevor der Inverter ein neues Limit eingestellt hat. Dann landen wir bei einer Settling-Time von 2 Sekunden. Mit anderen Worten, das 3EM benötigt 1 Sekunde um den Messwert zu bilden und die fehlende Synchronisierung kostet eine weitere Sekunde.
+Die Settling-Time ist aktuell im DPL auf 2 Sekunden festgelegt. 
+Wenn wir die Settling-Time zu der Powermeter-Konfiguration verschieben und dort, wenn nötig konfigurierbar machen, dann kann man die Regelzeit weiter optimieren.
 
-Mit 2 Sekunden ist man also immer auf der sicheren Seite und mit 1 Sekunde ist das Risiko hoch und eine Änderung des Limits nur teilweise erfasst wurde.
+Wie schaut das jetzt beim Shelly-3EM aus? Aus dem vorherigen Abschnitt wissen wir ja wie es misst und das es nicht synchron zur DTU arbeitet. 
+Im idealen Fall fängt das 3EM mit einem neuen Messzyklus an wenn der Inverter gerade ein neues Limit eingestellt hat. Dann landen wir bei einer Settling-Time von 1 Sekunde. 
+Im schlechtesten Fall fängt das 3EM mit einem neuen Messzyklus an kurz bevor der Inverter ein neues Limit bekommt. Dann landen wir bei einer Settling-Time von 2 Sekunden. 
+Mit anderen Worten, das 3EM benötigt 1 Sekunde um den Messwert zu bilden und die fehlende Synchronisierung kostet eine weitere Sekunde.
+
+Mit 2 Sekunden ist man also immer auf der sicheren Seite und mit 1 Sekunde ist das Risiko hoch das eine Änderung des Limits nur teilweise erfasst wurde. 
 Ich verwende den Mittelwert bei 1.5 Sekunden.
 
-Wer jetzt ein Powermeter über HTTP/JSON verwendet, kann die Settling-Time in einem Bereich von 1 - 10 Sekunden konfigurieren.
-Alle anderen Powermeter-Provider sind fest auf 2 Sekunden eingestellt und benötigen noch ein passendes Update.
+Wer jetzt ein Powermeter über HTTP/JSON verwendet, kann die Settling-Time passend zum Powermeter in einem Bereich von 1 - 15 Sekunden konfigurieren. 
+Alle anderen Powermeter-Provider sind momentan noch fest auf 2 Sekunden eingestellt und benötigen noch ein passendes Update.
 
 <img width="600" height="150" alt="grafik" src="https://github.com/user-attachments/assets/251c2f54-7b99-4874-b8a6-cf0cbeb6f33e" />
 
