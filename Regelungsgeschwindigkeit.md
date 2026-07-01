@@ -106,11 +106,23 @@ Alle anderen Powermeter-Provider sind momentan noch fest auf 2 Sekunden eingeste
 <br>
 
 ***
-In Arbeit...
 
-### Zeitpunkt der Messung
+### DataPoint-Time
 
-Die Messwerte erhalten einen Zeitstempel... 
+Die DataPoint-Time ist der Zeitpunkt an dem die Leistungsmessung stattgefunden hat.
+
+Am besten wäre es, wenn die Powermeter eigenständig die Messdaten mit einem Zeitstempel versehen würden.
+Aber momentan erhalten die Powermeter-Daten einen Zeitstempel, wenn die Daten ankommen.
+Wir arbeiten also mit einer gewissen Unsicherheit, weil wir nicht wissen, wann die Daten wirklich gemessen wurden und wie lange sie über das Netzwerk unterwegs waren.
+Die Daten können älter sein aber nicht jünger und älter ist problematisch, weil die Settling-Time ansonsten unterschritten wird.
+
+Im Falle von HTTP/JSON können wir die zusätzliche Netzwerkzeit vermeiden, indem wir einfach den Zeitpunkt der Abfrage für die Daten verwenden.
+Die Daten können dann jünger sein aber nicht älter.
+Zwar ergibt das auch eine Unsicherheit, aber diesmal geht es in die Richtung, die uns nicht weh tut
+
+Bei einer guten Netzwerkverbindung spielt es eigentlich keine Rolle, ob wir die Abfragezeit oder die Ankunftszeit verwenden. 
+Mein 3EM benötigt für eine Abfrage im Durchschnitt ca 60ms, aber wenn die WLAN-Verbindung nicht optimal ist dann werden daraus schnell einige hundert Millisekunden.
+Mit dem Zeitstempel der Abfrage ist man also immer auf der sicheren Seite.
 
 ***
 
