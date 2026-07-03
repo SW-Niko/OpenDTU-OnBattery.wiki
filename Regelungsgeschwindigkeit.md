@@ -40,6 +40,9 @@ Ich habe an meinem Shelly-3EM (Http+Json) einige Untersuchungen durchgeführt.
 Soweit ich das beurteilen kann, misst das 3EM über ein Zeitfenster von 1 Sekunde die Energie und berechnet daraus die Leistung. Man erhält also einen Leistungswert der über 1 Sekunde gemittelt wurde. Dieser Wert wird dann für 1 Sekunde gespeichert und kann in diesem Zeitraum ausgelesen werden. 
 Nach einer weiteren Sekunde steht der nächste Wert bereit. Es macht beim 3EM also keinen Sinn, die Messwerte mehrmals in einer Sekunde zu lesen, weil man immer den gleichen Wert erhalten würde. Und je nach dem ob das Auslesen am Anfang oder am Ende der Haltezeit erfolgt ist der Wert 0s oder 1s alt.
 
+Aktuell habe ich 2 Powermeter im Einsatz. Ein Shelly-3EM (Gen1) und ein Shelly MiniPM (Gen3) und beide zeigen bezüglich Datenabfrage ein identisches Verhalten.
+Deshalb vermute ich das alle Shelly Gen1 - Gen3 Geräte betroffen sind.
+
 Trotzdem würde ich beim 3EM nicht empfehlen eine Intervall-Zeit von 1 Sekunde zu verwenden. Warum? Nun, das 3EM und die DTU sind nicht synchronisiert. Wenn beide annähernd mit dem gleichen Intervall arbeiten, dann kommt es zu einer langsamen fortlaufenden Verschiebung des Lesezeitpunkts. Besser ist es, wenn man die Intervall-Zeiten leicht unterschiedlich macht. 10% mehr oder weniger ist ein in der Technik üblicher Versatz. Im Mittel ist der Messwert trotzdem 0.5s alt, aber man bleibt nicht ewig lange bei einem nahezu gleichbleibenden Zeitversatz stehen. Ich empfehle 1.1 oder 0.9 Sekunden.
 
 <br>
@@ -83,19 +86,19 @@ Die Settling-Time wird angewendet, nachdem der Inverter ein neues Limit eingeste
 Es ist die Zeit, die wir dem Powermeter geben, um nach einer Änderung des Limits einen aktuellen Leistungswert zu ermitteln.
 
 Wie lange das dauert hängt stark von drei Faktoren ab:
-* Der Messmethode.
-* Synchronität
-* Der Schnelligkeit der Datenweitergabe.
+* Der Messmethode. (Mindestens 20ms, Ansonsten wäre auch die Blindleistung enthalten)
+* Synchronität (Die Messung ist nicht synchron zum Inverter)
+* Der Schnelligkeit der Datenweitergabe. (Meistens in 1 Sekunden Intervallen)
 
-Die Settling-Time ist aktuell im DPL auf 2 Sekunden festgelegt. 
-Wenn wir die Settling-Time zu der Powermeter-Konfiguration verschieben und dort, wenn nötig konfigurierbar machen, dann kann man die Regelzeit weiter optimieren.
+Die Settling-Time ist aktuell im DPL auf 2 Sekunden festgelegt und nicht konfigurierbar. 
+Wenn wir die Settling-Time in die Powermeter-Konfiguration verschieben und dort, wenn erforderlich, konfigurierbar machen, dann kann man die Regelzeit weiter optimieren.
 
 Wie schaut das jetzt beim Shelly-3EM aus? Aus dem vorherigen Abschnitt wissen wir ja wie es misst und das es nicht synchron zur DTU arbeitet. 
 Im idealen Fall fängt das 3EM mit einem neuen Messzyklus an wenn der Inverter gerade ein neues Limit eingestellt hat. Dann landen wir bei einer Settling-Time von 1 Sekunde. 
 Im schlechtesten Fall fängt das 3EM mit einem neuen Messzyklus an kurz bevor der Inverter ein neues Limit bekommt. Dann landen wir bei einer Settling-Time von 2 Sekunden. 
 Mit anderen Worten, das 3EM benötigt 1 Sekunde um den Messwert zu bilden und die fehlende Synchronisierung kostet eine weitere Sekunde.
 
-Mit 2 Sekunden ist man also immer auf der sicheren Seite und mit 1 Sekunde ist das Risiko hoch das eine Änderung des Limits nur teilweise erfasst wurde. 
+Mit 2 Sekunden ist man also immer auf der sicheren Seite und mit 1 Sekunde ist das Risiko hoch das eine Änderung des Limits nur teilweise erfasst wird. 
 Ich verwende den Mittelwert bei 1.5 Sekunden.
 
 Wer jetzt ein Powermeter über HTTP/JSON verwendet, kann die Settling-Time passend zum Powermeter in einem Bereich von 1 - 15 Sekunden konfigurieren. 
