@@ -8,7 +8,7 @@ Der „Auflade Helfer“ bietet folgenden Funktionen:
 Es handelt sich dabei strenggenommen um eine Art indirekter Unterstützung, weil die Batterie nicht aktiv z.B. über einen AC-Charger geladen wird. Sondern eher passiv, weil die verfügbare Sonnenenergie verstärkt in die Batterie geleitet wird. Bei entsprechender Konfigurierung kann man z.B erreichen, das der „Auflade Helfer“ im Sommer gar nicht eingreift und im Winter alle 4 Wochen die Batterie auf 100% SoC auflädt.
 <br>
 <br>
-Um dies zu erreichen, arbeitet der „Auflade Helfer“ mit vier verschiedenen Bereichen, die zeitlich hintereinander durchlaufen werden. In zwei Bereichen werden täglich um 12:00 Uhr neue Werte für den Batterie Start/Stop-Schwellwerten und für die maximale Inverter Leistung berechnet.
+Um dies zu erreichen, arbeitet der „Auflade Helfer“ mit vier verschiedenen Bereichen, die zeitlich hintereinander durchlaufen werden. In zwei Bereichen werden täglich um 12:00 Uhr neue Werte für den Batterie Start/Stop-Schwellen und für die maximale Inverter Leistung berechnet.
 
 **Bereich-1 / Idle Zeitdauer**<br>
 Der "Auflade Helfer" ist nicht aktiv. Der DPL verwendet seine eigenen unter DPL konfigurierten Werte.<br>
@@ -17,7 +17,7 @@ Der "Auflade Helfer" ist nicht aktiv. Der DPL verwendet seine eigenen unter DPL 
 Der "Auflade Helfer" erhöht täglich schrittweise die Batterie Start/Stop-Schwellwerte (Prozent oder Spannung), sodass die Batterie täglich immer höher aufgeladen wird.<br>
 <br>
 **Bereich-3 / Reduziere-Leistungslimit Zeitdauer**<br>
-Der "Auflade Helfer" verringert täglich schrittweise die maximale Inverter Leistung, sodass ein größerer Anteil der Sonnenenergie in der  Batterie fließt. Die Ziel-Start/Stop-Schwellwerte vonm vorherigen Bereich bleiben erhalten.<br>
+Der "Auflade Helfer" verringert täglich schrittweise die maximale Inverter Leistung, sodass ein größerer Anteil der Sonnenenergie in die Batterie fließt. Die Ziel-Start/Stop-Schwellwerte vom vorherigen Bereich bleiben erhalten.<br>
 <br>
 **Bereich-4 / Halte Zeitdauer**<br>
 Der "Auflade Helfer" behält die Ziel-Werte von den vorherigen Bereichen.<br>
