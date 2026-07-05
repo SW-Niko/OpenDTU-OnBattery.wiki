@@ -11,7 +11,8 @@ Damit eine automatische Berechnung möglich ist müssen folgende Bedingungen von
 * Die Messeinheit muss folgende vier Grenzwerte erfüllen: Spannungsauflösung ≤ 20mV, Stromauflösung ≤ 200mA, Messperiode ≤ 4s und Zeitversatz Strom- zu Spannungsmessung ≤ 1s.
 * Der Strom in oder aus der Batterie muss sich ausreichend ändern. 
 * Erst wenn mindestens 5 Widerstandsberechnungen gemacht wurden, wird der Wert als gültig angesehen.
-* Die Batterie muss SoC Werte bereitstellen. Berechnungen werden nur zwischen 15% - 90% SoC gemacht. 
+* Die SoC-Werte der Batterie müssen zwischen 15% - 90% liegen.
+* Wenn keine SoC-Werte verfügbar sind müssen die Spannungs-Werte zwischen dem Stop-Threshold und der Nennspannung liegen. 
 
 Ist eine der Bedingungen nicht erfüllt, dann ist eine automatische Berechnung nicht möglich. Ist eine Berechnung möglich, dann wird der Wert auch im Laufzeitdaten File gespeichert und steht nach einem Systemstart sofort zur Verfügung.
 
