@@ -30,28 +30,37 @@ Und hier haben wir, meiner Meinung nach, ein Software-Problem. Die Kanal-Wechsel
 Diese drei Probleme verhageln jetzt gemeinsam die Funk-Statistik und machen damit die Fehlersuche kompliziert. Viel besser wäre es, wenn man aus der Funk-Statistik ableiten könnte, wo das Hauptproblem liegt.
 
 ***
-### Channel-Hopping / Synchronisierung
+### Channel-Hopping
 
-Für das Problem Channel-Hopping / Synchronisierung habe ich eine kleine Verbesserung erreicht.
-Auf meinem System mit einem HM-300 habe ich folgendes erreicht.
-
-Vorher:
+Das ist die Radio Statistik auf meinem System (Version: 2026.05.18).
 
 <img width="600" height="260" alt="grafik" src="https://github.com/user-attachments/assets/6e3dee17-6384-422f-bb79-c330137801eb" />
 
 <br>
 <br>
 
-Nachher:
+Auf den ersten Blick ist ein "RX success" von 100% doch gar nicht schlecht! 
+Aber bei genauerer Betrachtung erkennt man wie viele "Re-Requests" dafür notwendig sind.
+Die "TX Re-Request Rate" liegt bei meinem System mit nur einem HM-300 bei 132%.
+Im Durchschnitt klappt also keine einzige Inverter Anfrage auf den ersten Versuch. 
+Auf anderen Systemen, vor allem mit mehreren HM-Invertern, ist das teilweise noch schlimmer. 
+Dann helfen auch die "Re-Requests" nicht mehr und "RX success" sinkt erheblich unter 100%.
+
+Und jeder "Re-Request" kostet wertvolle Zeit. 
+Ein "Re-Request" wird erst ausgeführt wenn die vorherige Anfrage in einen Timeout läuft und jeder "Re-Requests" kostet zusätzliche 100-200ms.
+Eine Limit-Änderung dauert dann auch mal 4 Sekunden anstatt 200ms. 
+
 
 <img width="600" height="260" alt="grafik" src="https://github.com/user-attachments/assets/289a2321-24d6-4dc7-9d5b-0dd1731307ac" />
 
 <br>
 <br>
 
-Jetzt nicht nur auf die Prozentwerte schauen, sondern auf das Verhältnis von "TX Re-Request Fragmet" zu "RX Success".<br>
-Vorher wurden im Schnitt **1.32** "TX Re-Request Fragmet" pro "RX Success" benötigt.<br>
-Und jetzt werden im Schnitt nur noch **0.42** benötigt.<br>
+Mit dem verbesserten Channel-Hopping erreiche ich jetzt eine "TX Re-Request Rate" von 58%.
+Die Regelung des Inverters geht messbar schneller.
 
-**Die Regelung der Inverter geht spürbar besser und schneller. Ich arbeite jetzt mit einem Inverter Abfrageintervall von 1.2 Sekunden.**
+Aber ... Das ist jetzt nur auf meinem System mit einem HM-300 mit FW: 1.0.14 getestet.
+Ich hoffe ja, das alle Systeme mit HM-Invertern von den Verbesserungen profitieren werden aber garantieren kann ich das nicht.
+
+
 
