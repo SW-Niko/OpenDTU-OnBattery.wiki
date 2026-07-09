@@ -32,24 +32,25 @@ Diese drei Probleme verhageln jetzt gemeinsam die Funk-Statistik und machen dami
 ***
 ### Channel-Hopping
 
-Das ist die Radio Statistik auf meinem System (Version: 2026.05.18).
+Das ist die alte Radio Statistik von meinem System (Version: 2026.05.18).
 
 <img width="600" height="260" alt="grafik" src="https://github.com/user-attachments/assets/6e3dee17-6384-422f-bb79-c330137801eb" />
 
 <br>
 <br>
 
-Auf den ersten Blick ist ein "RX success" von 100% doch gar nicht schlecht! 
-Aber bei genauerer Betrachtung erkennt man wie viele "Re-Requests" dafür notwendig sind.
-Die "TX Re-Request Rate" liegt bei meinem System mit nur einem HM-300 bei 132%.
+Auf den ersten Blick ist ein "RX Success" von 100% doch gar nicht schlecht!<br> 
+Aber bei genauerer Betrachtung erkennt man wie viele "TX Re-Request Fragment" dafür notwendig sind.
+Die "TX Re-Request Rate" liegt bei meinem System bei 132% (20080/15800*100).
 Im Durchschnitt klappt also keine einzige Inverter Anfrage auf den ersten Versuch. 
 Auf anderen Systemen, vor allem mit mehreren HM-Invertern, ist das teilweise noch schlimmer. 
-Dann helfen auch die "Re-Requests" nicht mehr und "RX success" sinkt erheblich unter 100%.
+Dann helfen auch die "Re-Requests" nicht mehr und "RX Success" sinkt erheblich unter 100%.
 
-Und jeder "Re-Request" kostet wertvolle Zeit. 
-Ein "Re-Request" wird erst ausgeführt wenn die vorherige Anfrage in einen Timeout läuft und jeder "Re-Requests" kostet zusätzliche 100-200ms.
-Eine Limit-Änderung dauert dann auch mal 4 Sekunden anstatt 200ms. 
+Und jeder "Re-Request" kostet wertvolle Zeit.<br> 
+Ein "Re-Request" (100-200ms) wird erst ausgeführt wenn die vorherige Anfrage in einen Timeout läuft.
+Eine Limit-Änderung dauert dann auch mal schnell 4 Sekunden anstatt 200ms. 
 
+Und das ist die neue Radio Statistik
 
 <img width="600" height="260" alt="grafik" src="https://github.com/user-attachments/assets/289a2321-24d6-4dc7-9d5b-0dd1731307ac" />
 
@@ -62,5 +63,5 @@ Die Regelung des Inverters geht messbar schneller.
 Aber ... Das ist jetzt nur auf meinem System mit einem HM-300 mit FW: 1.0.14 getestet.
 Ich hoffe ja, das alle Systeme mit HM-Invertern von den Verbesserungen profitieren werden aber garantieren kann ich das nicht.
 
-
+Eine Testversion findet man hier: [PR #27](https://github.com/SW-Niko/OpenDTU-OnBattery/pull/27)
 
