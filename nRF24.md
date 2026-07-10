@@ -66,3 +66,15 @@ Ich hoffe ja, das alle Systeme mit HM-Invertern von den Verbesserungen profitier
 In meinem Projekt (SW-Niko) findet man eine Testversion hier: [PR #27](https://github.com/SW-Niko/OpenDTU-OnBattery/pull/27)<br>
 Im Upstream Projekt (OpenDTU) findet man eine Testversion hier: [PR #3012](https://github.com/tbnobody/OpenDTU/pull/3012)
 
+ACHTUNG:
+Falls es nicht funktioniert, dann bitte im Logging "Hoymiles RF" auf debug stellen, eine Minute loggen und mir das File zukommen lassen.
+
+_hoymiles: TX RealTimeRunData Channel: 3 --> 15 82 84 64 21 80 10 83 96 80 0B 00 6A 50 C3 AE 00 00 00 00 00 00 00 00 07 79 71_<br>
+_hoymiles: TX Result: Ok, ARC Count: 0, Rx-Channel: 3_<br>
+_hoymiles: TX PayLoad: 27, ARD: 5, ART: 9_<br>
+_hoymiles: TX Acknowledge statistics: 98.53%_<br>
+_hoymiles: RX Channel: 75 --> 95 82 84 64 21 82 84 64 21 01 00 01 01 01 03 C2 09 90 00 15 61 FD 03 B7 09 32 CB | -80 dBm_<br>
+_hoymiles: RX Channel: 3 --> 95 82 84 64 21 82 84 64 21 82 13 85 09 21 00 02 00 63 03 E8 01 C7 00 03 35 E0 33 | -80 dBm_<br>
+_hoymiles: RX Period End_<br>
+_(51733862) hoymiles: Success_<br>
+
