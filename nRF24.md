@@ -52,12 +52,12 @@ Eine Limit-Änderung dauert dann auch mal schnell 4 Sekunden anstatt 200ms.
 
 Und das ist die neue Radio Statistik
 
-<img width="600" height="260" alt="grafik" src="https://github.com/user-attachments/assets/289a2321-24d6-4dc7-9d5b-0dd1731307ac" />
+<img width="600" height="260" alt="grafik" src="https://github.com/user-attachments/assets/a6077542-426b-4975-aef7-899d83e16d13" />
 
 <br>
 <br>
 
-Mit dem verbesserten Channel-Hopping erreiche ich jetzt eine "TX Re-Request Rate" von 58%.
+Mit dem verbesserten Channel-Hopping erreiche ich jetzt eine "TX Re-Request Rate" kleiner 10%.
 Die Regelung des Inverters geht messbar schneller.
 
 Aber ... Das ist jetzt nur auf meinem System mit einem HM-300 mit FW: 1.0.14 getestet.
