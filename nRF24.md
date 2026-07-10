@@ -63,5 +63,6 @@ Die Regelung des Inverters geht messbar schneller.
 Aber ... Das ist jetzt nur auf meinem System mit einem HM-300 mit FW: 1.0.14 getestet.
 Ich hoffe ja, das alle Systeme mit HM-Invertern von den Verbesserungen profitieren werden aber garantieren kann ich das nicht.
 
-Eine Testversion findet man hier: [PR #27](https://github.com/SW-Niko/OpenDTU-OnBattery/pull/27)
+In meinem Projekt (SW-Niko) findet man eine Testversion hier: [PR #27](https://github.com/SW-Niko/OpenDTU-OnBattery/pull/27)<br>
+Im Upstream Projekt (OpenDTU) findet man eine Testversion hier: [PR #3012](https://github.com/tbnobody/OpenDTU/pull/3012)
 
