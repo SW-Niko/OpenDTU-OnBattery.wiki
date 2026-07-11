@@ -71,11 +71,16 @@ Nur nach dem Inverter Reset um Mitternacht taucht er noch gelegentlich auf.
 Aber ... Das ist jetzt nur auf meinem System mit einem HM-300 mit FW: 1.0.14 getestet.
 Ich hoffe ja, das alle Systeme mit HM-Invertern von den Verbesserungen profitieren werden aber garantieren kann ich das nicht.
 
-In meinem Projekt (SW-Niko) findet man eine Testversion hier: [PR #27](https://github.com/SW-Niko/OpenDTU-OnBattery/pull/27)<br>
-Im Upstream Projekt (OpenDTU) findet man eine Testversion hier: [PR #3012](https://github.com/tbnobody/OpenDTU/pull/3012)
+In meinem Projekt (SW-Niko OpenDTU-OnBattery) findet man eine Testversion hier: [PR #27](https://github.com/SW-Niko/OpenDTU-OnBattery/pull/27)<br>
+Im Upstream Projekt (OpenDTU-OnBattery) gibt es keine Testversion und keinen PR.
+Im Upstream Projekt (OpenDTU) habe einen PR gemacht: [PR #3012](https://github.com/tbnobody/OpenDTU/pull/3012)
 
 **ACHTUNG:**<br>
-Es scheint nicht bei allen HM-Invertern zu funktionieren. Ich genauen Gründe sind noch nicht Bekannt.<br>
+Wer die Testversion aus meinem Repro installiert, bekommt automatisch alle zusätzlichen Funktionen, die in diesem Wiki beschrieben sind!<br>
+Ich empfehle dringend die config.json zu sichern, damit man ohne Probleme wieder auf die vorherige Version zurück kann.<br>
+
+Das neue Channel-Hopping scheint nicht bei allen HM-Invertern zu funktionieren.<br> 
+Ich genauen Gründe sind noch nicht bekannt.<br>
 
 Falls es nicht funktioniert:
 
