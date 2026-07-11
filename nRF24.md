@@ -91,3 +91,12 @@ _hoymiles: RX Channel: 3 --> 95 82 84 64 21 82 84 64 21 82 13 85 09 21 00 02 00 
 _hoymiles: RX Period End_<br>
 _(51733862) hoymiles: Success_<br>
 
+<br>
+
+|Inverter|Version| Test Ergebnis |
+|------|--------|----------|
+|HM-300|1.0.14|Ok|
+|HM-1500|1.0.18|Ok|
+|TSUN-TSOL-M800DE|?|Ok|
+|HM-600|1.0.10|Nicht Ok|
+
