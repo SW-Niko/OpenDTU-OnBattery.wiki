@@ -60,14 +60,27 @@ Und das ist die neue Radio Statistik
 Mit dem verbesserten Channel-Hopping erreiche ich jetzt eine "TX Re-Request Rate" kleiner 10%.
 Die Regelung des Inverters geht messbar schneller.
 
+Und...mein "Event Log" wird nicht mehr mit ID2 "Time Calibration" überflutet.
+Nur nach dem Inverter Reset um Mitternacht taucht er noch gelegentlich auf.
+
+<img width="600" height="200" alt="grafik" src="https://github.com/user-attachments/assets/e17a1e35-5331-48a6-8b42-679b052df365" />
+
+<br>
+<br>
+
 Aber ... Das ist jetzt nur auf meinem System mit einem HM-300 mit FW: 1.0.14 getestet.
 Ich hoffe ja, das alle Systeme mit HM-Invertern von den Verbesserungen profitieren werden aber garantieren kann ich das nicht.
 
 In meinem Projekt (SW-Niko) findet man eine Testversion hier: [PR #27](https://github.com/SW-Niko/OpenDTU-OnBattery/pull/27)<br>
 Im Upstream Projekt (OpenDTU) findet man eine Testversion hier: [PR #3012](https://github.com/tbnobody/OpenDTU/pull/3012)
 
-ACHTUNG:
-Falls es nicht funktioniert, dann bitte im Logging "Hoymiles RF" auf debug stellen, eine Minute loggen und mir das File zukommen lassen.
+**ACHTUNG:**<br>
+Es scheint nicht bei allen HM-Invertern zu funktionieren. Ich genauen Gründe sind noch nicht Bekannt.<br>
+
+Falls es nicht funktioniert:
+
+* Im Logging "Hoymiles RF" auf debug stellen, eine Minute loggen und mir das File zukommen lassen.
+* Nach dem Re-Installieren der Release (OpenDTU-OnBatterie) die Intervalzeit des Powermeter kontrollieren. Ein Http/Json wird zurück auf Default 10 Sekunden gesetzt.
 
 _hoymiles: TX RealTimeRunData Channel: 3 --> 15 82 84 64 21 80 10 83 96 80 0B 00 6A 50 C3 AE 00 00 00 00 00 00 00 00 07 79 71_<br>
 _hoymiles: TX Result: Ok, ARC Count: 0, Rx-Channel: 3_<br>
