@@ -2,7 +2,9 @@
 ***
 ### Problem
 
-Bei der Kommunikation mit den HM-Invertern gibt es verschiedene Probleme, die alle in der Funk-Statistik zusammenlaufen. Sie lassen sich grob in 3 Hauptbereiche aufteilen.
+Bei der Kommunikation mit den **HM-Invertern** gibt es verschiedene Probleme, die alle in der Funk-Statistik zusammenlaufen. Die Probleme mit **HMS-Invertern** werden hier nicht behandelt, weil mit einer anderen Funktechnologie betrieben werden.<br>
+
+HM-Inverter Probleme lassen sich grob in 3 Hauptbereiche aufteilen.
 
 <img width="750" height="350" alt="grafik" src="https://github.com/user-attachments/assets/831c9a4a-f454-4806-a661-6565f71ebc16" />
 
@@ -30,7 +32,7 @@ Und hier haben wir, meiner Meinung nach, ein Software-Problem. Die Kanal-Wechsel
 Diese drei Probleme verhageln jetzt gemeinsam die Funk-Statistik und machen damit die Fehlersuche kompliziert. Viel besser wäre es, wenn man aus der Funk-Statistik ableiten könnte, wo das Hauptproblem liegt.
 
 ***
-### Channel-Hopping
+### Synchronisierung / Channel-Hopping
 
 Das ist die alte Radio Statistik von meinem System (Version: 2026.05.18).
 
@@ -102,6 +104,6 @@ _(51733862) hoymiles: Success_<br>
 |------|--------|----------|
 |HM-300|1.0.14|Ok|
 |HM-1500|1.0.18|Ok|
-|TSUN-TSOL-M800DE|?|Ok|
+|TSOL-M800 (DE)|?|Ok|
 |HM-600|1.0.10|Nicht Ok|
 
