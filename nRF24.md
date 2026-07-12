@@ -2,9 +2,10 @@
 ***
 ### Problem
 
-Bei der Kommunikation mit den **HM-Invertern** gibt es verschiedene Probleme, die alle in der Funk-Statistik zusammenlaufen. Die Probleme mit **HMS-Invertern** werden hier nicht behandelt, weil mit einer anderen Funktechnologie betrieben werden.<br>
+Bei der Kommunikation mit den **HM-Invertern** gibt es verschiedene Probleme, die alle in der Funk-Statistik zusammenlaufen.<br> 
+Hinweis: Die Probleme mit **HMS-Invertern** und **HMT-Invertern** werden hier nicht behandelt, weil mit einer anderen Funktechnologie arbeiten.<br>
 
-HM-Inverter Probleme lassen sich grob in 3 Hauptbereiche aufteilen.
+**HM-Inverter** Verbindungsprobleme lassen sich grob in 3 Hauptbereiche aufteilen.
 
 <img width="750" height="350" alt="grafik" src="https://github.com/user-attachments/assets/831c9a4a-f454-4806-a661-6565f71ebc16" />
 
