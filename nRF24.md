@@ -35,6 +35,9 @@ Diese drei Probleme verhageln jetzt gemeinsam die Funk-Statistik und machen dami
 ***
 ### Synchronisierung / Channel-Hopping
 
+Die Synchronisierung konnte ich Softwaretechnisch verbessern. Aber wie schon erwähnt ist das nur ein Teil in der Kommunikation.
+Wenn es Probleme mit dem SPI-Bus oder der Funkverbindung gibt, dann kann die bessere Synchronisierung auch keine Wunder vollbringen.
+
 Das ist die alte Radio Statistik von meinem System (Version: 2026.05.18).
 
 <img width="600" height="260" alt="grafik" src="https://github.com/user-attachments/assets/6e3dee17-6384-422f-bb79-c330137801eb" />
