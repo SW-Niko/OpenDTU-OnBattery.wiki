@@ -19,9 +19,6 @@ Nicht verwechseln mit dem absichtlichen Standby, weil die Batterie unter den Sto
 * Standby wegen Batterie unter dem Stop-Schwellenwert.
 * Standby wegen Unterschreitung des minimalen Leistungslimits.
 
-<br>
-Wenn die minimale Inverter-Leistung unterhalb des minimalen Verbrauchs liegt, dann ist das deaktivieren der Option eher nachteilig, weil dann teilweise Energie in das öffentliche Netz exportiert wird.
-
 ***
 ### Lösung
 Mit "Standby erlauben" wird das Verhalten des Inverters festgelegt, wenn der Bedarf unter die untere Leistungsgrenze des Inverters fällt.<br>
@@ -29,6 +26,8 @@ Ist Standby erlaubt, dann wird der Inverter in den Standby versetzt.<br>
 Ist Standby **nicht** erlaubt, dann wird der Inverter auf die untere Leistungsgrenze gesetzt.<br>
 <br>
 Diese Option gibt es schon länger für Solar-Inverter und für Smart-Battery-Inverter und **jetzt auch für Battery-Inverter.**
+
+Wenn der minimale Verbrauch oft und für längere Zeit unterhalb der minimalen Inverterleistung liegt, dann ist das deaktivieren der Option eher nachteilig, weil dann in diesen Zeitabschnitten Energie in das öffentliche Netz exportiert wird.
 
 ***
 ### Konfiguration
