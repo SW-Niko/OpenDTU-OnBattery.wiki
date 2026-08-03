@@ -20,3 +20,4 @@ Der Energie Optimierer bietet folgende Funktionen:
 * Dynamisches Target
 * Target Booster
 * Interval Last Erkennung
+* Hysterese Booster
