@@ -26,6 +26,7 @@
 ## Energie Optimierer
 
 * [[Übersicht|Übersicht Energie Optimierer]]
+* [[Hysterese Booster|Hysterese Booster]]
 
 ## Weitere Funktionen
 
