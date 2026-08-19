@@ -10,11 +10,13 @@ Hinweis: Die Probleme mit **HMS-Invertern** und **HMT-Invertern** werden hier ni
 <img width="750" height="350" alt="grafik" src="https://github.com/user-attachments/assets/831c9a4a-f454-4806-a661-6565f71ebc16" />
 
 **Problem-Bereich 1: SPI-Bus**
+
 Der SPI-Bus ist die Kommunikationsschnittstelle zwischen dem ESP32 und dem nRF24. Er arbeitet mit 10MHz und kann Probleme machen, wenn die Leitungen zu lange sind oder wenn zu vielen Störungen in die Leitungen injiziert werden.
 Wer jetzt zum Beispiel ein Fusion-Board hat ist wegen der kurzen Verbindungen auf dem Board definitiv nicht betroffen. Wer allerdings einen Eigenbau betreibt, sollte die Verbindungsleitungen nicht länger als 40cm machen, ansonsten bekommt man Probleme mit der Signal-Laufzeit. Und ich würde die Leitungen auch nicht in die Nähe von Störquellen bringen. Im besonderen ist die Nähe zum AC-Ausgang von HM-Invertern zu vermeiden. Wir wissen ja, das Hoymiles wegen Überschreitung der Störausstrahlungs-Grenzen, den Verkauf in Europa eingestellt hat.
 Wir haben also ein individuelles Hardware / Aufbau / Verdrahtungs-Problem.
 
 **Problem-Bereich 2: Funkverbindung**
+
 Die Funkverbindung zwischen dem nRF24 und dem Inverter kann durch viele Faktoren negativ beeinflusst werden.
 
 * Zu weit entfernt vom Inverter
@@ -27,16 +29,38 @@ Die Funkverbindung zwischen dem nRF24 und dem Inverter kann durch viele Faktoren
 Wir haben also ein individuelles Hardware / Aufbau / Funkumgebung / Verdrahtungs-Problem.
 
 **Problem-Bereich 3: Channel-Hopping / Synchronisierung**
-Die Inverter wechseln immer wieder den Sende-Kanal und das macht die DTU auch. Das erfordert aber auch eine Synchronisierung, damit der Inverter und die DTU, zum gleichen Zeitpunkt auf den gleichen Kanal wechseln.
-Und hier haben wir, meiner Meinung nach, ein Software-Problem. Die Kanal-Wechsel auf der DTU Seite ist zu ungenau und dann kann der Inverter sich nicht synchronisieren und wir landen bei einer schlechten Funk-Statistik.
 
-Diese drei Probleme verhageln jetzt gemeinsam die Funk-Statistik und machen damit die Fehlersuche kompliziert. Viel besser wäre es, wenn man aus der Funk-Statistik ableiten könnte, wo das Hauptproblem liegt.
+Die Inverter wechseln zyklisch den Sende/Empfangs-Kanal. Damit die DTU erfolgreich mit dem Inverter kommunizieren kann müssen folgende Bedingen erfüllt werden:
+* Die Sende/Empfangs-Kanäle müssen identisch sein
+* Die Sende/Empfangs-Kanäle müssen in der gleichen Reihenfolge gewechselt werden
+* Die Zeitintervalle der Kanal-Wechsel müssen gleich sein
+* DTU und Inverter müssen synchronisiert sein
+
+Und hier haben wir, meiner Meinung nach, ein Problem. Die Kanal-Wechsel auf der DTU Seite ist zu ungenau und dann kann der Inverter sich nicht synchronisieren und wir landen bei einer schlechten Funk-Statistik.
 
 ***
 ### Synchronisierung / Channel-Hopping
 
 Die Synchronisierung konnte ich Softwaretechnisch verbessern. Aber wie schon erwähnt ist das nur ein Teil in der Kommunikation.
 Wenn es Probleme mit dem SPI-Bus oder der Funkverbindung gibt, dann kann die bessere Synchronisierung auch keine Wunder vollbringen.
+
+<br>
+<br>
+
+**ACHTUNG: Momentan gibt es 2 Varianten in meinem Repo**
+
+Ohne aktiver Synchronisation (alt): [#27](https://github.com/SW-Niko/OpenDTU-OnBattery/pull/27)<br>
+Mit aktiver Synchronisation (neu): <br>
+
+Auf meinem System erreiche ich mit aktiver Synchronisation (neu) nochmals deutlich bessere Werte. Aber ich lasse vorerst mal beide Varianten bestehen bis ich positive Rückmeldungen bekomme.
+
+**Folgende Daten gelten für "Mit aktiver Synchronisation (neu)**
+
+In Arbeit ....
+
+<br>
+
+**Folgende Daten gelten für "Ohne aktiver Synchronisation (alt)**
 
 Das ist die alte Radio Statistik von meinem System (Version: 2026.05.18).
 
