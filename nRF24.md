@@ -54,23 +54,39 @@ Aktive Synchronisierung (new): [PR #147](https://github.com/SW-Niko/OpenDTU-OnBa
 
 Auf meinem System erreiche ich mit aktiver Synchronisation (neu) nochmals deutlich bessere Werte. Aber ich lasse vorerst mal beide Varianten bestehen bis ich positive Rückmeldungen bekomme.
 
-**Folgende Daten gelten für "Aktive Synchronisierung (new)**
 
-In Arbeit ....
+***
+### Folgende Daten gelten für: "Aktive Synchronisierung (new)
 
-**ACHTUNG:**<br>
-Wer die Testversion aus meinem Repro installiert, bekommt automatisch alle zusätzlichen Funktionen, die in diesem Wiki beschrieben sind!<br>
+Wer die Testversion aus meinem Repo installiert, bekommt automatisch alle zusätzlichen Funktionen, die in diesem Wiki beschrieben sind!<br>
 Ich empfehle dringend die config.json zu sichern, damit man ohne Probleme wieder auf die vorherige Version zurück kann.<br>
-
-Das neue Channel-Hopping scheint nicht bei allen HM-Invertern zu funktionieren.<br> 
-Ich genauen Gründe sind noch nicht bekannt.<br>
 
 Falls es nicht funktioniert:
 
 * Im Logging "Hoymiles RF" auf verbose stellen, eine Minute loggen und mir das File zukommen lassen.
 * Nach dem Re-Installieren der Release (OpenDTU-OnBatterie) die Intervalzeit des Powermeter kontrollieren. Ein Http/Json wird zurück auf Default 10 Sekunden gesetzt.
 
+Eine gute Kommunikation sieht folgendermaßen aus:
 
+_hoymiles: Queue size - NRF: 1 CMT: 0<br>_
+_hoymiles: In Sync: Yes, Sync Time: 1495ms<br>_
+_hoymiles: TX RealTimeRunData Channel: 40 --> 15 82 84 64 21 80 10 83 96 80 0B 00 6A 86 C4 38 00 00 00 00 00 00 00 00 30 F9 81<br>_
+_hoymiles: Acknowledge: Yes, Acknowledge performance: 97.22%, ARC used: 1, PayLoad: 27<br>_
+_hoymiles: Channel switching timing performance: < 0.5 TS: 83%, 0.5-1 TS: 15%, > 1 TS: 2%<br>_
+_hoymiles: Interrupt received<br>_
+_hoymiles: Reference time shift: -1.280 ms<br>_
+_hoymiles: RX Channel: 75 --> 95 82 84 64 21 82 84 64 21 01 00 01 01 07 01 8E 04 11 00 16 D2 78 03 C4 09 29 52 | -80 dBm<br>_
+_hoymiles: Interrupt received<br>_
+_hoymiles: Reference time shift: 0.000 ms<br>_
+_hoymiles: RX Channel: 61 --> 95 82 84 64 21 82 84 64 21 82 13 8B 03 E2 00 01 00 2A 03 E8 01 A9 00 02 4E 01 4B | -80 dBm<br>_
+_hoymiles: RX Period End<br>_
+_hoymiles: Success<br>_
+
+Die DTU ist synchron zum Inverter (Maximal für 2 Sekunden)<br>
+Acknowledge vom Inverter bekommen (Erfolgsquote liegt bei über 97%)<br>
+Nach dem Erhalten der ersten Daten wird die Zeit synchronisiert (Reference time shift: -1.280 ms)<br>
+Das nächsten Daten liegen perfekt im Empfangsfenster (Reference time shift: 0.000 ms)<br>
+Das schalten auf den nächsten Kanal erfolgt mit ausreichender Genauigkeit (83% im ersten Viertel eines Empfangsfensters)<br>  
 
 <br>
 
@@ -81,7 +97,8 @@ Falls es nicht funktioniert:
 
 <br>
 
-**Folgende Daten gelten für "Ohne aktive Synchronisierung (old)**
+***
+### Folgende Daten gelten für: "Ohne aktive Synchronisierung (old)
 
 Das ist die alte Radio Statistik von meinem System (Version: 2026.05.18).
 
@@ -126,8 +143,7 @@ In meinem Projekt (SW-Niko OpenDTU-OnBattery) findet man eine Testversion hier: 
 Im Upstream Projekt (OpenDTU-OnBattery) gibt es keine Testversion und keinen PR.
 Im Upstream Projekt (OpenDTU) habe einen PR gemacht: [PR #3012](https://github.com/tbnobody/OpenDTU/pull/3012)
 
-**ACHTUNG:**<br>
-Wer die Testversion aus meinem Repro installiert, bekommt automatisch alle zusätzlichen Funktionen, die in diesem Wiki beschrieben sind!<br>
+Wer die Testversion aus meinem Repo installiert, bekommt automatisch alle zusätzlichen Funktionen, die in diesem Wiki beschrieben sind!<br>
 Ich empfehle dringend die config.json zu sichern, damit man ohne Probleme wieder auf die vorherige Version zurück kann.<br>
 
 Das neue Channel-Hopping scheint nicht bei allen HM-Invertern zu funktionieren.<br> 
