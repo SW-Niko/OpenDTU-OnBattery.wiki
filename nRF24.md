@@ -49,18 +49,39 @@ Wenn es Probleme mit dem SPI-Bus oder der Funkverbindung gibt, dann kann die bes
 
 **ACHTUNG: Momentan gibt es 2 Varianten in meinem Repo**
 
-Ohne aktiver Synchronisation (alt): [#27](https://github.com/SW-Niko/OpenDTU-OnBattery/pull/27)<br>
-Mit aktiver Synchronisation (neu): <br>
+Ohne aktive Synchronisierung (old): [PR #27](https://github.com/SW-Niko/OpenDTU-OnBattery/pull/27)<br>
+Aktive Synchronisierung (new): [PR #147](https://github.com/SW-Niko/OpenDTU-OnBattery/pull/147)<br>
 
 Auf meinem System erreiche ich mit aktiver Synchronisation (neu) nochmals deutlich bessere Werte. Aber ich lasse vorerst mal beide Varianten bestehen bis ich positive Rückmeldungen bekomme.
 
-**Folgende Daten gelten für "Mit aktiver Synchronisation (neu)**
+**Folgende Daten gelten für "Aktive Synchronisierung (new)**
 
 In Arbeit ....
 
+**ACHTUNG:**<br>
+Wer die Testversion aus meinem Repro installiert, bekommt automatisch alle zusätzlichen Funktionen, die in diesem Wiki beschrieben sind!<br>
+Ich empfehle dringend die config.json zu sichern, damit man ohne Probleme wieder auf die vorherige Version zurück kann.<br>
+
+Das neue Channel-Hopping scheint nicht bei allen HM-Invertern zu funktionieren.<br> 
+Ich genauen Gründe sind noch nicht bekannt.<br>
+
+Falls es nicht funktioniert:
+
+* Im Logging "Hoymiles RF" auf verbose stellen, eine Minute loggen und mir das File zukommen lassen.
+* Nach dem Re-Installieren der Release (OpenDTU-OnBatterie) die Intervalzeit des Powermeter kontrollieren. Ein Http/Json wird zurück auf Default 10 Sekunden gesetzt.
+
+
+
 <br>
 
-**Folgende Daten gelten für "Ohne aktiver Synchronisation (alt)**
+|Inverter|Version| Test Ergebnis |
+|------|--------|----------|
+|HM-300|1.0.14|Ok|
+
+
+<br>
+
+**Folgende Daten gelten für "Ohne aktive Synchronisierung (old)**
 
 Das ist die alte Radio Statistik von meinem System (Version: 2026.05.18).
 
