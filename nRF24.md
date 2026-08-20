@@ -58,6 +58,14 @@ Auf meinem System erreiche ich mit aktiver Synchronisation (neu) nochmals deutli
 ***
 ### Folgende Daten gelten für: "Aktive Synchronisierung (new)
 
+Und das ist die neue Radio Statistik
+
+<img width="600" height="250" alt="grafik" src="https://github.com/user-attachments/assets/849174a7-0d49-4a61-905d-cc8f732bfdf8" />
+
+Mit dem verbesserten Channel-Hopping erreiche ich jetzt eine "TX Re-Request Rate" von ca. 4%.
+
+Aber ... Das ist jetzt nur auf meinem System mit einem HM-300 mit FW: 1.0.14 getestet. Ich hoffe ja, das alle Systeme mit HM-Invertern von den Verbesserungen profitieren werden aber garantieren kann ich das nicht.
+
 Wer die Testversion aus meinem Repo installiert, bekommt automatisch alle zusätzlichen Funktionen, die in diesem Wiki beschrieben sind!<br>
 Ich empfehle dringend die config.json zu sichern, damit man ohne Probleme wieder auf die vorherige Version zurück kann.<br>
 
