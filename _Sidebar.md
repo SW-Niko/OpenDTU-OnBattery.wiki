@@ -28,6 +28,11 @@
 * [[Übersicht|Übersicht Energie Optimierer]]
 * [[Hysterese Booster|Hysterese Booster]]
 
+## Kommunikation mit HM-Invertern 
+
+* [[Übersicht|nRF24]]
+* [[Hintergrundwissen|Hintergrundwissen nRF24]]
+
 ## Weitere Funktionen
 
 * [[Laufzeitdaten|Laufzeitdaten]]
