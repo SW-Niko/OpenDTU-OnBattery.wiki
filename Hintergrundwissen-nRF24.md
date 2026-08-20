@@ -27,6 +27,9 @@ Wir können nur sagen das wir beim Senden den Channel-Slot des Inverters getroff
 **Synchronisierung beim Empfang**
 Beim Empfang von Daten ist bereits klar das Sender und Empfänger mit der gleichen Übertragungsfrequenz arbeiten. Der Empfänger kann aber zusätzlich erkennen wann die Daten zeitlich innerhalb eines Channel-Slots angekommen sind und eine zeitliche Synchronisierung vornehmen indem der den aktuellen Channel-Slots verlängert oder verkürzt.
 
+**Synchronisierungs Drift**
+Die Taktgeber auf der DTU und im Inverter arbeiten nur mit einer gewissen Toleranz. Sie laufen also mit der Zeit auseinander vergleichbar mit 2 Uhren.
+Wenn wir mit einer Taktgenauigkeit von +/-100ppm rechnen dann beträgt die Drift zwischen beiden Geräten im schlechtesten Fall +/-200ppm. Das ergibt nach 2 Sekunden einen Fehler von ... 
   
 
 
