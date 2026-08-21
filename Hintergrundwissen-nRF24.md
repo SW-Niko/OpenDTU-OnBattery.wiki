@@ -1,16 +1,14 @@
-Auf dieser Seite fasse ich mal meine Erkenntnisse mit der nRF-Kommunikation zusammen.
-
 ***
 ### Basis
 
-Wie die nRF-Kommunikation im Prinzip funktioniert kann man hier [Gazell Link Layer](https://nrfconnectdocs.nordicsemi.com/ncs/latest/nrf/protocols/gazell/gzll.html) nachlesen.
+Wie die nRF-Kommunikation im Prinzip funktioniert kann man hier nachlesen: [Gazell Link Layer](https://nrfconnectdocs.nordicsemi.com/ncs/latest/nrf/protocols/gazell/gzll.html)
 
 Hoymiles verwendet für seine HM-Inverter folgende Rahmendaten:
 * Time-Slot: 2596us
 * Channel-Slot: 2 x Time-Slot
-* All-Slots: 10, 5 x Channel-Slot
-* 5 channel frequencies: 03, 23, 40, 61, 75
-* Channel/frequency order: 03, 23, 40, 61, 75, 03, 23, 40 usw.
+* All-Slots: 10 (5 x Channel-Slot)
+* Number of channel frequencies: 5 (03, 23, 40, 61, 75)
+* Channel/frequency order: **03**, 23, 40, 61, 75, **03**, 23, 40 usw.
 
 <img width="500" height="300" alt="grafik" src="https://github.com/user-attachments/assets/56fab779-7636-4f5c-860d-78f8d1735d00" />
 
@@ -20,19 +18,21 @@ Hoymiles verwendet für seine HM-Inverter folgende Rahmendaten:
 
 Folgende Änderungen habe ich an der Software vorgenommen:
 * Den Channel-Slot von 4000us auf 5192us erhöht
-* Senden an den Inverter erfolgt jetzt zeitlich mit dem Time-Slot
-* Beim Empfangen wird der Channel-Slot besser eingehalten
+* Senden an den Inverter erfolgt jetzt zeitlich am Anfang eines Time-Slots
+* Beim Empfangen wird der Channel-Slot jetzt zeitlich besser eingehalten
 * Wenn beim Senden ein Acknowledge zurückkommt, erfolgt eine Synchronisierung auf die Übertragungsfrequenz
 * Wenn ein Datenpaket empfangen wird, erfolgt eine Synchronisierung auf die Zeit
 * Es gibt 2 Zustände für die DTU: "Synchronisiert" oder "Nicht Synchronisiert"
+* Wenn innerhalb von 2 Sekunden keine weitere Synchronisierung erfolgt wird in den Zustand "Nicht Synchronisiert" gewechselt
 
-Damit die Kommunikation gut funktioniert, müssen Sender und Empfänger mit mit den gleichen Übertragungsfrequenzen mit der gleichen Reihenfolge der Frequenzen und mit den gleichen Slot Zeiten arbeiten. Was dann noch fehlt ist eine Synchronisierung damit beide Geräte zur gleichen Zeit mit der gleichen Frequenz arbeiten. Diese Synchronisierung schauen wir uns jetzt noch genauer an.
+Damit die Kommunikation gut funktioniert, müssen Sender und Empfänger mit den gleichen Übertragungsfrequenzen mit der gleichen Reihenfolge der Frequenzen und mit den gleichen Slot Zeiten arbeiten. Was dann noch fehlt ist eine Synchronisierung damit beide Geräte zur gleichen Zeit mit der gleichen Frequenz arbeiten.
 
 
 ***
 ### Synchronisierung
 
-Beim Synchronisieren versuchen wir die Slots zu zu verschieben das Sender und Empfänger zeitgleich mit der gleichen Übertragungsfrequenz arbeiten.
+Beim Synchronisieren versuche ich die Slots so zu verschieben, das Sender und Empfänger zeitgleich mit der gleichen Übertragungsfrequenz arbeiten.
+Ich beschreibe jetzt meinen Lösungsweg für die Synchronisation. Ob die Inverter das genauso machen weiß ich nicht.
 
 <img width="500" height="420" alt="grafik" src="https://github.com/user-attachments/assets/77135cdc-0c54-44e3-a47c-508d0638a98b" />
 
