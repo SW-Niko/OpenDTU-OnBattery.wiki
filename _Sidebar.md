@@ -31,6 +31,7 @@
 ## Kommunikation mit HM-Invertern 
 
 * [[Übersicht|nRF24]]
+* [[Ohne aktive Synchronisierung|Ohne aktive Synchronisierung]]
 * [[Aktive Synchronisierung|Aktive Synchronisierung]]
 * [[Hintergrundwissen|Hintergrundwissen nRF24]]
 
