@@ -28,6 +28,8 @@ Folgende Änderungen habe ich an der Software vorgenommen:
 
 Damit die Kommunikation gut funktioniert, müssen Sender und Empfänger mit mit den gleichen Übertragungsfrequenzen mit der gleichen Reihenfolge der Frequenzen und mit den gleichen Slot Zeiten arbeiten. Was dann noch fehlt ist eine Synchronisierung damit beide Geräte zur gleichen Zeit mit der gleichen Frequenz arbeiten. Diese Synchronisierung schauen wir uns jetzt noch genauer an.
 
+<img width="500" height="420" alt="grafik" src="https://github.com/user-attachments/assets/77135cdc-0c54-44e3-a47c-508d0638a98b" />
+
  
 **Synchronisierung beim Senden**<br>
 Beim Senden von Daten an den Inverter ist nur begrenzte Synchronisierung möglich. Und auch nur dann, wenn wir vom Inverter ein Acknowledge zurückbekommen.
