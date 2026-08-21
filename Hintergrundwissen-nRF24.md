@@ -75,10 +75,13 @@ Mit einer Wahrscheinlichkeit von 2% erfolgt die Umschaltung zwischen 2596us - 51
 
 Mit einem kleinen Kniff kann man das etwas kompensieren. Beim zeitlichen Synchronisieren versuche ich den Empfang weiter Datenpakete auf den zweiten Time-Slot in einem Channel-Slot zu verschieben. Dann stört es nicht so sehr, wenn die Umschaltung irgendwo im ersten Time-Slot erfolgt.     
 
-Bild einfügen
+<img width="500" height="160" alt="grafik" src="https://github.com/user-attachments/assets/06fd8d27-0b72-428f-8821-fce7db212051" />
+
+Nach dem Empfang des ersten Daten-Pakets kann ich die Synchronisierung so machen das das nächste Daten-Paket am Ende des Channel-Slots landet. Das funktioniert natürlich nur wenn der Sender seinerseits keine zeitlichen Anpassungen vornimmt. 
 
 
 ***
 ### Problem: Blockieren beim Senden
 
-Die verwendete nRF24-Write() Funktion blockiert den ESP32 für maximal 2.5ms-25ms. Das war vorher schon so. Aber durch die Synchronisierung liegen wir jetzt bei 2.5ms-7.5ms. Für die nRF-Kommunikation ist das kein Problem, aber vielleicht für andere Funktionen, darum wollte ich es hier mal ausdrücklich erwähnen.
+Die verwendete nRF24-Write() Funktion blockiert den ESP32 für maximal 2.5ms-25ms. Das war vorher auch schon so.<br>
+Aber durch die Synchronisierung liegen wir jetzt bei durchschnittlich 2.5ms-7.5ms. Für die nRF-Kommunikation ist das kein Problem, aber vielleicht für andere Funktionen. Darum wollte ich es hier mal ausdrücklich erwähnen.
