@@ -28,9 +28,17 @@ Folgende Änderungen habe ich an der Software vorgenommen:
 
 Damit die Kommunikation gut funktioniert, müssen Sender und Empfänger mit mit den gleichen Übertragungsfrequenzen mit der gleichen Reihenfolge der Frequenzen und mit den gleichen Slot Zeiten arbeiten. Was dann noch fehlt ist eine Synchronisierung damit beide Geräte zur gleichen Zeit mit der gleichen Frequenz arbeiten. Diese Synchronisierung schauen wir uns jetzt noch genauer an.
 
+
+***
+### Synchronisierung
+
+Beim Synchronisieren versuchen wir die Slots zu zu verschieben das Sender und Empfänger zeitgleich mit der gleichen Übertragungsfrequenz arbeiten.
+
 <img width="500" height="420" alt="grafik" src="https://github.com/user-attachments/assets/77135cdc-0c54-44e3-a47c-508d0638a98b" />
 
- 
+Wenn wir im Zustand "Nicht Synchronisiert" sind, dann sendet der Sender (DTU oder Inverter) bis zu 10 Time-Slots hintereinander auf der gleichen Übertragungsfrequenz.
+
+    
 **Synchronisierung beim Senden**<br>
 Beim Senden von Daten an den Inverter ist nur begrenzte Synchronisierung möglich. Und auch nur dann, wenn wir vom Inverter ein Acknowledge zurückbekommen.
 Wir können nur sagen das wir beim Senden den Channel-Slot des Inverters getroffen haben. Ob wir dabei zeitlich gesehen am Anfang, am Ende oder irgendwo in der Mitte liegen wissen wir nicht. Darum ist nur eine Synchronisierung die Übertragungsfrequenz möglich.
