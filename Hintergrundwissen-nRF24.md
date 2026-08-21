@@ -63,10 +63,15 @@ Wenn wir mit einer Taktgenauigkeit von +/-100ppm rechnen, dann beträgt die Drif
 ### Problem: Umschalten der Übertragungsfrequenz beim Empfang
 
 Das Umschaltern der Übertragungsfrequenz solle eigentlich möglichst präzise am Anfang eines neuen Channel-Slots erfolgen. Aber die Steuerung läuft über eine Task-Schleife und die hängt davon ab wie oft sie in einer Millisekunde ausgeführt wird.
-Dadurch ist die Umschaltung sehr ungenau und auch sehr individuell, weil je nach dem welche Funktionen oder Geräte verwendet werden auch der ESP32 unterschiedlich ausgelastet wird.
-Auf meinem System sieht das zum Beispiel folgendermaßen aus.
+Dadurch ist die Umschaltung sehr ungenau und auch sehr individuell, weil je nach dem welche Funktionen oder Geräte verwendet werden, wird auch der ESP32 unterschiedlich ausgelastet.
 
-Bild einfügen
+Auf meinem System sieht das zum Beispiel folgendermaßen aus:
+
+<img width="500" height="170" alt="grafik" src="https://github.com/user-attachments/assets/93d9c4d8-5a15-4658-9900-246f0a5821a8" />
+
+Mit einer Wahrscheinlichkeit von 83% erfolgt die Umschaltung zwischen 0us - 1298us (0%-25% vom Channel-Slot)
+Mit einer Wahrscheinlichkeit von 15% erfolgt die Umschaltung zwischen 1298us - 2596us (25%-50% vom Channel-Slot)
+Mit einer Wahrscheinlichkeit von 2% erfolgt die Umschaltung zwischen 2596us - 5192us (50%-100% vom Channel-Slot)
 
 Mit einem kleinen Kniff kann man das etwas kompensieren. Beim zeitlichen Synchronisieren versuche ich den Empfang weiter Datenpakete auf den zweiten Time-Slot in einem Channel-Slot zu verschieben. Dann stört es nicht so sehr, wenn die Umschaltung irgendwo im ersten Time-Slot erfolgt.     
 
