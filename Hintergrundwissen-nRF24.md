@@ -1,25 +1,34 @@
 Auf dieser Seite fasse ich mal meine Erkenntnisse mit der nRF-Kommunikation zusammen.
 
-Wie das ganze im Prinzip funktioniert kann man hier [Gazell Link Layer](https://nrfconnectdocs.nordicsemi.com/ncs/latest/nrf/protocols/gazell/gzll.html) nachlesen.
+***
+### Basis
 
-Hoymiles verwendet dazu folgende Rahmendaten:
-* timeslot: 2596us
-* channelslot: 2 x timeslots
+Wie die nRF-Kommunikation im Prinzip funktioniert kann man hier [Gazell Link Layer](https://nrfconnectdocs.nordicsemi.com/ncs/latest/nrf/protocols/gazell/gzll.html) nachlesen.
+
+Hoymiles verwendet für seine HM-Inverter folgende Rahmendaten:
+* Time-Slot: 2596us
+* Channel-Slot: 2 x Time-Slot
+* All-Slots: 10, 5 x Channel-Slot
 * 5 channel frequencies: 03, 23, 40, 61, 75
-* channel order: 03, 23, 40, 61, 75, 03, 23, 40 usw.
-* 5 x 2 timeslots per channel when out of sync
+* Channel/frequency order: 03, 23, 40, 61, 75, 03, 23, 40 usw.
+
+<img width="500" height="300" alt="grafik" src="https://github.com/user-attachments/assets/56fab779-7636-4f5c-860d-78f8d1735d00" />
 
 
 ***
-Änderungen
+### Änderungen
 
-* Den channelslot von 4000us auf 5192us (2 x 2596us) erhöht
-* Senden an den Inverter erfolgt jetzt synchron zum timeslot
-* Beim Empfangen wird der timeslot besser eingehalten
-* Wenn beim Senden ein Acknowledge zurückkommt erfolgt wie Synchronisierung auf die Übertragungsfrequenz
-* Wenn ein Datenpaket empfangen wird erfolgt eine Synchronisierung auf die Zeit
-* Es gibt 2 Zustände für die DTU: Synchronisiert oder Nicht Synchronisiert
+Folgende Änderungen habe ich an der Software vorgenommen:
+* Den Channel-Slot von 4000us auf 5192us erhöht
+* Senden an den Inverter erfolgt jetzt zeitlich mit dem Time-Slot
+* Beim Empfangen wird der Channel-Slot besser eingehalten
+* Wenn beim Senden ein Acknowledge zurückkommt, erfolgt eine Synchronisierung auf die Übertragungsfrequenz
+* Wenn ein Datenpaket empfangen wird, erfolgt eine Synchronisierung auf die Zeit
+* Es gibt 2 Zustände für die DTU: "Synchronisiert" oder "Nicht Synchronisiert"
 
+Damit die Kommunikation gut funktioniert, müssen Sender und Empfänger mit mit den gleichen Übertragungsfrequenzen mit der gleichen Reihenfolge der Frequenzen und mit den gleichen Slot Zeiten arbeiten. Was dann noch fehlt ist eine Synchronisierung damit beide Geräte zur gleichen Zeit mit der gleichen Frequenz arbeiten. Diese Synchronisierung schauen wir uns jetzt noch genauer an.
+
+ 
 **Synchronisierung beim Senden**<br>
 Beim Senden von Daten an den Inverter ist nur begrenzte Synchronisierung möglich. Und auch nur dann, wenn wir vom Inverter ein Acknowledge zurückbekommen.
 Wir können nur sagen das wir beim Senden den Channel-Slot des Inverters getroffen haben. Ob wir dabei zeitlich gesehen am Anfang, am Ende oder irgendwo in der Mitte liegen wissen wir nicht. Darum ist nur eine Synchronisierung die Übertragungsfrequenz möglich.
