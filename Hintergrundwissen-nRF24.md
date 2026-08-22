@@ -68,11 +68,15 @@ Auf meinem System sieht das zum Beispiel folgendermaßen aus:
 
 <img width="500" height="170" alt="grafik" src="https://github.com/user-attachments/assets/93d9c4d8-5a15-4658-9900-246f0a5821a8" />
 
-Eine neue Logging-Ausgabe informiert darüber: _Channel switching timing performance: < 0.5 TS: 83%, 0.5-1 TS: 15%, > 1 TS: 2%_
+Man kann erkennen, das beim Empfang, das Timing des Channel-Slot nicht eingehalten wird. Das ist aber auch kein Beinbruch, wenn die zeitliche Verzögerung nicht zu groß wird.
+
+Dazu gibt es eine neue Logging-Ausgabe: _Channel switching timing performance: < 0.5 TS: 83%, 0.5-1 TS: 15%, > 1 TS: 2%_
 
 Mit einer Wahrscheinlichkeit von 83% erfolgt die Umschaltung zwischen 0us - 1298us (0%-25% vom Channel-Slot)<br>
-Mit einer Wahrscheinlichkeit von 15% erfolgt die Umschaltung zwischen 1298us - 2596us (25%-50% vom Channel-Slot)<br>
-Mit einer Wahrscheinlichkeit von 2% erfolgt die Umschaltung zwischen 2596us - 5192us (50%-100% vom Channel-Slot)<br>
+Mit einer Wahrscheinlichkeit von 15% erfolgt die Umschaltung zwischen 1299us - 2596us (25%-50% vom Channel-Slot)<br>
+Mit einer Wahrscheinlichkeit von 2% erfolgt die Umschaltung zwischen 2597us - 5192us (50%-100% vom Channel-Slot)<br>
+
+Problematisch wird es vermutlich wenn der 3te Wert (50%-100% vom Channel-Slot) über 10% liegt.
 
 <br>
 <br>
@@ -83,6 +87,7 @@ Mit einem kleinen Kniff kann man das etwas kompensieren. Beim zeitlichen Synchro
 
 Nach dem Empfang des ersten Daten-Pakets kann ich die Synchronisierung so machen das das nächste Daten-Paket am Ende des Channel-Slots landet. Das funktioniert natürlich nur wenn der Sender seinerseits keine zeitlichen Anpassungen vornimmt. 
 
+Dazu gibt es eine neue Logging-Ausgabe: _Reference time shift: -0.768 ms_
 
 ***
 ### Problem: Blockieren beim Senden
