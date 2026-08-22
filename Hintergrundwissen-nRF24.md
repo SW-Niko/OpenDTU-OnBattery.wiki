@@ -17,7 +17,7 @@ Hoymiles verwendet für seine HM-Inverter folgende Rahmendaten:
 ### Änderungen
 
 Folgende Änderungen habe ich an der Software vorgenommen:
-* Den Channel-Slot von 4000us auf 5192us erhöht
+* Die Channel-Slot Zeit von 4000us auf 5192us erhöht
 * Senden an den Inverter erfolgt jetzt zeitlich am Anfang eines Time-Slots
 * Beim Empfangen wird der Channel-Slot jetzt zeitlich besser eingehalten
 * Wenn beim Senden ein Acknowledge zurückkommt, erfolgt eine Synchronisierung auf die Übertragungsfrequenz
@@ -25,7 +25,8 @@ Folgende Änderungen habe ich an der Software vorgenommen:
 * Es gibt 2 Zustände für die DTU: "Synchronisiert" oder "Nicht Synchronisiert"
 * Wenn innerhalb von 2 Sekunden keine weitere Synchronisierung erfolgt wird in den Zustand "Nicht Synchronisiert" gewechselt
 
-Damit die Kommunikation gut funktioniert, müssen Sender und Empfänger mit den gleichen Übertragungsfrequenzen mit der gleichen Reihenfolge der Frequenzen und mit den gleichen Slot Zeiten arbeiten. Was dann noch fehlt ist eine Synchronisierung damit beide Geräte zur gleichen Zeit mit der gleichen Frequenz arbeiten.
+Damit die Kommunikation gut funktioniert, müssen Sender und Empfänger mit den gleichen Übertragungsfrequenzen mit der gleichen Reihenfolge der Frequenzen und mit den gleichen Slot Zeiten arbeiten.<br> 
+Was dann noch fehlt ist eine Synchronisierung damit beide Geräte zur gleichen Zeit mit der gleichen Frequenz arbeiten.
 
 
 ***
@@ -43,7 +44,7 @@ Wenn wir im Zustand "Nicht Synchronisiert" sind, dann sendet der Sender (DTU ode
 
 <img width="500" height="300" alt="grafik" src="https://github.com/user-attachments/assets/d552fb53-b23e-4d0b-ba36-d825c3fc05d3" />
 
-In diesem Beispiel bekommt der Sender nach dem 5 Versuch ein Acknowledge vom Empfänger zurück. Je nachdem ob die DTU Sender oder Empfänger ist kann nun eine Synchronisation gemacht werden. 
+In diesem Beispiel bekommt der Sender nach dem 5 Versuch ein Acknowledge vom Empfänger zurück, weil beide zu diesem Zeitpunkt mit der gleichen Frequenz arbeiten. Je nachdem ob die DTU Sender oder Empfänger ist kann eine bestimmte Art der Synchronisation gemacht werden. 
    
 **Synchronisierung beim Senden**<br>
 Beim Senden von Daten an den Inverter ist nur begrenzte Synchronisierung möglich. Und auch nur dann, wenn wir vom Inverter ein Acknowledge zurückbekommen.
@@ -56,7 +57,7 @@ Wenn wir im Zustand "Synchronisiert" sind, dann kann der Sender (DTU oder Invert
 
 **Synchronisierung Drift**<br>
 Die Taktgeber auf der DTU und im Inverter arbeiten nur mit einer gewissen Toleranz. Sie laufen also mit der Zeit auseinander vergleichbar mit 2 Uhren.
-Wenn wir mit einer Taktgenauigkeit von +/-100ppm rechnen, dann beträgt die Drift zwischen beiden Geräten im schlechtesten Fall +/-200ppm. Das ergibt nach 2 Sekunden einen Fehler von 400us und bei einem Time-Slot von 2596us noch kein Problem.
+Wenn wir mit einer Taktgenauigkeit von +/-100ppm rechnen, dann beträgt die Drift zwischen beiden Geräten im schlechtesten Fall +/-200ppm. Das ergibt nach 2 Sekunden einen Fehler von 400us was bei einem Time-Slot von 2596us noch kein Problem ist.
 
 
 ***
