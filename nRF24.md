@@ -2,8 +2,9 @@
 ***
 ### Probleme mit der HM-Inverter Kommunikation
 
-Bei der Kommunikation mit den **HM-Invertern** gibt es verschiedene Probleme, die alle in der Funk-Statistik zusammenlaufen.<br> 
-Hinweis: Die Probleme mit **HMS-Invertern** und **HMT-Invertern** werden hier nicht behandelt, weil mit einer anderen Funktechnologie arbeiten.<br>
+Bei der Kommunikation mit den **HM-Invertern** gibt es verschiedene Probleme, die alle in der Funk-Statistik zusammenlaufen.<br>
+<br> 
+**ACHTUNG:** Kommunikationsprobleme mit **HMS-Invertern** und **HMT-Invertern** werden hier nicht behandelt, weil diese Varianten mit einer anderen Funktechnologie arbeiten.<br>
 
 Die **HM-Inverter** Verbindungsprobleme lassen sich grob in 3 Hauptbereiche aufteilen.
 
@@ -57,10 +58,10 @@ Bei "Channel-Hopping / Synchronisierung" gibt es noch Verbesserungspotential. Ab
 
 <br>
 
-**ACHTUNG: Momentan gibt es 2 Varianten in meinem Repo**
+**ACHTUNG: Momentan gibt es 2 Software-Varianten in meinem Repo**
 
-Ohne aktive Synchronisierung (old): [PR #27](https://github.com/SW-Niko/OpenDTU-OnBattery/pull/27)<br>
-Mit aktiver Synchronisierung (new): [PR #147](https://github.com/SW-Niko/OpenDTU-OnBattery/pull/147)<br>
+Ohne aktive Synchronisierung (old): [PR #27](https://github.com/SW-Niko/OpenDTU-OnBattery/pull/27) und das [Wiki](https://github.com/SW-Niko/OpenDTU-OnBattery/wiki/Ohne-aktive-Synchronisierung)<br>
+Mit aktiver Synchronisierung (new): [PR #147](https://github.com/SW-Niko/OpenDTU-OnBattery/pull/147) und das [Wiki](https://github.com/SW-Niko/OpenDTU-OnBattery/wiki/Aktive-Synchronisierung)<br>
 
 Auf meinem System erreiche ich mit aktiver Synchronisation nochmals deutlich bessere Werte. Aber ich lasse vorerst mal beide Varianten bestehen, bis ich positive Testergebnisse von weiteren Testern bekomme.
 
