@@ -39,26 +39,43 @@ Ich beschreibe jetzt meinen Lösungsweg für die Synchronisation. Ob die Inverte
 
 <br>
 <br>
+<br>
 
-Wenn wir im Zustand "Nicht Synchronisiert" sind, dann sendet der Sender (DTU oder Inverter) bis zu 10 Time-Slots hintereinander auf der gleichen Übertragungsfrequenz.
+Wenn wir im Zustand **"Nicht Synchronisiert"** sind, dann sendet der Sender (DTU oder Inverter) bis zu 10 Time-Slots hintereinander auf der gleichen Übertragungsfrequenz.
 
 <img width="500" height="300" alt="grafik" src="https://github.com/user-attachments/assets/d552fb53-b23e-4d0b-ba36-d825c3fc05d3" />
 
-In diesem Beispiel bekommt der Sender nach dem 5 Versuch ein Acknowledge vom Empfänger zurück, weil beide zu diesem Zeitpunkt mit der gleichen Frequenz arbeiten. Je nachdem ob die DTU Sender oder Empfänger ist kann eine bestimmte Art der Synchronisation gemacht werden. 
+In diesem Beispiel bekommt der Sender nach dem 5 Versuch ein Acknowledge vom Empfänger zurück, weil beide zu diesem Zeitpunkt mit der gleichen Frequenz arbeiten. Je nachdem ob die DTU Sender oder Empfänger ist kann nun eine bestimmte Art der Synchronisation gemacht werden. 
    
 **Synchronisierung beim Senden**<br>
-Beim Senden von Daten an den Inverter ist nur begrenzte Synchronisierung möglich. Und auch nur dann, wenn wir vom Inverter ein Acknowledge zurückbekommen.
-Wir können nur sagen das wir beim Senden den Channel-Slot des Inverters getroffen haben. Ob wir dabei zeitlich gesehen am Anfang, am Ende oder irgendwo in der Mitte liegen wissen wir nicht. Darum ist nur eine Synchronisierung auf die Übertragungsfrequenz möglich.
+Beim Senden von Daten an den Inverter ist nur eine begrenzte Synchronisierung möglich.
+Wir können nur sagen, das wir beim Senden, den Channel-Slot des Inverters getroffen haben. Ob wir dabei zeitlich gesehen am Anfang, am Ende oder irgendwo in der Mitte liegen wissen wir nicht. Darum ist nur eine Synchronisierung auf die Übertragungsfrequenz möglich.<br>
+In dem Beispiel oben wechselt der Sender nach dem Empfang von Acknowledge in den Empfangsmodus, bleibt noch einen Time-Slot im Channel 40 und macht dann mit Channel 61 weiter.  
 
 **Synchronisierung beim Empfang**<br>
-Beim Empfang von Daten ist bereits klar das Sender und Empfänger mit der gleichen Übertragungsfrequenz arbeiten. Der Empfänger kann aber zusätzlich erkennen, wann die Daten zeitlich innerhalb eines Channel-Slots angekommen sind und eine zeitliche Synchronisierung vornehmen indem der den aktuellen Channel-Slots verlängert oder verkürzt.
+Beim Empfang von Daten ist bereits klar das Sender und Empfänger mit der gleichen Übertragungsfrequenz arbeiten. Der Empfänger kann aber zusätzlich erkennen, wann die Daten zeitlich innerhalb eines Channel-Slots angekommen sind und eine zeitliche Synchronisierung vornehmen indem er den aktuellen Channel-Slots verlängert oder verkürzt.<br>
+In dem Beispiel oben kann der Empfänger die Position der Daten innerhalb seines Channel-Slots bestimmen und er verlängert Channel 40 damit er dann zeitlich synchron mit dem Sender auf Channel 61 wechseln kann.
 
-Wenn wir im Zustand "Synchronisiert" sind, dann kann der Sender (DTU oder Inverter) sofort mit der richtigen Übertragungsfrequenz anfangen. Im Normalfall bekommt sie dann auch sofort ein Acknowledge vom Inverter zurück.
+Dazu gibt es eine neue Logging-Ausgabe: _Reference time shift: 0.768 ms_     
 
-**Synchronisierung Drift**<br>
-Die Taktgeber auf der DTU und im Inverter arbeiten nur mit einer gewissen Toleranz. Sie laufen also mit der Zeit auseinander vergleichbar mit 2 Uhren.
+<br>
+
+Wenn wir im Zustand **"Synchronisiert"** sind, dann kann der Sender sofort mit der richtigen Übertragungsfrequenz und dem richtigen Zeitpunkt anfangen. Im Normalfall bekommt man dann auch sofort ein Acknowledge vom Inverter zurück. Hier müssen wir uns an das aktuellen Zeiten anpassen und notfalls etwas warten bis der nächste Channel-Slot beginnt.
+
+<img width="500" height="150" alt="grafik" src="https://github.com/user-attachments/assets/e5e5a552-7097-4d55-831e-5d71786cb37f" />
+
+<br>
+<br>
+
+Dazu gibt es eine neue Logging-Ausgabe: _In Sync: Yes, Sync Time: 418ms_  
+
+<br>
+
+**Drift der Synchronisierung**<br>
+Die Taktgeber (Clock, Quartz) auf der DTU und im Inverter arbeiten mit einer gewissen Toleranz. Wie zwei Uhren laufen sie also mit der Zeit auseinander wenn sie nicht in bestimmten Abständen erneut synchronisiert werden.<br>
 Wenn wir mit einer Taktgenauigkeit von +/-100ppm rechnen, dann beträgt die Drift zwischen beiden Geräten im schlechtesten Fall +/-200ppm. Das ergibt nach 2 Sekunden einen Fehler von 400us was bei einem Time-Slot von 2596us noch kein Problem ist.
 
+Das kann ich auch gut reproduzieren indem ich die maximale Synchronisierungszeit deaktiviere und das Abfrageintervall der Inverter immer höher setze. Bis ca. 4s bekomme ich noch nach jedem 1. Versuch ein Acknowledge zurück, bei höheren Zeiten funktioniert es dann nicht mehr so gut. 
 
 ***
 ### Problem: Umschalten der Übertragungsfrequenz beim Empfang
