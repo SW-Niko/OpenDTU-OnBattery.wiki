@@ -45,12 +45,19 @@ Wenn wir im Zustand **"Nicht Synchronisiert"** sind, dann sendet der Sender (DTU
 
 <img width="500" height="300" alt="grafik" src="https://github.com/user-attachments/assets/d552fb53-b23e-4d0b-ba36-d825c3fc05d3" />
 
-In diesem Beispiel bekommt der Sender nach dem 5 Versuch ein Acknowledge vom Empfänger zurück, weil beide zu diesem Zeitpunkt mit der gleichen Frequenz arbeiten. Je nachdem ob die DTU Sender oder Empfänger ist kann nun eine bestimmte Art der Synchronisation gemacht werden. 
+In diesem Beispiel bekommt der Sender nach dem 5 Versuch ein Acknowledge vom Empfänger zurück, weil beide zu diesem Zeitpunkt mit der gleichen Frequenz arbeiten. Je nachdem ob die DTU Sender oder Empfänger ist kann nun eine bestimmte Art der Synchronisation gemacht werden.
+
+**Erfolgsquote beim Senden**<br>
+Beim Senden läuft ein Zähler für die erhalten Acknowledge mit. Das ist insofern ein interessanter Wert weil hier die Synchronisierung nur eine untergeordnete Rolle spielt. Wenn dieser Wert niedrig ist, dann ist das ein Fingerzeig auf Probleme mit der Funkstrecke oder dem SPI-Bus.
+
+Dazu gibt es eine neue Logging-Ausgabe: _Acknowledge: Yes, Acknowledge performance: 97.22%, ARC used: 1, PayLoad: 27_ 
    
 **Synchronisierung beim Senden**<br>
 Beim Senden von Daten an den Inverter ist nur eine begrenzte Synchronisierung möglich.
 Wir können nur sagen, das wir beim Senden, den Channel-Slot des Inverters getroffen haben. Ob wir dabei zeitlich gesehen am Anfang, am Ende oder irgendwo in der Mitte liegen wissen wir nicht. Darum ist nur eine Synchronisierung auf die Übertragungsfrequenz möglich.<br>
 In dem Beispiel oben wechselt der Sender nach dem Empfang von Acknowledge in den Empfangsmodus, bleibt noch einen Time-Slot im Channel 40 und macht dann mit Channel 61 weiter.  
+
+<br>
 
 **Synchronisierung beim Empfang**<br>
 Beim Empfang von Daten ist bereits klar das Sender und Empfänger mit der gleichen Übertragungsfrequenz arbeiten. Der Empfänger kann aber zusätzlich erkennen, wann die Daten zeitlich innerhalb eines Channel-Slots angekommen sind und eine zeitliche Synchronisierung vornehmen indem er den aktuellen Channel-Slots verlängert oder verkürzt.<br>
