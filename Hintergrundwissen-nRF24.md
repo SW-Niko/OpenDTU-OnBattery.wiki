@@ -1,9 +1,10 @@
 ***
 ### Basis
 
-Wie die nRF-Kommunikation im Prinzip funktioniert kann man hier nachlesen: [Gazell Link Layer](https://nrfconnectdocs.nordicsemi.com/ncs/latest/nrf/protocols/gazell/gzll.html)
+Wie die nRF-Kommunikation im Prinzip funktioniert kann man hier nachlesen: [Gazell Link Layer](https://nrfconnectdocs.nordicsemi.com/ncs/latest/nrf/protocols/gazell/gzll.html)<br>
+Ich erspare mir das alles hier zu wiederholen.
 
-Hoymiles verwendet für seine HM-Inverter folgende Rahmendaten:
+Nach aktuellem Wissensstand verwendet Hoymiles für seine HM-Inverter folgende Rahmendaten:
 * Time-Slot: 2596us
 * Channel-Slot: 2 x Time-Slot
 * All-Slots: 10 (5 x Channel-Slot)
@@ -12,7 +13,12 @@ Hoymiles verwendet für seine HM-Inverter folgende Rahmendaten:
 
 <img width="500" height="300" alt="grafik" src="https://github.com/user-attachments/assets/56fab779-7636-4f5c-860d-78f8d1735d00" />
 
+<br>
+<br>
 
+Der Sender sendet immer am Anfang eines Time-Slots ein Datenpaket an den Empfänger.<br>
+Ein Time-Slots reicht für ein Datenpaket und für ein Acknowledge vom Empfänger. 
+ 
 ***
 ### Änderungen
 
