@@ -6,17 +6,20 @@ Ich erspare mir das alles hier zu wiederholen.
 
 Nach aktuellem Wissensstand verwendet Hoymiles für seine HM-Inverter folgende Rahmendaten:
 * Time-Slot: 2596us
-* Channel-Slot: 2 x Time-Slot
-* All-Slots: 10 (5 x Channel-Slot)
-* Number of channel frequencies: 5 (03, 23, 40, 61, 75)
-* Channel/frequency order: **03**, 23, 40, 61, 75, **03**, 23, 40 usw.
+* Channel-Slot: 5192us (2 x Time-Slot)
+* All-Slots: 25960us (5 x Channel-Slot = 10 x Time-Slot)
+* Number of channels: 5
+* Channel frequencies: 24**03**, 24**23**, 24**40**, 24**61** and 24**75**MHz.
+* Channel order: 24**03**, 24**23**, 24**40**, 24**61**, 24**75**, 24**03**, 24**23**, 24**40** etc.
+
 
 <img width="500" height="300" alt="grafik" src="https://github.com/user-attachments/assets/56fab779-7636-4f5c-860d-78f8d1735d00" />
 
 <br>
 <br>
 
-Der Sender sendet immer am Anfang eines Time-Slots ein Datenpaket an den Empfänger.<br>
+Damit das Lesen etwas einfacher wird, erspare mir im folgenden Text die 4000MHz. 03 = 2403MHz, 23 = 2423MHz, usw.
+Der Sender sendet immer am Anfang eines Time-Slots ein Datenpaket.<br>
 Ein Time-Slots reicht für ein Datenpaket und für ein Acknowledge vom Empfänger. 
  
 ***
