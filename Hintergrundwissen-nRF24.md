@@ -12,8 +12,9 @@ Nach aktuellem Wissensstand verwendet Hoymiles für seine HM-Inverter folgende R
 * Channel frequencies: 24**03**, 24**23**, 24**40**, 24**61** and 24**75**MHz.
 * Channel order: 24**03**, 24**23**, 24**40**, 24**61**, 24**75**, 24**03**, 24**23**, 24**40** etc.
 
+<br>
 
-<img width="500" height="300" alt="grafik" src="https://github.com/user-attachments/assets/56fab779-7636-4f5c-860d-78f8d1735d00" />
+<img width="500" height="310" alt="grafik" src="https://github.com/user-attachments/assets/916878b5-b3a4-41fa-81f5-7c69127c58ee" />
 
 <br>
 <br>
@@ -41,18 +42,25 @@ Was dann noch fehlt ist eine Synchronisierung damit beide Geräte zur gleichen Z
 ***
 ### Synchronisierung
 
-Beim Synchronisieren versuche ich die Slots so zu verschieben, das Sender und Empfänger zeitgleich mit der gleichen Übertragungsfrequenz arbeiten.
-Ich beschreibe jetzt meinen Lösungsweg für die Synchronisation. Ob die Inverter das genauso machen weiß ich nicht.
+Beim Synchronisieren müssen die Slots so verschoben werden, das Sender und Empfänger zeitgleich mit der gleichen Übertragungsfrequenz arbeiten.<br>
+Ich beschreibe jetzt mal meinen Lösungsweg für die Synchronisation. Ob die Inverter das genauso machen weiß ich nicht.
 
-<img width="500" height="420" alt="grafik" src="https://github.com/user-attachments/assets/77135cdc-0c54-44e3-a47c-508d0638a98b" />
+<br>
+
+<img width="500" height="420" alt="grafik" src="https://github.com/user-attachments/assets/090676a8-23ff-491e-8ecb-75cff2ae8c1c" />
 
 <br>
 <br>
 <br>
 
-Wenn wir im Zustand **"Nicht Synchronisiert"** sind, dann sendet der Sender (DTU oder Inverter) bis zu 10 Time-Slots hintereinander auf der gleichen Übertragungsfrequenz.
+**Nicht Synchronisiert**<br>
+Wenn wir im Zustand "Nicht Synchronisiert" sind, dann sendet der Sender (DTU oder Inverter) bis zu 10 Time-Slots hintereinander auf der gleichen Übertragungsfrequenz um sicher zu stellen, das ein Kanal des Empfängers getroffen wird.
 
-<img width="500" height="300" alt="grafik" src="https://github.com/user-attachments/assets/d552fb53-b23e-4d0b-ba36-d825c3fc05d3" />
+<br>
+
+<img width="500" height="300" alt="grafik" src="https://github.com/user-attachments/assets/5d21b789-f2c2-477e-bf19-a195984aee4f" />
+
+<br>
 
 In diesem Beispiel bekommt der Sender nach dem 5 Versuch ein Acknowledge vom Empfänger zurück, weil beide zu diesem Zeitpunkt mit der gleichen Frequenz arbeiten. Je nachdem ob die DTU Sender oder Empfänger ist kann nun eine bestimmte Art der Synchronisation gemacht werden.
 
@@ -70,15 +78,20 @@ In dem Beispiel oben wechselt der Sender nach dem Empfang von Acknowledge in den
 
 **Synchronisierung beim Empfang**<br>
 Beim Empfang von Daten ist bereits klar das Sender und Empfänger mit der gleichen Übertragungsfrequenz arbeiten. Der Empfänger kann aber zusätzlich erkennen, wann die Daten zeitlich innerhalb eines Channel-Slots angekommen sind und eine zeitliche Synchronisierung vornehmen indem er den aktuellen Channel-Slots verlängert oder verkürzt.<br>
+
+<img width="500" height="140" alt="grafik" src="https://github.com/user-attachments/assets/87d2fe6c-dab9-4f32-81e4-5fed99b8917a" />
+
+
 In dem Beispiel oben kann der Empfänger die Position der Daten innerhalb seines Channel-Slots bestimmen und er verlängert Channel 40 damit er dann zeitlich synchron mit dem Sender auf Channel 61 wechseln kann.
 
 Dazu gibt es eine neue Logging-Ausgabe: _Reference time shift: 0.768 ms_     
 
 <br>
 
-Wenn wir im Zustand **"Synchronisiert"** sind, dann kann der Sender sofort mit der richtigen Übertragungsfrequenz und dem richtigen Zeitpunkt anfangen. Im Normalfall bekommt man dann auch sofort ein Acknowledge vom Inverter zurück. Hier müssen wir uns an das aktuellen Zeiten anpassen und notfalls etwas warten bis der nächste Channel-Slot beginnt.
+**Synchronisiert**<br>
+Wenn wir im Zustand "Synchronisiert" sind, dann kann der Sender sofort mit der richtigen Übertragungsfrequenz und dem richtigen Zeitpunkt anfangen. Im Normalfall bekommt man dann auch sofort ein Acknowledge vom Inverter zurück. Hier müssen wir uns an das aktuellen Zeiten anpassen und notfalls etwas warten bis der nächste Channel-Slot beginnt.
 
-<img width="500" height="150" alt="grafik" src="https://github.com/user-attachments/assets/e5e5a552-7097-4d55-831e-5d71786cb37f" />
+<img width="500" height="155" alt="grafik" src="https://github.com/user-attachments/assets/a19f93c2-82fb-49d3-aee8-e92efbe25ea1" />
 
 <br>
 <br>
@@ -100,7 +113,7 @@ Das Umschalten der Übertragungsfrequenz solle eigentlich möglichst präzise am
 
 Auf meinem System sieht das zum Beispiel folgendermaßen aus:
 
-<img width="500" height="170" alt="grafik" src="https://github.com/user-attachments/assets/93d9c4d8-5a15-4658-9900-246f0a5821a8" />
+<img width="500" height="180" alt="grafik" src="https://github.com/user-attachments/assets/f5617d35-d666-45bc-a2a6-fcd658ccee56" />
 
 Man kann erkennen, das beim Empfang, das Timing des Channel-Slot nicht eingehalten wird. Das ist aber auch kein Beinbruch, wenn die zeitliche Verzögerung nicht zu groß wird.
 
@@ -117,7 +130,7 @@ Problematisch wird es vermutlich wenn der 3te Wert (50%-100% vom Channel-Slot) �
  
 Mit einem kleinen Kniff kann man das etwas kompensieren. Beim zeitlichen Synchronisieren versuche ich den Empfang weiter Datenpakete auf den zweiten Time-Slot in einem Channel-Slot zu verschieben. Dann stört es nicht so sehr, wenn die Umschaltung irgendwo im ersten Time-Slot erfolgt.     
 
-<img width="500" height="160" alt="grafik" src="https://github.com/user-attachments/assets/06fd8d27-0b72-428f-8821-fce7db212051" />
+<img width="500" height="160" alt="grafik" src="https://github.com/user-attachments/assets/df1a5987-cff4-4648-b6e7-256d9396bd37" />
 
 Nach dem Empfang des ersten Daten-Pakets kann ich die Synchronisierung so machen das das nächste Daten-Paket am Ende des Channel-Slots landet. Das funktioniert natürlich nur wenn der Sender seinerseits keine zeitlichen Anpassungen vornimmt. 
 
