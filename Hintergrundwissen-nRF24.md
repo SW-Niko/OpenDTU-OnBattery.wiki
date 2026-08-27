@@ -11,6 +11,7 @@ Nach aktuellem Wissensstand verwendet Hoymiles für seine HM-Inverter folgende R
 * Number of channels: 5
 * Channel frequencies: 24**03**, 24**23**, 24**40**, 24**61** and 24**75**MHz.
 * Channel order: 24**03**, 24**23**, 24**40**, 24**61**, 24**75**, 24**03**, 24**23**, 24**40** etc.
+* Channel selection policy: Current
 
 <br>
 
