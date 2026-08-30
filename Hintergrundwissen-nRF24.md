@@ -74,12 +74,14 @@ Dazu gibt es eine neue Logging-Ausgabe: _Acknowledge: Yes, Acknowledge performan
    
 **Synchronisierung beim Senden**<br>
 Beim Senden von Daten an den Inverter ist nur eine begrenzte Synchronisierung möglich.
-Wir können nur sagen, das wir beim Senden, den Channel-Slot des Inverters getroffen haben. Ob wir dabei zeitlich gesehen am Anfang, am Ende oder irgendwo in der Mitte liegen wissen wir nicht. Darum ist nur eine Synchronisierung auf die Übertragungsfrequenz möglich.
-Aber, wir können auch auf den Time_Slot synchronisieren und das entspricht dem Gazell-Protokoll:
+Wir können nur sagen, das wir beim Senden, den Channel-Slot des Inverters getroffen haben. Ob wir dabei zeitlich gesehen am Anfang, am Ende oder irgendwo in der Mitte liegen wissen wir nicht. Darum ist nur eine Synchronisierung auf die Übertragungsfrequenz und den Time_Slot möglich.
+Das entspricht auch der Aussage im Gazell-Protokoll:
  
 >Therefore, when an ACK is received, the timeslot_counter for the current timeslot is reset to zero, and a new Device transmission starts when the timeslot_index counter on the Device is zero.
 
-In dem Beispiel "Nicht Synchronisiert" wechselt der Sender nach dem Empfang von Acknowledge in den Empfangsmodus, bleibt noch einen Time-Slot im Channel 40 und macht dann mit Channel 61 weiter.  
+<img width="500" height="175" alt="grafik" src="https://github.com/user-attachments/assets/2bc6853b-4357-480d-b48c-89d1ddab461e" />
+
+In dem Beispiel wechselt der Sender nach dem Empfang von Acknowledge in den Empfangsmodus, bleibt noch einen Time-Slot im Channel 40 und macht dann mit Channel 61 weiter.  
 
 
 **Synchronisierung beim Empfang**<br>
