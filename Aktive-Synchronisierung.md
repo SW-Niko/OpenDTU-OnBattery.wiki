@@ -15,7 +15,7 @@ Das ist die alte Radio Statistik von meinem System (Version: 2026.05.18).
 
 Auf den ersten Blick ist ein "RX Success" von 100% doch gar nicht schlecht!<br> 
 Aber bei genauerer Betrachtung erkennt man wie viele "TX Re-Request Fragment" dafür notwendig sind.
-Die "TX Re-Request Rate" liegt bei meinem System bei 132% (20080/15800*100).
+Die "TX Re-Request Rate" liegt bei meinem System bei 132% (20080/15200*100).
 Im Durchschnitt klappt also keine einzige Inverter Anfrage auf den ersten Versuch. 
 Auf anderen Systemen, vor allem mit mehreren HM-Invertern, ist das teilweise noch schlimmer. 
 Dann helfen auch die "Re-Requests" nicht mehr und "RX Success" sinkt erheblich unter 100%.
@@ -24,12 +24,12 @@ Dann helfen auch die "Re-Requests" nicht mehr und "RX Success" sinkt erheblich u
 
 Und das ist die neue Radio Statistik mit aktiver Synchronisierung
 
-<img width="600" height="250" alt="grafik" src="https://github.com/user-attachments/assets/849174a7-0d49-4a61-905d-cc8f732bfdf8" />
+<img width="600" height="250" alt="grafik" src="https://github.com/user-attachments/assets/29fef93f-a3e6-46e8-b683-a2d559a761c0" />
 
 <br>
 <br>
 
-Mit dem verbesserten Channel-Hopping erreiche ich jetzt eine **"TX Re-Request Rate" von ca. 4%**.
+Mit dem verbesserten Channel-Hopping erreiche ich jetzt eine **"TX Re-Request Rate" von ca. 3% (456/15406*100)**.
 
 Aber ... Das ist jetzt nur auf meinem System mit einem HM-300 mit FW: 1.0.14 getestet. Ich hoffe ja, das alle Systeme mit HM-Invertern von den Verbesserungen profitieren werden aber garantieren kann ich das nicht.
 
@@ -73,4 +73,7 @@ Aus dem Logging sieht man:
 |Inverter|Version| Test Ergebnis |
 |------|--------|----------|
 |HM-300|1.0.14|Ok|
+HM-1500 | 1.0.18 | Ok
+TSOL-M800 (DE) | ? | Ok
+
 
