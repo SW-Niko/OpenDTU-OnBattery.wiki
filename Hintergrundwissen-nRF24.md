@@ -74,26 +74,30 @@ Dazu gibt es eine neue Logging-Ausgabe: _Acknowledge: Yes, Acknowledge performan
    
 **Synchronisierung beim Senden**<br>
 Beim Senden von Daten an den Inverter ist nur eine begrenzte Synchronisierung möglich.
-Wir können nur sagen, das wir beim Senden, den Channel-Slot des Inverters getroffen haben. Ob wir dabei zeitlich gesehen am Anfang, am Ende oder irgendwo in der Mitte liegen wissen wir nicht. Darum ist nur eine Synchronisierung auf die Übertragungsfrequenz und den Time_Slot möglich.
+Wir können nur sagen, das wir beim Senden den Channel-Slot des Inverters getroffen haben. Ob wir dabei zeitlich gesehen am Anfang, am Ende oder irgendwo in der Mitte liegen wissen wir nicht. Darum ist nur eine Synchronisierung auf die Übertragungsfrequenz und den Sender Time_Slot möglich.
 Das entspricht auch der Aussage im Gazell-Protokoll:
  
->Therefore, when an ACK is received, the timeslot_counter for the current timeslot is reset to zero, and a new Device transmission starts when the timeslot_index counter on the Device is zero.
+>Therefore, when an ACK is received, the timeslot_counter for the current timeslot is reset to zero, ...
 
 <img width="500" height="175" alt="grafik" src="https://github.com/user-attachments/assets/2bc6853b-4357-480d-b48c-89d1ddab461e" />
 
-In dem Beispiel wechselt der Sender nach dem Empfang von Acknowledge in den Empfangsmodus, bleibt noch einen Time-Slot im Channel 40 und macht dann mit Channel 61 weiter.  
+<br>
+<br>
+
+In diesem Beispiel synchronisiert sich der Sender mit seinem Channel_Slot auf den Anfang des erfolgreichen Time_Slot. Oder anders ausgedrückt, nach dem Empfang von Acknowledge wechselt er in den Empfangsmodus, bleibt noch einen Time-Slot im Channel 40 und macht dann mit dem nächsten Channel_Slot mit Channel 61 weiter.  
 
 
 **Synchronisierung beim Empfang**<br>
-Beim Empfang von Daten ist bereits klar das Sender und Empfänger mit der gleichen Übertragungsfrequenz arbeiten. Der Empfänger kann aber zusätzlich erkennen, wann die Daten zeitlich innerhalb eines Channel-Slots angekommen sind.<br>
+Im Gazell-Protokoll wird eine Synchronisierung beim Empfangen nicht erwähnt. Ich weiß auch nicht, ob Hoymiles sich strikt an das Protokoll hält. Aber, nach meinen Untersuchungen ist eine solche Synchronisierung möglich und sie bringt auch Vorteile.
+Der Empfänger kann feststellen, wann die Daten zeitlich innerhalb eines Channel-Slots angekommen sind.<br>
 
-<img width="500" height="140" alt="grafik" src="https://github.com/user-attachments/assets/87d2fe6c-dab9-4f32-81e4-5fed99b8917a" />
+<img width="500" height="175" alt="grafik" src="https://github.com/user-attachments/assets/38175436-ed34-43a9-aa13-9acc5b51228d" />
 
 <br>
 <br>
 
-Eine zeitliche Synchronisierung wird erreicht indem der aktuelle Channel-Slots verlängert oder verkürzt wird.
-In dem Beispiel "Nicht Synchronisiert" kann der Empfänger die Position der Daten innerhalb seines Channel-Slots bestimmen und er verlängert Channel 40 damit er dann zeitlich synchron mit dem Sender auf Channel 61 wechseln kann.
+Eine Empfangs Synchronisierung wird erreicht indem der aktuelle Channel-Slot verlängert wird.
+In diesem Beispiel kann der Empfänger die Position der Daten innerhalb seines Channel-Slots bestimmen und er verlängert Channel 40 damit er dann zeitlich synchron mit dem Sender auf Channel 61 wechselt.
 
 Dazu gibt es eine neue Logging-Ausgabe: _Reference time shift: 0.768 ms_     
 
