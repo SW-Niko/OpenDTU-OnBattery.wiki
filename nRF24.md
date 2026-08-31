@@ -70,7 +70,7 @@ Auf meinem System erreiche ich mit aktiver Synchronisation nochmals deutlich bes
 Siehe auch folgende Wiki Seiten:
 
 [Ohne aktive Synchronisierung](https://github.com/SW-Niko/OpenDTU-OnBattery/wiki/Ohne-aktive-Synchronisierung)<br>
-[Aktive Synchronisierung](https://github.com/SW-Niko/OpenDTU-OnBattery/wiki/Aktive-Synchronisierung)<br>
+[Mit aktiver Synchronisierung](https://github.com/SW-Niko/OpenDTU-OnBattery/wiki/Aktive-Synchronisierung)<br>
 [Hintergrundwissen](https://github.com/SW-Niko/OpenDTU-OnBattery/wiki/Hintergrundwissen-nRF24)
 
 
