@@ -30,14 +30,14 @@ Ein Time-Slots reicht für ein Datenpaket und für ein Acknowledge vom Empfänge
 Folgende Änderungen habe ich an der Software vorgenommen:
 * Die Channel-Slot Zeit von 4000us auf 5192us erhöht
 * Senden an den Inverter erfolgt jetzt zeitlich am Anfang eines Time-Slots
-* Beim Empfangen wird der Channel-Slot Zeit jetzt besser eingehalten
+* Beim Empfang wird die Channel-Slot Zeit jetzt besser eingehalten
 * Wenn beim Senden ein Acknowledge zurückkommt, erfolgt eine Synchronisierung auf den Channel.
 * Wenn ein Datenpaket empfangen wird, erfolgt eine Synchronisierung auf die Zeit
 * Es gibt 2 Zustände: "Synchronisiert" oder "Nicht Synchronisiert"
 * Wenn innerhalb von 2 Sekunden keine weitere Synchronisierung erfolgt wird in den Zustand "Nicht Synchronisiert" gewechselt
 
 Damit die Kommunikation gut funktioniert, müssen Sender und Empfänger mit den gleichen Übertragungsfrequenzen mit der gleichen Reihenfolge der Frequenzen und mit den gleichen Slot Zeiten arbeiten.<br> 
-Was dann noch fehlt ist eine Synchronisierung damit beide Geräte zur gleichen Zeit mit der gleichen Frequenz arbeiten.
+Was dann noch fehlt ist eine Synchronisierung, damit beide Geräte zur gleichen Zeit mit der gleichen Frequenz arbeiten.
 
 
 ***
@@ -70,7 +70,7 @@ Ist euch aufgefallen, das beim Empfang der Channel-Slot 40 länger dauert?
 **Erfolgsquote beim Senden**<br>
 Beim Senden läuft ein Zähler für die erhalten Acknowledge mit. Das ist insofern ein interessanter Wert, weil hier die Synchronisierung nur eine untergeordnete Rolle spielt. Wenn dieser Wert niedrig ist, dann ist das ein Fingerzeig auf Probleme mit der Funkstrecke oder dem SPI-Bus.
 
-Dazu gibt es eine neue Logging-Ausgabe: _Acknowledge: Yes, Acknowledge performance: 97.22%, ARC used: 1, PayLoad: 27_ 
+Dazu gibt es eine neue Logging-Ausgabe: _Acknowledge: Yes, Attempts: 1, Performance: 96.36%_ 
    
 **Synchronisierung beim Senden**<br>
 Beim Senden von Daten an den Inverter ist nur eine begrenzte Synchronisierung möglich.
@@ -99,7 +99,7 @@ Der Empfänger kann feststellen, wann die Daten zeitlich innerhalb eines Channel
 Eine Empfangs Synchronisierung wird erreicht indem der aktuelle Channel-Slot verlängert wird.
 In diesem Beispiel kann der Empfänger die Position der Daten innerhalb seines Channel-Slots bestimmen und er verlängert Channel 40 damit er dann zeitlich synchron mit dem Sender auf Channel 61 wechselt.
 
-Dazu gibt es eine neue Logging-Ausgabe: _Reference time shift: 0.768 ms_     
+Dazu gibt es eine neue Logging-Ausgabe: _Sync time shift: 0.768 ms_     
 
 <br>
 
@@ -111,7 +111,7 @@ Wenn wir im Zustand "Synchronisiert" sind, dann kann der Sender sofort mit der r
 <br>
 <br>
 
-Dazu gibt es eine neue Logging-Ausgabe: _In Sync: Yes, Sync Time: 418ms_  
+Dazu gibt es eine neue Logging-Ausgabe: _In Sync: Yes, Sync Lifetime: 418ms_  
 
 <br>
 
@@ -134,10 +134,10 @@ Auf meinem System sieht das zum Beispiel folgendermaßen aus:
 
 Man kann erkennen, das beim Empfang, das Timing des Channel-Slot nicht eingehalten wird. Das ist aber auch kein Beinbruch, wenn die zeitliche Verzögerung nicht zu groß wird.
 
-Dazu gibt es eine neue Logging-Ausgabe: _Channel switching timing performance: < 0.5 TS: 83%, 0.5-1 TS: 15%, > 1 TS: 2%_
+Dazu gibt es eine neue Logging-Ausgabe: _Channel-Slot timing performance: 0-0.25CS: 86%, 0.25-0.5CS: 12%, 0.5-1CS: 2%_
 
-Mit einer Wahrscheinlichkeit von 83% erfolgt die Umschaltung zwischen 0us - 1298us (0%-25% vom Channel-Slot)<br>
-Mit einer Wahrscheinlichkeit von 15% erfolgt die Umschaltung zwischen 1299us - 2596us (25%-50% vom Channel-Slot)<br>
+Mit einer Wahrscheinlichkeit von 86% erfolgt die Umschaltung zwischen 0us - 1298us (0%-25% vom Channel-Slot)<br>
+Mit einer Wahrscheinlichkeit von 12% erfolgt die Umschaltung zwischen 1299us - 2596us (25%-50% vom Channel-Slot)<br>
 Mit einer Wahrscheinlichkeit von 2% erfolgt die Umschaltung zwischen 2597us - 5192us (50%-100% vom Channel-Slot)<br>
 
 Problematisch wird es vermutlich wenn der 3te Wert (50%-100% vom Channel-Slot) über 10% liegt.
@@ -150,7 +150,7 @@ Mit einem kleinen Kniff kann man das etwas kompensieren. Beim zeitlichen Synchro
 
 Nach dem Empfang des ersten Daten-Pakets kann ich die Synchronisierung so machen das das nächste Daten-Paket am Ende des Channel-Slots landet. Das funktioniert natürlich nur wenn der Sender seinerseits keine zeitlichen Anpassungen vornimmt. 
 
-Dazu gibt es eine neue Logging-Ausgabe: _Reference time shift: -0.768 ms_
+Dazu gibt es eine neue Logging-Ausgabe: _Sync time shift: 1.280 ms_
 
 ***
 ### Problem: Blockieren beim Senden
