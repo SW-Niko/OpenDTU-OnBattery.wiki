@@ -32,7 +32,7 @@
 
 * [[Übersicht|nRF24]]
 * [[Ohne aktive Synchronisierung|Ohne aktive Synchronisierung]]
-* [[Aktive Synchronisierung|Aktive Synchronisierung]]
+* [[Mit aktiver Synchronisierung|Aktive Synchronisierung]]
 * [[Hintergrundwissen|Hintergrundwissen nRF24]]
 
 ## Weitere Funktionen
