@@ -2,7 +2,7 @@
 ***
 ### Ohne aktive Synchronisierung
 
-Die Variante mit ohne aktiver Synchronisierung ergibt auf meinem System folgendes Ergebnis:
+Die Variante ohne aktiver Synchronisierung ergibt auf meinem System folgendes Ergebnis:
 
 <br>
 
