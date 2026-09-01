@@ -122,9 +122,9 @@ Wenn wir mit einer Taktgenauigkeit von +/-100ppm rechnen, dann beträgt die Drif
 Das kann ich auch gut reproduzieren indem ich die maximale Synchronisierungszeit deaktiviere und das Abfrageintervall der Inverter immer höher setze. Bis ca. 4s bekomme ich noch nach jedem 1. Versuch ein Acknowledge zurück, bei höheren Zeiten funktioniert es dann nicht mehr so gut. 
 
 ***
-### Problem: Umschalten der Übertragungsfrequenz beim Empfang
+### Problem: Umschalten auf den nächsten Channel-Slot
 
-Das Umschalten der Übertragungsfrequenz solle eigentlich möglichst präzise am Anfang eines jeden Channel-Slots erfolgen. Aber die Software-Steuerung läuft über den Scheduler. Dadurch ist der Zeitpunkt der Umschaltung ungenau und von System zu System unterschiedlich, weil je nach dem welche Funktionen oder Geräte verwendet werden, der ESP32 auch unterschiedlich ausgelastet wird.
+Das Umschalten auf den nächsten Channel-Slot solle eigentlich möglichst präzise erfolgen. Aber die Steuerung läuft über den Scheduler und dadurch ist der Zeitpunkt der Umschaltung meistens zu spät. Das ist auch von System zu System unterschiedlich, weil je nach dem welche Funktionen oder Geräte verwendet werden, der ESP32 auch unterschiedlich ausgelastet wird.
 
 Auf meinem System sieht das zum Beispiel folgendermaßen aus:
 
@@ -132,28 +132,18 @@ Auf meinem System sieht das zum Beispiel folgendermaßen aus:
 
 <br>
 
-Man kann erkennen, das beim Empfang, das Timing des Channel-Slot nicht eingehalten wird. Das ist aber auch kein Beinbruch, wenn die zeitliche Verzögerung nicht zu groß wird.
+"Desired Timing" zeigt wie das Umschalten sein sollte und "Actual Timing" die Realität. Man kann erkennen, das das Timing der Channel-Slots nicht eingehalten wird. Es wird meistens etwas zu spät umgeschaltet. Das ist aber kein Beinbruch, wenn die zeitliche Verzögerung nicht zu groß wird.
 
 Dazu gibt es eine neue Logging-Ausgabe: _Channel-Slot timing performance: 0-0.25CS: 86%, 0.25-0.5CS: 12%, 0.5-1CS: 2%_
 
-Mit einer Wahrscheinlichkeit von 86% erfolgt die Umschaltung zwischen 0us - 1298us (0%-25% vom Channel-Slot)<br>
-Mit einer Wahrscheinlichkeit von 12% erfolgt die Umschaltung zwischen 1299us - 2596us (25%-50% vom Channel-Slot)<br>
-Mit einer Wahrscheinlichkeit von 2% erfolgt die Umschaltung zwischen 2597us - 5192us (50%-100% vom Channel-Slot)<br>
+Mit 86% erfolgt die Umschaltung zwischen 0us - 1298us (0%-25% vom Channel-Slot)<br>
+Mit 12% erfolgt die Umschaltung zwischen 1299us - 2596us (25%-50% vom Channel-Slot)<br>
+Mit 2% erfolgt die Umschaltung zwischen 2597us - 5192us (50%-100% vom Channel-Slot)<br>
 
-Problematisch wird es vermutlich wenn der 3te Wert (50%-100% vom Channel-Slot) über 10% liegt.
-
-<br>
- 
-Mit einem kleinen Kniff kann man das etwas kompensieren. Beim zeitlichen Synchronisieren versuche ich den Empfang weiter Datenpakete auf den zweiten Time-Slot in einem Channel-Slot zu verschieben. Dann stört es nicht so sehr, wenn die Umschaltung irgendwo im ersten Time-Slot erfolgt.     
-
-<img width="500" height="160" alt="grafik" src="https://github.com/user-attachments/assets/df1a5987-cff4-4648-b6e7-256d9396bd37" />
-
-Nach dem Empfang des ersten Daten-Pakets kann ich die Synchronisierung so machen das das nächste Daten-Paket am Ende des Channel-Slots landet. Das funktioniert natürlich nur wenn der Sender seinerseits keine zeitlichen Anpassungen vornimmt. 
-
-Dazu gibt es eine neue Logging-Ausgabe: _Sync time shift: 1.280 ms_
+Problematisch wird es vermutlich wenn der 3te Wert, 50%-100% vom Channel-Slot, der 2te Time-Slot über 10% liegt.
 
 ***
 ### Problem: Blockieren beim Senden
 
-Die verwendete nRF24-Write() Funktion blockiert den ESP32 für maximal 2.5ms-25ms. Das war vorher auch schon so.<br>
-Aber durch die Synchronisierung liegen wir jetzt bei durchschnittlich 2.5ms-7.5ms. Für die nRF-Kommunikation ist das kein Problem, aber vielleicht für andere Funktionen. Darum wollte ich es hier mal ausdrücklich erwähnen.
+Die verwendete nRF24-Write() Funktion blockiert den Scheduler für maximal 2.5ms-25ms. Das war vorher auch schon so.<br>
+Aber durch die Synchronisierung liegen wir jetzt bei durchschnittlich 2.5ms-5ms. Für die nRF-Kommunikation ist das kein Problem, aber vielleicht für andere Funktionen. Darum wollte ich es hier mal ausdrücklich erwähnen.
