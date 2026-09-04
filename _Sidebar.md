@@ -28,6 +28,11 @@
 * [[Übersicht|Übersicht Energie Optimierer]]
 * [[Hysterese Booster|Hysterese Booster]]
 
+## Linearität von Invertern 
+
+* [[Übersicht|Übersicht ATF]]
+* [[ATF|Funktion ATF]]
+
 ## Kommunikation mit HM-Invertern 
 
 * [[Übersicht|nRF24]]
