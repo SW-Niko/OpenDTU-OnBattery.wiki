@@ -1,9 +1,7 @@
-In Arbeit ...
-
 ***
 ### Problem
 
-Einige Inverter haben keine lineare Übertragungsfunktion. Zum Beispiel ist ein Limit von 15% bei einem 1000W Inverter nicht immer 150W. Es ist kein Problem wenn die Abweichung nur ein paar Watt beträgt, aber bei höheren Abweichung führt es zu Problemen bei der Regelung.
+Einige Inverter haben keine lineare Übertragungsfunktion. Zum Beispiel ist ein Limit von 15% bei einem 1000W Inverter nicht immer 150W. Es ist kein Problem, wenn die Abweichung nur ein paar Watt beträgt, aber bei einer höheren Abweichung kann es zu Problemen bei der Regelung führen.
 
 Die Abweichung ist nicht konstant und wird von verschiedenen Faktoren beeinflusst. Dazu gehören zu Beispiel:
 
@@ -20,9 +18,20 @@ Aus eigener Erfahrung weiß ich das es ganz übel wird, wenn HM-Inverter an 24VD
 
 Die Grafik zeigt einen HM-300 der an 24V betrieben wird. Die blaue Linie zeigt die gewünschte lineare Übertragungsfunktion und die rote Linie die tatsächliche Übertragungsfunktion.
 
-Vernünftig betreiben kann man den Inverter nur ein einem Limit-Bereich von 15% - 70% (45W - 210W)
+Vernünftig betreiben kann man den Inverter nur in einem Limit-Bereich von ca. 15% - 70% (45W - 210W)
 
 
-Überschwingen und seltsames Regelverhalten ist momentan ja ein großes Thema in der Community. Und auch meine Anlage war davon betroffen. Aber mittlerweile konnte ich die Kernproblematik identifizieren und beseitigen.
+***
+### Lösung
 
-Langsam…jetzt nicht euphorisch werden. Es gibt viele verschiedene Ursachen für Regelprobleme und ich habe nur eines und vermutlich auch noch ein sehr spezielles Regelproblem gelöst.
+Die Abweichungen sind weder konstant noch berechenbar und auch das Hinterlegen einer gemessenen Korrekturtabelle macht wenig Sinn.
+
+Ich arbeite mit einer Transfer Funktion, genauer gesagt mit einer ATF (Adaptive Transfer Funktion).
+
+Und die funktioniert folgendermaßen:
+* Ich sammle Limit-Werte und die zugehörigen AC-Messwerte
+* Daraus bilde ich eine Korrekturtabelle
+* Die ATF berechnet mit Hilfe der Korrekturtabelle den gesuchten Gegenwert Für ein gegebenes Limit kann der zugehörige Leistungswert berechnet werden und für einen gegebenen Leistungswert kann das zugehörige Limit berechnet werden.
+* Jeder neue Messwert verändert die Korrekturtabelle. 
+* Die Korrekturtabelle wird mit der Zeit immer genauer und passt sich laufend an Temperatur, Batteriespannung oder andere Faktoren an.
+
