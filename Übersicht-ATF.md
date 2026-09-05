@@ -3,45 +3,25 @@ In Arbeit ...
 ***
 ### Problem
 
-Die Inverter haben eine nichtlineare Übertragungsfunktion. Zum Beispiel ist ein Limit von 15% bei einem 1000W Inverter nicht immer 150W. In einigen Bereichen ist die Abweichung gering und zu vernachlässigen, in anderen Bereichen ist die Abweichung störend.
+Einige Inverter haben keine lineare Übertragungsfunktion. Zum Beispiel ist ein Limit von 15% bei einem 1000W Inverter nicht immer 150W. Es ist kein Problem wenn die Abweichung nur ein paar Watt beträgt, aber bei höheren Abweichung führt es zu Problemen bei der Regelung.
 
-Zusätzlich ist die Abweichung nicht konstant und wird von einigen Faktoren beeinflusst:
+Die Abweichung ist nicht konstant und wird von verschiedenen Faktoren beeinflusst. Dazu gehören zu Beispiel:
 
-* Temperatur
-* DC-Spannung
-* AC-Spannung
+* Temperatur des Inverters
+* Die Eingangs DC-Spannung
+* Die Ausgangs AC-Spannung
 
-Ganz übel ist es, wenn HM-Inverter an 24VDC betrieben werden.
-
-<img width="500" height="300" alt="grafik" src="https://github.com/user-attachments/assets/36d23e61-47d2-4374-94f8-113b3e556263" />
-
-<br>
-<br>
-
-Die Grafik zeigt einen HM-300 der an 24V betrieben wird. Die blaue Linie zeigt die gewünschte linearen Übertragungsfunktion und die rote Linie den gemessenen Verlauf.
-
-
-Darum erst mal eine Spezifikation von meinem Regel-Problem.
-In meiner (kleinen) Anlage werkelt ein alter HM-300 der über eine 24V Batterie versorgt wird.
-Und in dieser Kombination treten Regelprobleme auf. Zum Beispiel liegen die AC Werte weit daneben, das Limit wird nicht eingehalten, Überschwingen und auch permanentes Schwingen obwohl sich der Verbrauch nicht ändert.
-
-Das Kernproblem liegt bei 2 HM-300 Fehlern.
-
-    Die Inverter AC Messung ist ungenau und nicht besonders zuverlässig.
-    Die Übertragungsfunktion von Limit [%] auf AC-Leistung [W] ist nicht linear.
-
-Beide Probleme habe ich behoben.
-
-    Die Inverter AC-Messung habe ich durch ein externes Powermeter ersetzt.
-    Die nicht lineare Übertragungsfunktion durch eine adaptive Übertragungstabelle ersetzt.
-
-<img width="700" height="150" alt="grafik" src="https://github.com/user-attachments/assets/afb48ae4-75d0-4212-96ba-7089a5a513e8" />
-
-<br>
+Aus eigener Erfahrung weiß ich das es ganz übel wird, wenn HM-Inverter an 24VDC betrieben werden.
 
 <img width="500" height="300" alt="grafik" src="https://github.com/user-attachments/assets/36d23e61-47d2-4374-94f8-113b3e556263" />
 
 <br>
+<br>
+
+Die Grafik zeigt einen HM-300 der an 24V betrieben wird. Die blaue Linie zeigt die gewünschte lineare Übertragungsfunktion und die rote Linie die tatsächliche Übertragungsfunktion.
+
+Vernünftig betreiben kann man den Inverter nur ein einem Limit-Bereich von 15% - 70% (45W - 210W)
+
 
 Überschwingen und seltsames Regelverhalten ist momentan ja ein großes Thema in der Community. Und auch meine Anlage war davon betroffen. Aber mittlerweile konnte ich die Kernproblematik identifizieren und beseitigen.
 
