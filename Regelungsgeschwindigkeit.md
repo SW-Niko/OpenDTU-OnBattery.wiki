@@ -129,3 +129,28 @@ Mit dem Zeitstempel der Abfrage ist man also immer auf der sicheren Seite.
 
 ***
 
+### Synchronisation / Pause feature
+
+**ACHTUNG: Das Feature ist noch in der Testphase.**
+
+Die Inverter und das Powermeter laufen mit unterschiedlichen Intervalen und sind nicht synchronisiert.
+Das führt in der DPL-Regelschleife zu zusätzlichen unnötigen Wartezeiten, die zufallsbedingt zwischen 0ms und der vollen Powermeter-Intervalzeit liegen.
+Im statistischen Mittel landen wir also bei einer vermeidbaren Verzögerung von der halben Powermeter-Intervalzeit.
+Bei Powermetern, die in einem festgelegten Interval, die Daten ohne Aufforderung liefern, ist das leider fix und kann nicht optimiert werden.
+Bei allen anderen Powermetern, die aktiv von der DTU gepollt werden, wie z.B. ein HTTP/Json Powermeter, ist eine Synchronisation möglich.
+
+Meine Lösung sieht folgendermaßen aus.
+* Ich habe für das HTTP/Json eine Pausenfunktion eingebaut.
+* Wenn die Inverter ein neues Limit bekommen, aktiviere ich die Pausenfunktion.
+* Wenn die Inverter das neue Limit eingestellt haben, warte ich die Powermeter Settling-Time ab.
+* Dann stoppe ich die Pause und polle das Powermeter.
+* Ein paar Millisekunden später bekomme dann die Daten vom Powermeter.
+
+<Bild einfügen>
+
+Dadurch synchronisiere ich das Powermeter auf den Inverter und vermeide die zusätzliche Wartezeit.
+Im Anschluss läuft das Powermeter wieder mit seiner normalen Intervalzeit.
+
+Es ist keine Konfiguration notwendig. Wenn das Powermeter die Pausenfunktion unterstützt wird automatisch synchronisiert.
+Im DPL Log gibt es eine zusätzliche Ausgabe: "einfügen"
+Im Powermeter Log gibt es zusätzlich "einfügen"     
