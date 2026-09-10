@@ -129,7 +129,7 @@ Mit dem Zeitstempel der Abfrage ist man also immer auf der sicheren Seite.
 
 ***
 
-### Synchronisation Powermeter - Inverter
+### Synchronisation, Powermeter - Inverter
 
 **ACHTUNG: Das Feature ist noch in der Testphase.**
 
@@ -157,8 +157,10 @@ Mein Lösungsweg um die unnötigen Wartezeiten zu vermeiden sieht folgendermaße
 Dadurch synchronisiere ich das Powermeter auf den Inverter und vermeide die zusätzliche Wartezeit.
 Im Anschluss läuft das Powermeter wieder mit seiner normalen Intervalzeit weiter.
 
-Das Feature benötigt keine zusätzliche Konfiguration. Wenn das Powermeter, die Pausenfunktion unterstützt wird automatisch synchronisiert.<br>
-Im Powermeter Log gibt es zusätzlich "einfügen"  
+Das Feature benötigt keine Konfiguration. Wenn das Powermeter, die Pausenfunktion unterstützt wird automatisch synchronisiert.<br>
+Im Protokoll ("Stromzähler", "Info") gibt es eine zusätzliche Info, die alle 30s ausgegeben wird:<br>
+
+_powerMeter: [HTTP/JSON] Average pause time: 2833ms, [Min: 2520, Max: 3059]_ 
 
 **Hinweis:**
 Ich sollte vielleicht noch erwähnen das sich im System noch weitere Powermeter befinden. Genau ... jeder Inverter muss ebenfalls rechtzeitig seine AC-Leistung übermitteln. Die DPL-Regelschleife benötigt alle neuen Leistungswerte damit sie weiter fortfahren kann.  
