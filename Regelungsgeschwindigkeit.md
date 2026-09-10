@@ -129,23 +129,25 @@ Mit dem Zeitstempel der Abfrage ist man also immer auf der sicheren Seite.
 
 ***
 
-### Synchronisation / Pause feature
+### Synchronisation Powermeter - Inverter
 
 **ACHTUNG: Das Feature ist noch in der Testphase.**
 
-Die Inverter und das Powermeter laufen mit unterschiedlichen Intervalen und sind nicht synchronisiert.
-Das führt in der DPL-Regelschleife zu unnötigen Wartezeiten, die zufallsbedingt zwischen 0ms und der vollen Powermeter-Intervalzeit liegen.
-Im statistischen Mittel landen wir also bei einer vermeidbaren Verzögerung von der halben Powermeter-Intervalzeit.
+Die Inverter und das Powermeter laufen auf unterschiedlichen Intervalzeiten und sind nicht synchronisiert.
+Das führt in der DPL-Regelschleife zu unnötigen Wartezeiten, die zufallsbedingt zwischen 0ms und der Powermeter-Intervalzeit liegen.
+Im statistischen Mittel landen wir damit bei einer vermeidbaren Verzögerung von einer halben Powermeter-Intervalzeit.
 
 Bei Powermetern, die in einem festgelegten Interval, die Daten ohne Aufforderung liefern, ist das leider fix und kann nicht optimiert werden.<br>
 Bei allen anderen Powermetern, die aktiv von der DTU gepollt werden, wie z.B. ein HTTP/Json Powermeter, ist eine Synchronisation möglich.<br>
 
-Mein Lösungsweg zur Verkürzung der Regelschleife sieht folgendermaßen aus.
-* Ich habe für das HTTP/Json eine Pausenfunktion eingebaut.
-* Wenn die Inverter ein neues Limit bekommen, aktiviere ich die Pausenfunktion.
-* Wenn die Inverter das neue Limit eingestellt haben, warte ich die Powermeter Settling-Time ab.
-* Dann stoppe ich die Pause und polle sofort das Powermeter.
-* Ein paar Millisekunden später bekomme dann die Daten vom Powermeter.
+Mein Lösungsweg um die unnötigen Wartezeiten zu vermeiden sieht folgendermaßen aus.
+* Für das HTTP/Json wird eine Pausenfunktion, zum Aussetzen der Datenabfragen, eingebaut.
+* Wenn die Inverter ein neues Limit bekommen, wird die Pause aktiviert.
+* Wenn die Inverter das neue Limit eingestellt haben, wird noch die Powermeter Settling-Time abgewartet.
+* Dann wird die Pause gestoppt und das Powermeter abgefragt.
+* Die Daten vom Powermeter kommen dann ein paar Millisekunden später. Je nach Netzwerk dauert das ca. 5ms bis 80ms.
+
+<br>
 
 <img width="700" height="400" alt="grafik" src="https://github.com/user-attachments/assets/6c961263-78ae-4249-9aeb-e2d04312a7b3" />
 
