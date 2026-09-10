@@ -156,6 +156,5 @@ Mein Lösungsweg um die unnötigen Wartezeiten zu vermeiden sieht folgendermaße
 Dadurch synchronisiere ich das Powermeter auf den Inverter und vermeide die zusätzliche Wartezeit. Genauer gesagt tausche ich die 0ms bis Powermeter-Intervalzeit durch die Pollzeit von wenigen 5ms - 50ms aus.
 Im Anschluss läuft das Powermeter wieder mit seiner normalen Intervalzeit.
 
-Es ist keine Konfiguration notwendig. Wenn das Powermeter die Pausenfunktion unterstützt wird automatisch synchronisiert.
-Im DPL Log gibt es eine zusätzliche Ausgabe: "einfügen"
+Das Feature benötigt keine zusätzliche Konfiguration. Wenn das Powermeter, die Pausenfunktion unterstützt wird automatisch synchronisiert.
 Im Powermeter Log gibt es zusätzlich "einfügen"     
