@@ -149,12 +149,16 @@ Mein Lösungsweg um die unnötigen Wartezeiten zu vermeiden sieht folgendermaße
 
 <br>
 
-<img width="700" height="400" alt="grafik" src="https://github.com/user-attachments/assets/6c961263-78ae-4249-9aeb-e2d04312a7b3" />
+<img width="600" height="350" alt="grafik" src="https://github.com/user-attachments/assets/01453cd1-e1fd-4e8a-a31b-fe268a88cb10" />
 
 <br>
+<br>
 
-Dadurch synchronisiere ich das Powermeter auf den Inverter und vermeide die zusätzliche Wartezeit. Genauer gesagt tausche ich die 0ms bis Powermeter-Intervalzeit durch die Pollzeit von wenigen 5ms - 50ms aus.
-Im Anschluss läuft das Powermeter wieder mit seiner normalen Intervalzeit.
+Dadurch synchronisiere ich das Powermeter auf den Inverter und vermeide die zusätzliche Wartezeit.
+Im Anschluss läuft das Powermeter wieder mit seiner normalen Intervalzeit weiter.
 
-Das Feature benötigt keine zusätzliche Konfiguration. Wenn das Powermeter, die Pausenfunktion unterstützt wird automatisch synchronisiert.
-Im Powermeter Log gibt es zusätzlich "einfügen"     
+Das Feature benötigt keine zusätzliche Konfiguration. Wenn das Powermeter, die Pausenfunktion unterstützt wird automatisch synchronisiert.<br>
+Im Powermeter Log gibt es zusätzlich "einfügen"  
+
+**Hinweis:**
+Ich sollte vielleicht noch erwähnen das sich im System noch weitere Powermeter befinden. Genau ... jeder Inverter muss ebenfalls rechtzeitig seine AC-Leistung übermitteln. Die DPL-Regelschleife benötigt alle neuen Leistungswerte damit sie weiter fortfahren kann.  
