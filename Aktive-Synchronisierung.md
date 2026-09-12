@@ -79,6 +79,22 @@ Aus dem Logging sieht man:
 <br>
 <br>
 
+**Hinweise**<br>
+Aus dem Logging kann man erkennen wie gut die Funkverbindung funktioniert.<br>
+_hoymiles: Acknowledge: Yes, Attempts: 1, Performance: 96.36%<br>_
+Wenn die Performance über 90% liegt, dann hat man hier kein Problem.<br>
+Siehe: [Wiki](https://github.com/SW-Niko/OpenDTU-OnBattery/wiki/nRF24#probleme-mit-der-hm-inverter-kommunikation)
+
+<br>
+
+Man kann auch erkennen ob andere Prozesse den ESP32 beanspruchen.<br>
+_Channel-Slot timing performance: 0-0.25CS: 86%, 0.25-0.5CS: 12%, 0.5-1CS: 2%_<br>
+Problematisch wird es vermutlich wenn der 3te Wert über 10% liegt (50%-100% vom Channel-Slot, 2ter Time-Slot).<br>
+Siehe: [Wiki](https://github.com/SW-Niko/OpenDTU-OnBattery/wiki/Hintergrundwissen-nRF24#problem-umschalten-auf-den-n%C3%A4chsten-channel-slot)
+
+<br> 
+
+**Test**<br>
 Bis jetzt wurden folgende Inverter-Modele getestet: 
 
 |Inverter|Version| Result | Re-Request Rate: Old -> New |
