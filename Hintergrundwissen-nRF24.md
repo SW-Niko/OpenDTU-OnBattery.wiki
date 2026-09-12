@@ -140,7 +140,7 @@ Mit 86% erfolgt die Umschaltung zwischen 0us - 1298us (0%-25% vom Channel-Slot)<
 Mit 12% erfolgt die Umschaltung zwischen 1299us - 2596us (25%-50% vom Channel-Slot)<br>
 Mit 2% erfolgt die Umschaltung zwischen 2597us - 5192us (50%-100% vom Channel-Slot)<br>
 
-Problematisch wird es vermutlich wenn der 3te Wert, 50%-100% vom Channel-Slot, der 2te Time-Slot über 10% liegt.
+Problematisch wird es vermutlich wenn der 3te Wert über 10% liegt (50%-100% vom Channel-Slot, 2ter Time-Slot).
 
 ***
 ### Problem: Blockieren beim Senden
