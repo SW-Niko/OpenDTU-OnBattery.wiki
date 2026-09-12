@@ -132,7 +132,9 @@ Auf meinem System sieht das zum Beispiel folgendermaßen aus:
 
 <br>
 
-"Desired Timing" zeigt wie das Umschalten sein sollte und "Actual Timing" die Realität. Man kann erkennen, das das Timing der Channel-Slots nicht eingehalten wird. Es wird meistens etwas zu spät umgeschaltet. Das ist aber kein Beinbruch, wenn die zeitliche Verzögerung nicht zu groß wird.
+"Desired Timing": Zeigt wie das Umschalten sein sollte. Die Channel-Slots werden präzise eingehalten (5192us)<br> 
+"Actual Timing": Zeigt die Realität. Man kann erkennen, das das Timing der Channel-Slots nicht eingehalten wird. Es wird meistens etwas zu spät umgeschaltet. Das ist aber kein Beinbruch, wenn die zeitliche Verzögerung nicht zu groß wird.<br>
+"Spread": Zeigt die statistische Verteilung, wie gut das Umschalten eingehalten wird.<br>
 
 Dazu gibt es eine neue Logging-Ausgabe: _Channel-Slot timing performance: 0-0.25CS: 86%, 0.25-0.5CS: 12%, 0.5-1CS: 2%_
 
@@ -142,8 +144,12 @@ Mit 2% erfolgt die Umschaltung zwischen 2597us - 5192us (50%-100% vom Channel-Sl
 
 Problematisch wird es vermutlich wenn der 3te Wert über 10% liegt (50%-100% vom Channel-Slot, 2ter Time-Slot).
 
+Dieses Problem kann man vermutlich lösen, indem man die Umschaltung über einen Timer-Interrupt realisiert oder in einen eigenen Thread auslagert. Aber dazu reichen meine Programmierfähigkeiten nicht aus. 
+
 ***
 ### Problem: Blockieren beim Senden
 
 Die verwendete nRF24-Write() Funktion blockiert den Scheduler für maximal 2.5ms-25ms. Das war vorher auch schon so.<br>
 Aber durch die Synchronisierung liegen wir jetzt bei durchschnittlich 2.5ms-5ms. Für die nRF-Kommunikation ist das kein Problem, aber vielleicht für andere Funktionen. Darum wollte ich es hier mal ausdrücklich erwähnen.
+
+Auch das kann man mit entsprechenden Programmierfähigkeiten vermutlich lösen.
