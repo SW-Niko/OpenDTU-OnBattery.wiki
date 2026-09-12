@@ -35,7 +35,8 @@ Die Funkverbindung zwischen dem nRF24 und dem Inverter kann durch viele Faktoren
 * Kein PA/LNA zwischen nRF24 und Antenne (Power Amplifier / Low Noise Amplification)
 * Es gibt nRF24 Plagiate, die hinsichtlich der Qualität nicht ganz so gut sind.
 * Schwache Spannungsversorgung wegen langer Leitungen
-* Unzureichende kapazitive Stützung des nRF24 
+* Unzureichende kapazitive Stützung des nRF24
+* nRF24-Antenne und WiFi-Antenne sind räumlich zu nahe platziert und beeinflussen sich gegenseitig (Sie verwenden den gleichen Frequenzbereich) 
 
 Wir haben also ein individuelles Hardware / Aufbau / Funkumgebung / Verdrahtungs-Problem. Auch hier wird eine neue Software Version keine Verbesserung bringen.
 
