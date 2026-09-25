@@ -4,17 +4,18 @@ In Arbeit ...
 ***
 ### Funktionsweise
 
-Die 'Adaptive Transfer Funktion' beseitigt das Problem mit der fehlerhaften Linearität.
+Die 'Adaptive Transfer Funktion' beseitigt das Problem der fehlerhaften Linearität.
 
 Und das funktioniert folgendermaßen:
 
 * Wir sammeln Limit-Werte und die zugehörigen AC-Messwerte
-* Daraus bilde wir eine Korrekturtabelle
+* Daraus bilden wir eine Korrekturtabelle
 * Die ATF berechnet mit Hilfe der Korrekturtabelle den gesuchten Gegenwert Für ein gegebenes Limit kann der zugehörige Leistungswert berechnet werden und für einen gegebenen Leistungswert kann das zugehörige Limit berechnet werden.
-* Jeder neue Messwert verändert die Korrekturtabelle.
+* Jedes neue Messwertpaar modifiziert die Korrekturtabelle.
 * Die Korrekturtabelle wird mit der Zeit immer genauer und passt sich laufend an Temperatur, Batteriespannung oder andere Faktoren an.
 
-Aber es gibt eine Einschränkung. Damit die Korrekturtabelle gebildet werden kann wird die korrekte Ausgangsleistung des Inverters benötigt. 
+**Achtung:**<br>
+Damit die Korrekturtabelle gebildet werden kann wird die korrekte AC-Ausgangsleistung des Inverters benötigt. Wir wissen aber, das HM-Inverter an einer 24VDC Batterie einen falschen Messwert liefern. In diesem Fall wird zusätzlich noch ein externen Inverter-Meter benötigt. 
 
 
 ***
