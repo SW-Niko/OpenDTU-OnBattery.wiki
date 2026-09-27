@@ -42,7 +42,7 @@
 
 ## Weitere Funktionen
 
-* [[Laufzeitdaten|Laufzeitdaten]]
+* [[Laufzeitdaten/Runtime File|Laufzeitdaten]]
 * [[Standby, Battery-Powered-Inverter|Standby]]
 * [[Batterie, 100% SoC Zeitpunkt|100% SoC Zeitpunkt]]
 * [[Batterie, Nennkapazität|Batterie Kapazität]]
