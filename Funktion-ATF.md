@@ -8,14 +8,16 @@ Die 'Adaptive Transfer Funktion' beseitigt das Problem der fehlerhaften Linearit
 
 Und das funktioniert folgendermaßen:
 
-* Wir sammeln Limit-Werte und die zugehörigen AC-Messwerte
-* Daraus bilden wir eine Korrekturtabelle
-* Die ATF berechnet mit Hilfe der Korrekturtabelle den gesuchten Gegenwert Für ein gegebenes Limit kann der zugehörige Leistungswert berechnet werden und für einen gegebenen Leistungswert kann das zugehörige Limit berechnet werden.
-* Jedes neue Messwertpaar modifiziert die Korrekturtabelle.
+* Wir sammeln Limit-Werte und die zeitlich zugehörigen AC-Messwerte aus dem laufen Betrieb
+* Mit diesen Wertepaaren bilden wir eine Korrekturtabelle
+* Die ATF berechnet mit Hilfe der Korrekturtabelle den gesuchten Wert. Für ein gegebenes Limit kann der zugehörige Leistungswert berechnet werden und für einen gegebenen Leistungswert kann das zugehörige Limit berechnet werden.
+* Jedes neue Wertepaar wird in die Korrekturtabelle eingepflegt.
 * Die Korrekturtabelle wird mit der Zeit immer genauer und passt sich laufend an Temperatur, Batteriespannung oder andere Faktoren an.
 
 **Achtung:**<br>
-Damit die Korrekturtabelle gebildet werden kann wird die korrekte AC-Ausgangsleistung des Inverters benötigt. Wir wissen aber, das HM-Inverter an einer 24VDC Batterie einen falschen Messwert liefern. In diesem Fall wird zusätzlich noch ein externen Inverter-Meter benötigt. 
+Damit die Korrekturtabelle gebildet werden kann, wird die korrekte AC-Ausgangsleistung des Inverters benötigt. Wir wissen aber, das HM-Inverter an einer 24VDC Batterie, mitunter einen falschen Messwert liefern. In diesem Fall wird zusätzlich noch ein externes Inverter-Meter benötigt. Bei bei HM-Invertern an 48V und bei HMS-Invertern sollte die interne AC-Messung des Inverters ausreichend genau sein.
+
+Momentan kann die Funktion auch nur für Batterie-Inverter freigegeben werden. Bei SmartSolar-Inverten und Solar-Invertern ist nicht gewährleistet das Limit und AC-Leistung synchron sind. 
 
 
 ***
