@@ -4,7 +4,9 @@ In Arbeit ...
 ***
 ### Funktionsweise
 
-Die 'Adaptive Transfer Funktion' beseitigt das Problem der fehlerhaften Linearität.
+Die 'Adaptive Transfer Funktion' ist in der Lage, die fehlerhafte Übertragungsfunktion der Inverter zu umgehen. 
+Dabei wird die lineare Umrechnung von Limit zu Leistung, oder von Leistung zu Limit, durch einen neue Berechnungsmethode (ATF) ersetzt.
+
 
 Und das funktioniert folgendermaßen:
 
@@ -42,6 +44,6 @@ Nach dem ersten Aktivieren der Funktion dauert es einige Zeit (Stunden) bis die 
 ***
 ### Logging
 
-Um weitere Informationen zu erhalten kann man den DPL Logging Level auf Debug stellen. Man bekommt dann einmal in der Minute einen Report.
+Um weitere Informationen zu erhalten kann man den DPL Logging Level auf Info stellen. Man bekommt dann einmal in der Minute einen Report.
 
 <br>
