@@ -20,6 +20,8 @@ Die Grafik zeigt einen HM-300 der an 24V betrieben wird. Die blaue Linie zeigt d
 
 Vernünftig betreiben kann man den Inverter nur in einem Limit-Bereich von ca. 15% - 70% (45W - 210W)
 
+<img width="400" height="375" alt="grafik" src="https://github.com/user-attachments/assets/061d8c62-bae5-43a4-b799-956adab52518" />
+
 
 ***
 ### Lösung
