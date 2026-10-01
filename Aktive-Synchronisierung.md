@@ -97,12 +97,12 @@ Siehe: [Wiki](https://github.com/SW-Niko/OpenDTU-OnBattery/wiki/Hintergrundwisse
 **Test**<br>
 Bis jetzt wurden folgende Inverter-Modele getestet: 
 
-|Inverter|Version| Result | Re-Request Rate: Old -> New |
-|------|--------|----------|------|
-|HM-300|1.0.14|Ok|132% -> 3%
-|HM-600|1.0.10|Ok| ? -> ?
-|HM-1500 | 1.0.18 | Ok | 692% -> 16%
-|TSOL-M800 (DE) | ? | Ok | 304% -> 19%
+|Inverter|FW Version|RF-Modul HW|RF-Modul SW |Result | Re-Request Rate: Old -> New |
+|------|--------|----|-----|-----|------|
+|HM-300|1.0.14|0.176.0.0|0.176.1.10|Ok|132% -> 3%
+|HM-600|1.0.10| ? | ? | Ok | ? -> ?
+|HM-1500 | 1.0.18 | ? | ? | Ok | 692% -> 16%
+|TSOL-M800 (DE) | ? | ? | ? | Ok | 304% -> 19%
 
 Dabei waren Systeme mit 1-3 HM-Invertern.
 
