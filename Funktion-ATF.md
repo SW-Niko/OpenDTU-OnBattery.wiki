@@ -39,11 +39,25 @@ Konfiguriert wird 'ATF' über Einstellungen -> Dynamic Power Limiter.
 
 Nach dem ersten Aktivieren der Funktion dauert es einige Zeit (Stunden) bis die Korrekturtabelle aus dem laufenden Betrieb gebildet wird. Die Daten werden auch im Runtime-File gespeichert und stehen dann bei jedem Neustart sofort zur Verfügung.
 
+
 <br>
 
 ***
 ### Logging
 
-Um weitere Informationen zu erhalten kann man den DPL Logging Level auf Info stellen. Man bekommt dann einmal in der Minute einen Report.
+Um weitere Informationen zu erhalten, kann man den 'Hoymiles ATF' Logging Level auf 'Info' stellen. Man bekommt dann einmal in der Minute einen Report.
+Stellt man den Level auf 'Verbose', dann wird zusätzlich noch die Korrekturtabelle ausgegeben.
+
+_ATF: [112182xxxxxx] ------------------------- ATF Report --------------------------_<br>
+_ATF: [112182xxxxxx] Inverter serial: 112182xxxxxx, Nominal power: 300W_<br>
+_ATF: [112182xxxxxx] Data source: Initialized by runtime values_<br>
+_ATF: [112182xxxxxx] New data out of range faults: 0 [Limit: 0.0%, New value: 0W, Linear: 0W]_<br>
+_ATF: [112182xxxxxx] Data average warnings: 0 [New data: 0.0W, ATF data: 0.0W]_<br>
+_ATF: [112182xxxxxx] Data array increasing: Yes_<br>
+_ATF: [112182xxxxxx] Maximum deviation compared to linear formula: 42.2W [limit: 78%]_<br>
+_ATF: [112182xxxxxx] ---------------------------------------------------------------_<br>
+
+Die letzte Zeile ist auch die interessanteste. Sie gibt die maximale Abweichung zwischen den ATF-Daten und den linear berechneten Werten an.
+Wenn der Wert klein ist, dann benötigt man auch kein ATF.
 
 <br>
