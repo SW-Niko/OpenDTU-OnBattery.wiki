@@ -4,26 +4,26 @@ In Arbeit ...
 ***
 ### Funktionsweise
 
-Die 'Adaptive Transfer Funktion' ist in der Lage, die fehlerhafte Übertragungsfunktion der Inverter zu umgehen. 
+Die 'Adaptive Transfer Funktion' ist in der Lage, die fehlerhafte Übertragungsfunktion der Inverter zu korrigieren. 
 Dabei wird die lineare Umrechnung von Limit zu Leistung, oder von Leistung zu Limit, durch einen neue Berechnungsmethode (ATF) ersetzt.
 
 
 Und das funktioniert folgendermaßen:
 
-* Wir sammeln Limit-Werte und die zeitlich zugehörigen AC-Messwerte aus dem laufen Betrieb
-* Mit diesen Wertepaaren bilden wir eine Korrekturtabelle
-* Die ATF berechnet mit Hilfe der Korrekturtabelle den gesuchten Wert. Für ein gegebenes Limit kann der zugehörige Leistungswert berechnet werden und für einen gegebenen Leistungswert kann das zugehörige Limit berechnet werden.
-* Jedes neue Wertepaar wird in die Korrekturtabelle eingepflegt.
+* Wir sammeln Limit-Werte und die zeitlich zugehörigen AC-Messwerte aus dem laufen Betrieb.
+* Mit diesen Wertepaaren bilden wir eine Korrekturtabelle mit 101 Werten.
+* Die ATF berechnet mit Hilfe der Korrekturtabelle und einer linearen Interpolation den gesuchten Wert. Für ein gegebenes Limit kann der zugehörige Leistungswert berechnet werden und für einen gegebenen Leistungswert kann das zugehörige Limit berechnet werden.
+* Jedes neue Wertepaar wird, mit einer gewichteten Mittelwertebildung, in die Korrekturtabelle eingepflegt.
 * Die Korrekturtabelle wird mit der Zeit immer genauer und passt sich laufend an Temperatur, Batteriespannung oder andere Faktoren an.
 
-**Achtung:**<br>
-Damit die Korrekturtabelle gebildet werden kann, wird die korrekte AC-Ausgangsleistung des Inverters benötigt. Wir wissen aber, das HM-Inverter an einer 24VDC Batterie, mitunter einen falschen Messwert liefern. In diesem Fall wird zusätzlich noch ein externes Inverter-Meter benötigt. Bei bei HM-Invertern an 48V und bei HMS-Invertern sollte die interne AC-Messung des Inverters ausreichend genau sein.
 
-Momentan kann die Funktion auch nur für Batterie-Inverter freigegeben werden. Bei SmartSolar-Inverten und Solar-Invertern ist nicht gewährleistet das Limit und AC-Leistung synchron sind. 
+Damit die Korrekturtabelle gebildet werden kann, wird die korrekte AC-Ausgangsleistung des Inverters benötigt. Wir wissen aber, das HM-Inverter an einer 24VDC Batterie, mitunter falsche Messwerte liefert. In diesem Fall wird zusätzlich noch ein externes Inverter-Meter benötigt. Bei HM-Invertern an 48V und bei HMS-Invertern sollte die interne AC-Messung des Inverters ausreichend genau sein.
+
+Momentan kann die Funktion nur für Batterie-Inverter freigegeben werden. Bei SmartSolar-Inverten und Solar-Invertern ist nicht gewährleistet das Limit und AC-Leistung ein verwertbares Wertepaar liefern. 
 
 
 ***
-### Konfiguration von ATF
+### Konfiguration
 
 Konfiguriert wird 'ATF' über Einstellungen -> Dynamic Power Limiter.
 
@@ -35,12 +35,19 @@ Konfiguriert wird 'ATF' über Einstellungen -> Dynamic Power Limiter.
 
 | Element | Beschreibung |
 | --      | --           |
-| **Aktiviere ATF** | Aktiviert ATF für den Inverter. Maximal können 4 Inverter die Funktion nutzen |
-
-Nach dem ersten Aktivieren der Funktion dauert es einige Zeit (Stunden) bis die Korrekturtabelle aus dem laufenden Betrieb gebildet wird. Die Daten werden auch im Runtime-File gespeichert und stehen dann bei jedem Neustart sofort zur Verfügung.
-
+| **Aktiviere ATF** | Aktiviert ATF für den Inverter. Maximal können 4 Inverter die ATF-Funktion nutzen |
 
 <br>
+
+Nach dem ersten Aktivieren von ATF dauert es einige Zeit, (Stunden) bis die Korrekturtabelle aus dem laufenden Betrieb gebildet wird. Die Daten werden auch im Runtime-File gespeichert und stehen dann bei jedem Neustart wieder sofort zur Verfügung.
+
+***
+### Anzeige
+
+Wenn ATF für einen Inverter aktiviert ist, wird in der Web-UI das linear berechnete Limit durch das ATF Limit ersetzt.
+
+<img width="300" height="100" alt="grafik" src="https://github.com/user-attachments/assets/3b0107ee-3226-4723-9129-e1f01f283816" />
+
 
 ***
 ### Logging
@@ -57,7 +64,7 @@ _ATF: [112182xxxxxx] Data array increasing: Yes_<br>
 _ATF: [112182xxxxxx] Maximum deviation compared to linear formula: 42.2W [limit: 78%]_<br>
 _ATF: [112182xxxxxx] ---------------------------------------------------------------_<br>
 
-Die letzte Zeile ist auch die interessanteste. Sie gibt die maximale Abweichung zwischen den ATF-Daten und den linear berechneten Werten an.
-Wenn der Wert klein ist, dann benötigt man auch kein ATF.
+Die letzte Zeile ist auch die Interessanteste. Sie gibt die maximale Abweichung zwischen den ATF-Daten und den linear berechneten Werten an.
+Wenn der Wert klein ist, dann hat der Inverter eine ausreichend lineare Übertragungsfunktion und man benötigt kein ATF.
 
 <br>
