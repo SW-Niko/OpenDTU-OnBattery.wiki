@@ -50,21 +50,29 @@ Wenn ATF für einen Inverter aktiviert ist, wird in der Web-UI das linear berech
 
 
 ***
-### Logging
+### Protokoll
 
 Um weitere Informationen zu erhalten, kann man den 'Hoymiles ATF' Logging Level auf 'Info' stellen. Man bekommt dann einmal in der Minute einen Report.
 Stellt man den Level auf 'Verbose', dann wird zusätzlich noch die Korrekturtabelle ausgegeben.
 
-_ATF: [112182xxxxxx] ------------------------- ATF Report --------------------------_<br>
-_ATF: [112182xxxxxx] Inverter serial: 112182xxxxxx, Nominal power: 300W_<br>
-_ATF: [112182xxxxxx] Data source: Initialized by runtime values_<br>
-_ATF: [112182xxxxxx] New data out of range faults: 0 [Limit: 0.0%, New value: 0W, Linear: 0W]_<br>
-_ATF: [112182xxxxxx] Data average warnings: 0 [New data: 0.0W, ATF data: 0.0W]_<br>
-_ATF: [112182xxxxxx] Data array increasing: Yes_<br>
-_ATF: [112182xxxxxx] Maximum deviation compared to linear formula: 42.2W [limit: 78%]_<br>
-_ATF: [112182xxxxxx] ---------------------------------------------------------------_<br>
+_ATF: [HM-300] ------------------------- ATF Report --------------------------_<br>
+_ATF: [HM-300] Inverter serial: HM-300, Nominal power: 300W_<br>
+_ATF: [HM-300] Data source: Initialized by runtime values_<br>
+_ATF: [HM-300] Data safety range faults: 1, Last fault: 0W [Min: 6W, Max: 42W, Limit: 8.0%]_
+_ATF: [HM-300] Data array increasing: Yes_<br>
+_ATF: [HM-300] Maximum deviation ATF <-> Linear: 82.3W [limit: 76%]_<br>
+_ATF: [HM-300] ---------------------------------------------------------------_<br>
 
 Die letzte Zeile ist auch die Interessanteste. Sie gibt die maximale Abweichung zwischen den ATF-Daten und den linear berechneten Werten an.
 Wenn der Wert klein ist, dann hat der Inverter eine ausreichend lineare Übertragungsfunktion und man benötigt kein ATF.
 
-<br>
+
+***
+### Informationen
+
+Ein wichtiger Punkt bei ATF ist eine richtige Korrekturtabelle. Damit möglichst keine falschen Wertepaare aufgenommen werden müssen neue Werte innerhalb vordefinierter Grenzen sein.
+
+<img width="600" height="450" alt="grafik" src="https://github.com/user-attachments/assets/f9fb5dd0-1d49-4f16-8781-9a03a441d9c5" />
+
+Werte außerhalb der Grenzen werden verworfen. Im Report wird die Anzahl der Fehler und die letzten fehlerhaften Daten angezeigt.
+ 
