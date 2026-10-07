@@ -1,5 +1,15 @@
+
 ***
-### Problem
+### Probleme bei Invertern
+
+An meinem HM-300 sind mir folgende Probleme aufgefallen:
+* Die Übertragungsfunktion ist nicht linear.
+* Leistungssprünge im unterem Limit-Bereich.
+* Falsche AC-Messwerte.
+
+
+***
+### Die Übertragungsfunktion ist nicht linear
 
 Einige Inverter haben keine lineare Übertragungsfunktion. Zum Beispiel ist ein Limit von 15% bei einem 1000W Inverter nicht immer 150W. Es ist kein Problem, wenn die Abweichung nur ein paar Watt beträgt, aber bei einer höheren Abweichung kann es zu Problemen bei der Regelung führen.
 
@@ -21,6 +31,16 @@ Die Grafik zeigt einen HM-300 der an 24V betrieben wird. Die blaue Linie zeigt d
 Vernünftig betreiben kann man den Inverter nur in einem Limit-Bereich von ca. 15% - 70% (45W - 210W)
 
 <img width="400" height="375" alt="grafik" src="https://github.com/user-attachments/assets/061d8c62-bae5-43a4-b799-956adab52518" />
+
+
+***
+### Leistungssprünge im unterem Limit-Bereich
+
+<img width="500" height="300" alt="grafik" src="https://github.com/user-attachments/assets/2afd9ce8-89ee-4b6d-839e-83f9fcaf9e29" />
+
+
+***
+### Falsche AC-Messwerte
 
 
 ***
