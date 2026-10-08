@@ -21,6 +21,7 @@ Damit die Korrekturtabelle gebildet werden kann, wird die korrekte AC-Ausgangsle
 
 Momentan kann die Funktion nur für Batterie-Inverter freigegeben werden. Bei SmartSolar-Inverten und Solar-Invertern ist nicht gewährleistet das Limit und AC-Leistung ein verwertbares Wertepaar liefern. 
 
+Nach dem erstmaligen Aktivieren von ATF dauert es einige Zeit, (Minuten/Stunden) bis die Korrekturtabelle aus dem laufenden Betrieb gebildet wird. Die Daten werden auch im Runtime-File gespeichert und stehen dann bei jedem Neustart wieder sofort zur Verfügung.
 
 ***
 ### Konfiguration
@@ -35,16 +36,13 @@ Konfiguriert wird 'ATF' über Einstellungen -> Dynamic Power Limiter.
 
 | Element | Beschreibung |
 | --      | --           |
-| **Aktiviere ATF** | Aktiviert ATF für den Inverter. Maximal können 4 Inverter die ATF-Funktion nutzen |
+| **Aktiviere ATF** | Aktiviert ATF. Maximal können 4 Inverter die ATF-Funktion nutzen |
 
-<br>
-
-Nach dem ersten Aktivieren von ATF dauert es einige Zeit, (Stunden) bis die Korrekturtabelle aus dem laufenden Betrieb gebildet wird. Die Daten werden auch im Runtime-File gespeichert und stehen dann bei jedem Neustart wieder sofort zur Verfügung.
 
 ***
-### Anzeige
+### Web-UI
 
-Wenn ATF für einen Inverter aktiviert ist, wird in der Web-UI das linear berechnete Limit durch das ATF Limit ersetzt.
+Wenn ATF für einen Inverter aktiviert ist, wird in der Web-UI in der Inverter Kopfzeile das über ATF berechnete Limit angezeigt.
 
 <img width="300" height="100" alt="grafik" src="https://github.com/user-attachments/assets/3b0107ee-3226-4723-9129-e1f01f283816" />
 
@@ -58,7 +56,7 @@ Stellt man den Level auf 'Verbose', dann wird zusätzlich noch die Korrekturtabe
 _ATF: [HM-300] ------------------------- ATF Report --------------------------_<br>
 _ATF: [HM-300] Inverter serial: HM-300, Nominal power: 300W_<br>
 _ATF: [HM-300] Data source: Initialized by runtime values_<br>
-_ATF: [HM-300] Data safety range faults: 1, Last fault: 0W [Min: 6W, Max: 42W, Limit: 8.0%]_
+_ATF: [HM-300] Data safety range faults: 1, Last fault: 0W [Min: 6W, Max: 42W, Limit: 8.0%]_<br>
 _ATF: [HM-300] Data array increasing: Yes_<br>
 _ATF: [HM-300] Maximum deviation ATF <-> Linear: 82.3W [limit: 76%]_<br>
 _ATF: [HM-300] ---------------------------------------------------------------_<br>
@@ -70,9 +68,13 @@ Wenn der Wert klein ist, dann hat der Inverter eine ausreichend lineare Übertra
 ***
 ### Informationen
 
-Ein wichtiger Punkt bei ATF ist eine richtige Korrekturtabelle. Damit möglichst keine falschen Wertepaare aufgenommen werden müssen neue Werte innerhalb vordefinierter Grenzen sein.
+ATF funktioniert nicht ohne korrekte Korrekturtabelle. Damit möglichst keine falschen Werte aufgenommen werden, gibt es einen vordefinierten Sicherheitsbereich der automatisch aus der Inverter Nennleistung abgeleitet wird.
 
 <img width="600" height="450" alt="grafik" src="https://github.com/user-attachments/assets/f9fb5dd0-1d49-4f16-8781-9a03a441d9c5" />
 
-Werte außerhalb der Grenzen werden verworfen. Im Report wird die Anzahl der Fehler und die letzten fehlerhaften Daten angezeigt.
+Werte außerhalb des Sicherheitsbereich werden verworfen. Im Report wird die Anzahl der Fehler und die letzten fehlerhaften Daten angezeigt.
+Falls die Anzahl der Fehler über einen Tag 100 und mehr beträgt dann bitte mich benachrichtigen.
+
+Wie schon erwähnt funktioniert ATF nicht für SmartSolar-Inverter und Solar-Inverter.
+
  
