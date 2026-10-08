@@ -1,6 +1,3 @@
-In Arbeit ...
-
-
 ***
 ### Funktionsweise
 
@@ -23,6 +20,10 @@ Momentan kann die Funktion nur für Batterie-Inverter freigegeben werden. Bei Sm
 
 Nach dem erstmaligen Aktivieren von ATF dauert es einige Zeit, (Minuten/Stunden) bis die Korrekturtabelle aus dem laufenden Betrieb gebildet wird. Die Daten werden auch im Runtime-File gespeichert und stehen dann bei jedem Neustart wieder sofort zur Verfügung.
 
+Tipp:
+Wenn man sich nicht sicher ist, ob der Inverter ATF benötigt oder nicht, dann einfach mal für 1-2 Tage aktivieren und im Protokoll den Report überprüfen.
+Dort wird unter anderem auch die maximale Abweichung vom linearen Wert angezeigt. Wer es noch genauer wissen will, kann die ATF Daten auch aus dem Protokoll oder aus dem Runtime File in Excel kopieren. (Siehe Beispiel unten)
+
 ***
 ### Konfiguration
 
@@ -42,7 +43,7 @@ Konfiguriert wird 'ATF' über Einstellungen -> Dynamic Power Limiter.
 ***
 ### Web-UI
 
-Wenn ATF für einen Inverter aktiviert ist, wird in der Web-UI in der Inverter Kopfzeile das über ATF berechnete Limit angezeigt.
+Wenn ATF für einen Inverter aktiviert ist, wird in der Web-UI in der Inverter Kopfzeile, das über ATF berechnete Limit angezeigt.
 
 <img width="300" height="100" alt="grafik" src="https://github.com/user-attachments/assets/3b0107ee-3226-4723-9129-e1f01f283816" />
 
@@ -62,7 +63,7 @@ _ATF: [HM-300] Maximum deviation ATF <-> Linear: 82.3W [limit: 76%]_<br>
 _ATF: [HM-300] ---------------------------------------------------------------_<br>
 
 Die letzte Zeile ist auch die Interessanteste. Sie gibt die maximale Abweichung zwischen den ATF-Daten und den linear berechneten Werten an.
-Wenn der Wert klein ist, dann hat der Inverter eine ausreichend lineare Übertragungsfunktion und man benötigt kein ATF.
+Wenn der Wert klein ist, dann hat der Inverter eine ausreichend lineare Übertragungsfunktion und man benötigt eigentlich kein ATF.
 
 
 ***
