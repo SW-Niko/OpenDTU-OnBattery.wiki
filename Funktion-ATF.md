@@ -73,8 +73,8 @@ ATF funktioniert nicht ohne korrekte Korrekturtabelle. Damit möglichst keine fa
 <img width="600" height="450" alt="grafik" src="https://github.com/user-attachments/assets/f9fb5dd0-1d49-4f16-8781-9a03a441d9c5" />
 
 Werte außerhalb des Sicherheitsbereich werden verworfen. Im Report wird die Anzahl der Fehler und die letzten fehlerhaften Daten angezeigt.
-Falls die Anzahl der Fehler über einen Tag 100 und mehr beträgt dann bitte mich benachrichtigen.
+Falls die Anzahl der Fehler über einen Tag 100 und mehr beträgt, dann bitte mich benachrichtigen.
 
-Wie schon erwähnt funktioniert ATF nicht für SmartSolar-Inverter und Solar-Inverter.
+Wie schon erwähnt, funktioniert ATF nicht für SmartSolar-Inverter und Solar-Inverter. Bei dieser Betriebsart habe ich noch keine zuverlässige Methode gefunden, ob eine kleinere AC-Leistung durch einen Linearitätsfehler oder durch mangelnde Sonnenenergie verursacht wird. Solange es dafür keine Lösung gibt, bleibt ATF für SmartSolar-Inverter und Solar-Inverter gesperrt.   
 
  
