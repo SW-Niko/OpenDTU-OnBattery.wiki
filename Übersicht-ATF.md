@@ -3,13 +3,15 @@
 ### Probleme bei Invertern
 
 An meinem HM-300 sind mir folgende Probleme aufgefallen:
-* Die Übertragungsfunktion ist nicht linear.
-* Leistungssprünge im unterem Limit-Bereich.
-* Falsche AC-Messwerte.
+1. Die Übertragungsfunktion ist nicht linear.
+1. Leistungssprünge im unterem Limit-Bereich.
+1. Der Inverter liefert falsche AC-Messwerte.
 
+Um es nochmal ganz deutlich zu sagen. Das sind Probleme an einem HM-300 mit der Firmware-Version 1.0.14 betrieben an einer 24VDC Batterie.
+Ob das bei anderen Invertern in andern Kombinationen genauso ist kann ich nicht sagen.
 
 ***
-### Die Übertragungsfunktion ist nicht linear
+### Problem 1: Die Übertragungsfunktion ist nicht linear
 
 Einige Inverter haben keine lineare Übertragungsfunktion. Zum Beispiel ist ein Limit von 15% bei einem 1000W Inverter nicht immer 150W. Es ist kein Problem, wenn die Abweichung nur ein paar Watt beträgt, aber bei einer höheren Abweichung kann es zu Problemen bei der Regelung führen.
 
@@ -30,30 +32,41 @@ Die Grafik zeigt einen HM-300 der an 24V betrieben wird. Die blaue Linie zeigt d
 
 Vernünftig betreiben kann man den Inverter nur in einem Limit-Bereich von ca. 15% - 70% (45W - 210W)
 
-<img width="400" height="375" alt="grafik" src="https://github.com/user-attachments/assets/061d8c62-bae5-43a4-b799-956adab52518" />
-
-
 ***
-### Leistungssprünge im unterem Limit-Bereich
+### Problem 2: Leistungssprünge im unterem Limit-Bereich
+
+Wir wissen, das die Inverter bei kleinen Leistungen die Steuerungsmethode von "Kontinuierlichen Betrieb" auf "Lückenden Betrieb" ändern.
+Siehe https://github.com/hoylabs/OpenDTU-OnBattery/discussions/2220
+
+Und wir wissen auch, das bei kleinen Leistungen die Inverter keine lineare Übertragungsfunktion haben.
+Siehe https://github.com/hoylabs/OpenDTU-OnBattery/discussions/1601
+
+In diesem Übergangs Bereich zwischen "Kontinuierlichen Betrieb" und "Lückenden Betrieb" kommt es zu sprungartigen Leitungsänderungen.
+
+Wenn ich bei meinem HM-300 15% Limit einstelle dann liefert er ca. 45W (15% von 300W = 45W) und arbeitet im "Kontinuierlichen Betrieb"
+Wenn ich bei meinem HM-300 14% einstelle dann liefert er ca. 33W (14% von 300W = 42W) und arbeitet im "Lückenden Betrieb"
+
+Wenn ich bei meinem HM-300 auf 14.5% einstelle, dann springt er alle paar Sekunden zwischen 33W und 45W hin und her.
 
 <img width="500" height="300" alt="grafik" src="https://github.com/user-attachments/assets/2afd9ce8-89ee-4b6d-839e-83f9fcaf9e29" />
 
 
 ***
-### Falsche AC-Messwerte
+###  Problem 3: Der Inverter liefert falsche AC-Messwerte
 
+Die AC-Messwerte weichen teilweise erheblich vom realen Wert ab. 
+Zum Beispiel kann ich an meinem HM-300 mit einem externen Powermeter 298W(1) messen während die interne Messung des Inverters 231W(3) liefert.
 
-***
-### Lösung
+<img width="300" height="280" alt="grafik" src="https://github.com/user-attachments/assets/a3359874-70e6-4899-adc0-ddaf6b1b8f3a" />
 
-Die Abweichungen sind weder konstant noch berechenbar und auch das Hinterlegen einer gemessenen Korrekturtabelle macht wenig Sinn.
+<br>
+<br>
 
-Ich arbeite mit einer Transfer Funktion, genauer gesagt mit einer ATF (Adaptive Transfer Funktion).
+**Lösung:**<br>
+Die interne Leistungsmessung des Inverters durch ein externes Powermeter ersetzen.
 
-Und die funktioniert folgendermaßen:
-* Ich sammle Limit-Werte und die zugehörigen AC-Messwerte
-* Daraus bilde ich eine Korrekturtabelle
-* Die ATF berechnet mit Hilfe der Korrekturtabelle den gesuchten Gegenwert Für ein gegebenes Limit kann der zugehörige Leistungswert berechnet werden und für einen gegebenen Leistungswert kann das zugehörige Limit berechnet werden.
-* Jeder neue Messwert verändert die Korrekturtabelle. 
-* Die Korrekturtabelle wird mit der Zeit immer genauer und passt sich laufend an Temperatur, Batteriespannung oder andere Faktoren an.
+<img width="600" height="130" alt="grafik" src="https://github.com/user-attachments/assets/88e7ce39-1b41-4d65-b82b-83030ad9ca7f" />
 
+<br>
+
+Ein Invertermeter habe ich implementiert. Aber nur sehr rudimentär, und in diesem Zustand werde ich das auch nicht veröffentlichen. 
