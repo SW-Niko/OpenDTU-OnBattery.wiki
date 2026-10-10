@@ -2,7 +2,13 @@
 ### Funktionsweise
 
 Die 'Adaptive Transfer Funktion' ist in der Lage, die fehlerhafte Übertragungsfunktion der Inverter zu korrigieren. 
-Dabei wird die lineare Umrechnung von Limit zu Leistung, oder von Leistung zu Limit, durch einen neue Berechnungsmethode (ATF) ersetzt.
+Dabei wird die lineare Umrechnung von Limit zu Leistung, oder von Leistung zu Limit, durch eine neue Berechnungsmethode (ATF) ersetzt.
+
+Im Betrieb bringt ATF Vorteile in der Regelung:
+* Die Regelung geht schneller, weil mit jedem Regelschritt sofort die gewünschte Ausgangsleistung erreicht wird und nicht 2 oder 3 zusätzliche Regelschritte benötigt werden.
+* Vermeiden von Überschwingen und Unterschwingen.
+* Verhindert periodisches Schwingen zwischen 2 Werten.
+* Erlaubt die Leistungs-Toleranz enger zu fassen und verbessert damit die Import/Export Bilanz ins 230V-Netz.
 
 
 Und das funktioniert folgendermaßen:
