@@ -5,10 +5,12 @@
 An meinem HM-300 sind mir folgende Probleme aufgefallen:
 1. Die Übertragungsfunktion ist nicht linear.
 1. Leistungssprünge im unterem Limit-Bereich.
-1. Der Inverter liefert falsche AC-Messwerte.
+1. Der Inverter liefert teilweise falsche AC-Messwerte.
 
-Um es nochmal ganz deutlich zu sagen. Das sind Probleme an einem HM-300 mit der Firmware-Version 1.0.14 betrieben an einer 24VDC Batterie.
-Ob das bei anderen Invertern in andern Kombinationen genauso ist kann ich nicht sagen.
+Um es nochmal ganz deutlich zu sagen. Das sind Probleme an einem HM-300, mit der Firmware-Version 1.0.14, betrieben an einer 24VDC Batterie.
+Ob das bei anderen Invertern und in andern Betriebsfällen genauso ist kann ich nicht sagen.
+
+Diese für uns mangelhafte Linearität können wir, nach meiner Meinung, nicht Hoymiles ankreiden. Immerhin verwenden wir die Inverter in einem Umfeld für das die Inverter nicht entwickelt wurden. Erstens betreiben wir sie an einer Batterie und zweitens verwenden wir ein Limit um eine präzise Null Einspeisung zu realisieren.
 
 ***
 ### Problem 1: Die Übertragungsfunktion ist nicht linear
