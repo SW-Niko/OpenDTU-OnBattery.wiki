@@ -31,7 +31,7 @@
 ## Linearität von Invertern 
 
 * [[Übersicht|Übersicht Linearität]]
-* [[ATF|Funktion ATF]]
+* [[ATF|ATF]]
 
 ## Kommunikation mit HM-Invertern 
 
