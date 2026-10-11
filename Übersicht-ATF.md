@@ -2,15 +2,15 @@
 ***
 ### Probleme bei Invertern
 
-An meinem HM-300 sind mir folgende Probleme aufgefallen:
+An meinem HM-300 sind mir Probleme aufgefallen, die sich negativ auf die DPL-Regelung auswirken. Im Einzelnen sind das:
 1. Die Übertragungsfunktion ist nicht linear.
 1. Leistungssprünge im unterem Limit-Bereich.
-1. Der Inverter liefert teilweise falsche AC-Messwerte.
+1. Der Inverter liefert teilweise falsche AC-Leistungen.
 
 Um es nochmal ganz deutlich zu sagen. Das sind Probleme an einem HM-300, mit der Firmware-Version 1.0.14, betrieben an einer 24VDC Batterie.
-Ob das bei anderen Invertern und in andern Betriebsfällen genauso ist kann ich nicht sagen.
+Ob das bei anderen Invertern und in andern Betriebsfällen genauso ist, kann ich nicht sagen.
 
-Diese für uns mangelhafte Linearität können wir, nach meiner Meinung, nicht Hoymiles ankreiden. Immerhin verwenden wir die Inverter in einem Umfeld für das die Inverter nicht entwickelt wurden. Erstens betreiben wir sie an einer Batterie und zweitens verwenden wir ein Limit um eine präzise Null Einspeisung zu realisieren.
+Diese für uns mangelhafte Funktionalität können wir, nach meiner Meinung zumindest, nicht Hoymiles ankreiden. Immerhin verwenden wir die Inverter in einem Umfeld für das die Inverter nicht entwickelt wurden. Erstens betreiben wir sie an einer Batterie und zweitens verwenden wir ein Limit um eine präzise Null Einspeisung zu realisieren.
 
 ***
 ### Problem 1: Die Übertragungsfunktion ist nicht linear
@@ -22,7 +22,7 @@ Die Abweichung ist nicht konstant und wird von verschiedenen Faktoren beeinfluss
 * Die Eingangs DC-Spannung
 * Die Ausgangs AC-Spannung
 
-Aus eigener Erfahrung weiß ich das es ganz übel wird, wenn HM-Inverter an 24VDC betrieben werden.
+Aus eigener Erfahrung weiß ich, das es ganz übel wird, wenn HM-Inverter an 24VDC betrieben werden.
 
 <img width="600" height="420" alt="grafik" src="https://github.com/user-attachments/assets/6d53519d-12d8-4764-9ddc-931a55311315" />
 
@@ -32,7 +32,7 @@ Aus eigener Erfahrung weiß ich das es ganz übel wird, wenn HM-Inverter an 24VD
 
 Die Grafik zeigt einen HM-300 der an einer Batterie mit 24VDC betrieben wird. Die blaue Linie zeigt die gewünschte lineare Übertragungsfunktion und die grüne Linie die tatsächliche Übertragungsfunktion.
 Wenn wir jetzt ein Limit von 80% einstellen erhalten wir 345W und nicht wie gewünscht 260W.
-Vernünftig betreiben kann man den Inverter nur im linearen Bereich von ca. 15% - 70% (45W - 210W)
+Vernünftig betreiben kann man den Inverter nur im linearen Bereich von ca. 15% - 60% (45W - 180W)
 
 **Gegenmaßnahme:**<br>
 Das Problem kann man elegant umgehen, wenn man die lineare Umrechnung durch eine '['Adaptive Transfer Funktion'](https://github.com/SW-Niko/OpenDTU-OnBattery/wiki/Funktion-ATF)' ersetzt.
@@ -41,14 +41,16 @@ Das Problem kann man elegant umgehen, wenn man die lineare Umrechnung durch eine
 ### Problem 2: Leistungssprünge im unterem Limit-Bereich
 
 Wir wissen, das die Inverter bei kleinen Leistungen die Steuerungsmethode von "Kontinuierlichen Betrieb" auf "Lückenden Betrieb" ändern.
-In diesem Übergangs-Bereich zwischen "Kontinuierlichen Betrieb" und "Lückenden Betrieb" kommt es zu sprunghaften Leitungsänderungen.
+In diesem Übergangs-Bereich zwischen "Kontinuierlichen Betrieb" und "Lückenden Betrieb" kommt es zu sprunghaften Leistungsänderungen.
+Vermutlich wird mit "keiner" oder "nicht ausreichender" Hysterese gearbeitet und der Inverter springt im Übergangsbereich im zwischen den beiden Fällen hin und her.
 
-Wenn ich bei meinem HM-300 15% Limit einstelle dann liefert er ca. 45W und arbeitet im "Kontinuierlichen Betrieb"
-Wenn ich bei meinem HM-300 14% einstelle dann liefert er ca. 33W und arbeitet im "Lückenden Betrieb"
-Wenn ich bei meinem HM-300 14.5% einstelle, dann springt er alle paar Sekunden zwischen 33W und 45W hin und her.
+Wenn ich bei meinem HM-300 15% Limit einstelle dann liefert er ca. 45W und arbeitet im "Kontinuierlichen Betrieb"<br>
+Wenn ich bei meinem HM-300 14% einstelle dann liefert er ca. 33W und arbeitet im "Lückenden Betrieb"<br>
+Wenn ich bei meinem HM-300 14.5% einstelle, dann springt er alle paar Sekunden zwischen 33W und 45W hin und her.<br>
 
 <img width="500" height="300" alt="grafik" src="https://github.com/user-attachments/assets/2afd9ce8-89ee-4b6d-839e-83f9fcaf9e29" />
 
+<br>
 <br>
 
 **Gegenmaßnahme:**<br>
