@@ -22,13 +22,13 @@ Und das funktioniert folgendermaßen:
 
 Damit die Korrekturtabelle gebildet werden kann, wird die korrekte AC-Ausgangsleistung des Inverters benötigt. Wir wissen aber, das HM-Inverter an einer 24VDC Batterie, mitunter falsche Messwerte liefert. In diesem Fall wird zusätzlich noch ein externes Inverter-Meter benötigt. Bei HM-Invertern an 48V und bei HMS-Invertern sollte die interne AC-Messung des Inverters ausreichend genau sein.
 
-Momentan kann die Funktion nur für Batterie-Inverter freigegeben werden. Bei SmartSolar-Inverten und Solar-Invertern ist nicht gewährleistet das Limit und AC-Leistung ein verwertbares Wertepaar liefern. 
+Momentan kann die Funktion nur für Batterie-Inverter freigegeben werden. Bei SmartBattery-Inverten und Solar-Invertern ist nicht gewährleistet das Limit und AC-Leistung ein verwertbares Wertepaar liefern. 
 
 Nach dem erstmaligen Aktivieren von ATF dauert es einige Zeit, (Minuten/Stunden) bis die Korrekturtabelle aus dem laufenden Betrieb gebildet wird. Die Daten werden auch im Runtime-File gespeichert und stehen dann bei jedem Neustart wieder sofort zur Verfügung.
 
 Tipp:
 Wenn man sich nicht sicher ist, ob der Inverter ATF benötigt oder nicht, dann einfach mal für 1-2 Tage aktivieren und im Protokoll den Report überprüfen.
-Dort wird unter anderem auch die maximale Abweichung vom linearen Wert angezeigt. Wer es noch genauer wissen will, kann die ATF Daten auch aus dem Protokoll oder aus dem Runtime File in Excel kopieren. (Siehe Beispiel unten)
+Dort wird unter anderem auch die maximale Abweichung vom linearen Wert angezeigt. Wer es noch genauer wissen will, kann die ATF Daten auch aus dem Protokoll oder aus dem Runtime File in eine Tabellenkalkulation kopieren. (Siehe Beispiel unten)
 
 ***
 ### Konfiguration
@@ -61,7 +61,7 @@ Um weitere Informationen zu erhalten, kann man den 'Hoymiles ATF' Logging Level 
 Stellt man den Level auf 'Verbose', dann wird zusätzlich noch die Korrekturtabelle ausgegeben.
 
 _ATF: [HM-300] ------------------------- ATF Report --------------------------_<br>
-_ATF: [HM-300] Inverter serial: HM-300, Nominal power: 300W_<br>
+_ATF: [HM-300] Inverter name: HM-300, Nominal power: 300W_<br>
 _ATF: [HM-300] Data source: Initialized by runtime values_<br>
 _ATF: [HM-300] Data safety range faults: 1, Last fault: 0W [Min: 6W, Max: 42W, Limit: 8.0%]_<br>
 _ATF: [HM-300] Data array increasing: Yes_<br>
@@ -82,6 +82,6 @@ ATF funktioniert nicht ohne korrekte Korrekturtabelle. Damit möglichst keine fa
 Werte außerhalb des Sicherheitsbereich werden verworfen. Im Report wird die Anzahl der Fehler und die letzten fehlerhaften Daten angezeigt.
 Falls die Anzahl der Fehler über einen Tag 100 und mehr beträgt, dann bitte mich benachrichtigen.
 
-Wie schon erwähnt, funktioniert ATF nicht für SmartSolar-Inverter und Solar-Inverter. Bei dieser Betriebsart habe ich noch keine zuverlässige Methode gefunden, ob eine kleinere AC-Leistung durch einen Linearitätsfehler oder durch mangelnde Sonnenenergie verursacht wird. Solange es dafür keine Lösung gibt, bleibt ATF für SmartSolar-Inverter und Solar-Inverter gesperrt.   
+Wie schon erwähnt, funktioniert ATF nicht für SmartBattery-Inverter und Solar-Inverter. Bei dieser Betriebsart habe ich noch keine zuverlässige Methode gefunden, ob eine abweichende kleinere AC-Leistung durch einen Linearitätsfehler oder durch mangelnde Sonnenenergie verursacht wird. Solange es dafür keine Lösung gibt, bleibt ATF für SmartBattery-Inverter und Solar-Inverter gesperrt.   
 
  
