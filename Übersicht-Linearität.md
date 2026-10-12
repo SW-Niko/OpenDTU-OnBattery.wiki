@@ -2,10 +2,10 @@
 ***
 ### Probleme bei Invertern
 
-An meinem HM-300 sind mir Probleme aufgefallen, die sich negativ auf die DPL-Regelung auswirken. Im Einzelnen sind das:
+An meinem HM-300 sind mir mehrere Probleme aufgefallen, die sich negativ auf die DPL-Regelung auswirken. Im Einzelnen sind das:
 1. Die Übertragungsfunktion ist nicht linear.
 1. Leistungssprünge im unterem Limit-Bereich.
-1. Der Inverter liefert teilweise falsche AC-Leistungen.
+1. Der Inverter liefert teilweise falsche AC-Leistungs-Messwerte.
 
 Um es nochmal ganz deutlich zu sagen. Das sind Probleme an einem HM-300, mit der Firmware-Version 1.0.14, betrieben an einer 24VDC Batterie.
 Ob das bei anderen Invertern und in andern Betriebsfällen genauso ist, kann ich nicht sagen.
@@ -35,7 +35,7 @@ Wenn wir jetzt ein Limit von 80% einstellen erhalten wir 345W und nicht wie gew�
 Vernünftig betreiben kann man den Inverter nur im linearen Bereich von ca. 15% - 60% (45W - 180W)
 
 **Gegenmaßnahme:**<br>
-Das Problem kann man elegant umgehen, wenn man die lineare Umrechnung durch eine '['Adaptive Transfer Funktion'](https://github.com/SW-Niko/OpenDTU-OnBattery/wiki/Funktion-ATF)' ersetzt.
+Das Problem kann man elegant umgehen, wenn man die lineare Umrechnung durch eine '['Adaptive Transfer Funktion'](https://github.com/SW-Niko/OpenDTU-OnBattery/wiki/ATF)' ersetzt.
 
 ***
 ### Problem 2: Leistungssprünge im unterem Limit-Bereich
