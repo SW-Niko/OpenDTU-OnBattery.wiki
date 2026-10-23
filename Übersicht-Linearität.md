@@ -35,7 +35,7 @@ Wenn wir jetzt ein Limit von 80% einstellen erhalten wir 345W und nicht wie gew�
 Vernünftig betreiben kann man den Inverter nur im linearen Bereich von ca. 15% - 60% (45W - 180W)
 
 **Gegenmaßnahme:**<br>
-Das Problem kann man elegant umgehen, wenn man die lineare Umrechnung durch eine '['Adaptive Transfer Funktion'](https://github.com/SW-Niko/OpenDTU-OnBattery/wiki/ATF)' ersetzt.
+Das Problem kann man elegant umgehen, wenn man die lineare Umrechnung durch eine [Adaptive Transfer Funktion](https://github.com/SW-Niko/OpenDTU-OnBattery/wiki/ATF) ersetzt.
 
 ***
 ### Problem 2: Leistungssprünge im unterem Limit-Bereich
@@ -54,7 +54,7 @@ Wenn ich bei meinem HM-300 14.5% einstelle, dann springt er alle paar Sekunden z
 <br>
 
 **Gegenmaßnahme:**<br>
-Hier kann ich noch keine Lösung anbieten. Ich habe eine Idee wie man das umgehen kann, aber es gibt noch keine Testversion.
+Hier kann ich noch keine Lösung anbieten. Ich habe eine Idee wie man das umgehen kann [Flicker Zone Detection](https://github.com/SW-Niko/OpenDTU-OnBattery/wiki/FZD), aber es gibt noch keine Testversion.
 
 ***
 ###  Problem 3: Der Inverter liefert falsche AC-Messwerte
