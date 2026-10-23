@@ -1,26 +1,26 @@
 ***
 ### Funktionsweise
 
-Die 'Adaptive Transfer Funktion' ist in der Lage, die fehlerhafte Übertragungsfunktion der Inverter zu korrigieren. 
-Dabei wird die lineare Umrechnung von Limit zu Leistung, oder von Leistung zu Limit, durch eine neue Berechnungsmethode (ATF) ersetzt.
+Die 'Adaptive Transfer Funktion' (ATF) ist in der Lage, die fehlerhafte Übertragungsfunktion eines Inverters zu korrigieren. 
+Dabei wird die lineare Umrechnung von Limit zu Leistung, oder von Leistung zu Limit, durch eine neue Berechnungsmethode ersetzt.
 
 **Im Betrieb bringt ATF folgende Vorteile bei der DPL-Regelung:**
 * Die Regelung geht schneller, weil in jedem Regelschritt die gewünschte Inverter Ausgangsleistung sofort erreicht wird und nicht 2 oder 3 zusätzliche Regelschritte benötigt werden.
 * Vermeiden von Überschwingen und Unterschwingen.
-* Untrdrückt periodisches Schwingen zwischen 2 Werten.
+* Unterdrückt periodisches Schwingen zwischen 2 Werten.
 * Erlaubt die Leistungs-Toleranz enger zu fassen und verbessert damit die Import/Export Bilanz ins 230V-Netz.
 
 
 Und das funktioniert folgendermaßen:
 
-* ATF sammelt Limit-Werte und die zeitlich zugehörigen AC-Messwerte aus dem laufen Betrieb.
+* ATF sammelt Limit-Werte und die zeitlich zugehörigen AC-Leistungs-Werte aus dem laufen Betrieb.
 * Mit diesen Wertepaaren bildet ATF eine Korrekturtabelle mit 101 Werten.
-* ATF berechnet mit Hilfe der Korrekturtabelle und einer linearen Interpolation den gesuchten Wert. Für ein gegebenes Limit kann der zugehörige Leistungswert berechnet werden und für einen gegebenen Leistungswert kann das zugehörige Limit berechnet werden.
+* ATF berechnet mit Hilfe der Korrekturtabelle und einer Interpolation den gesuchten Wert. Für ein gegebenes Limit kann der zugehörige Leistungswert berechnet werden und für einen gegebenen Leistungswert kann das zugehörige Limit berechnet werden.
 * Jedes neue Wertepaar wird, mit einer gewichteten Mittelwertebildung, in die Korrekturtabelle eingepflegt.
 * Die Korrekturtabelle wird mit der Zeit immer genauer und passt sich laufend an Temperatur, Batteriespannung oder andere Faktoren an.
 
 
-Damit die Korrekturtabelle gebildet werden kann, wird die korrekte AC-Ausgangsleistung des Inverters benötigt. Wir wissen aber, das HM-Inverter an einer 24VDC Batterie, mitunter falsche Messwerte liefert. In diesem Fall wird zusätzlich noch ein externes Inverter-Meter benötigt. Bei HM-Invertern an 48V und bei HMS-Invertern sollte die interne AC-Messung des Inverters ausreichend genau sein.
+Damit die Korrekturtabelle gebildet werden kann, wird die korrekte AC-Ausgangsleistung des Inverters benötigt. Wir wissen aber, das HM-Inverter an einer 24VDC Batterie, mitunter falsche Messwerte liefert. In diesem Fall wird zusätzlich noch ein externes Inverter-Meter benötigt. Bei HM-Invertern an 48V und bei HMS-Invertern an 24V/48V sollte die interne AC-Messung des Inverters ausreichend genau sein.
 
 Momentan kann die Funktion nur für Batterie-Inverter freigegeben werden. Bei SmartBattery-Inverten und Solar-Invertern ist nicht gewährleistet das Limit und AC-Leistung ein verwertbares Wertepaar liefern. 
 
