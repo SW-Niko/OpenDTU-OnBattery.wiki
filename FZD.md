@@ -1,20 +1,17 @@
-In Arbeit...
-
 ***
 ### Funktionsweise
 
-Die 'Flicker Zone Detection' erkennt automatisch den Übergangsbereich und verhindert eine Ansteuerung in diesem Bereich.
+Die 'Flicker Zone Detection' erkennt automatisch den Übergangsbereich und verhindert eine Ansteuerung des Inverters in diesem Bereich.
 
 Im Betrieb bringt FZD folgende Vorteile bei der DPL-Regelung:
 
-* Unterdrückt periodisches Schwingen zwischen 2 Werten.
+* Unterdrückt periodisches Schwingen, wenn ein Wert in der 'Flicker Zone' liegt
 * Verhindert Warnungen wie: "expected limit of 14.5 % and actual limit of 16.8 % mismatch by more than 2 %, is the DPL in exclusive control over the inverter?"
-
 
 ***
 ### Konfiguration
 
-Wenn 'ATF' über die Einstellungen -> Dynamic Power Limiter aktiviert wurde ist 'FZD' auch aktiv.
+Wenn 'ATF' über die Einstellungen -> Dynamic Power Limiter aktiviert wurde ist 'FZD' automatisch auch aktiv.
 
 
 ***
@@ -25,17 +22,24 @@ Keine Anzeige über die Web-UI.
 ***
 ### Protokoll
 
-Um weitere Informationen zu erhalten, kann man den 'Hoymiles ATF' Logging Level auf 'Info' stellen. Man bekommt dann einmal in der Minute einen Report. Stellt man den Level auf 'Verbose', dann wird zusätzlich noch die Korrekturtabelle ausgegeben.
+Um weitere Informationen zu erhalten, kann man den 'Hoymiles ATF' Logging Level auf 'Info' stellen. Man bekommt dann einmal in der Minute einen Report. Stellt man den Level auf 'Verbose', dann werden zusätzlich noch die Daten der 'Flicker Zone' ausgegeben.
 
-ATF: [HM-300] ------------------------- ATF Report --------------------------<br>
-ATF: [HM-300] Inverter name: HM-300, Nominal power: 300W<br>
-ATF: [HM-300] Data source: Initialized by runtime values<br>
-ATF: [HM-300] Data safety range faults: 1, Last fault: 0W [Min: 6W, Max: 42W, Limit: 8.0%]<br>
-ATF: [HM-300] Data array increasing: Yes<br>
-ATF: [HM-300] Maximum deviation ATF <-> Linear: 82.3W [limit: 76%]<br>
-ATF: [HM-300] ---------------------------------------------------------------<br>
+_ATF: [HM-300] ------------------------- ATF Report --------------------------<br>_
+_ATF: [HM-300] Inverter name: HM-300, Nominal power: 300W<br>_
+_...<br>_
+_ATF: [HM-300] Flicker zone detected: Yes [14.6% - 14.8%]<br>_
+_ATF: [HM-300] Flicker zone minimum power difference: 6.0W<br>_
+_ATF: [HM-300] ---------------------------------------------------------------<br>_
+
+Falls eine 'Flicker Zone' erkannt wurde, dann wird der Bereich als Limitwert angezeigt. 
+In diesem Beispiel ist die 'Flicker Zone' zwischen 14.6% - 14.8%.
 
 ***
 ### Informationen
 
-ATF funktioniert nicht ohne korrekte Korrekturtabelle. Damit möglichst keine falschen Werte aufgenommen werden, gibt es einen vordefinierten Sicherheitsbereich der automatisch aus der Inverter Nennleistung abgeleitet wird
+Das Springen der Inverter Leistung kann FZD nicht verhindern. Aber es kann dafür sorgen das Limit Werte, die in der 'Flicker Zone' liegen nicht angewendet werden. Dadurch verliert man einen kleinen Teil des Steuerbereiches.
+
+Beispiel: 
+In der 'Flicker Zone' springt die Leistung beim meinem HM-300 zwischen 34W und 44W hin und her. Wenn der DPL jetzt 14.8% möchte, dann verbiegt die FZD das Limit auf den nächsten Wert außerhalb der 'Flicker Zone', also auf 14.9% und man erhält eine stabile Leistung aus dem Inverter.
+
+Die 'Flicker Zone' ist nicht statisch sondern wandert in einem begrenzten Limit Bereich. Um das zu erkennen, wird ab und zu ein Limit innhalb der 'Flicker Zone' erlaubt.
