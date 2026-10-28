@@ -27,12 +27,12 @@ Um weitere Informationen zu erhalten, kann man den 'Hoymiles ATF' Logging Level 
 _ATF: [HM-300] ------------------------- ATF Report --------------------------<br>_
 _ATF: [HM-300] Inverter name: HM-300, Nominal power: 300W<br>_
 _...<br>_
-_ATF: [HM-300] Flicker zone detected: Yes [14.6% - 14.8%]<br>_
+_ATF: [HM-300] Flicker zone detected: Yes [14.5% - 14.8%]<br>_
 _ATF: [HM-300] Flicker zone minimum power difference: 6.0W<br>_
 _ATF: [HM-300] ---------------------------------------------------------------<br>_
 
 Falls eine 'Flicker Zone' erkannt wurde, dann wird der Bereich als Limitwert angezeigt. 
-In diesem Beispiel ist die 'Flicker Zone' zwischen 14.6% - 14.8%.
+In diesem Beispiel ist die 'Flicker Zone' zwischen 14.5% - 14.8%.
 
 ***
 ### Informationen
@@ -40,6 +40,6 @@ In diesem Beispiel ist die 'Flicker Zone' zwischen 14.6% - 14.8%.
 Das Springen der Inverter Leistung kann FZD nicht verhindern. Aber es kann dafür sorgen das Limit Werte, die in der 'Flicker Zone' liegen nicht angewendet werden. Dadurch verliert man einen kleinen Teil des Steuerbereiches.
 
 Beispiel: 
-In der 'Flicker Zone' springt die Leistung beim meinem HM-300 zwischen 34W und 44W hin und her. Wenn der DPL jetzt 14.8% möchte, dann verbiegt die FZD das Limit auf den nächsten Wert außerhalb der 'Flicker Zone', also auf 14.9% und man erhält eine stabile Leistung aus dem Inverter.
+In der 'Flicker Zone' springt die Leistung beim meinem HM-300 zwischen 33W und 45W hin und her. Wenn der DPL jetzt 14.8% möchte, dann verbiegt die FZD das Limit auf den nächsten Wert außerhalb der 'Flicker Zone', also auf 14.9% und man erhält eine stabile Leistung aus dem Inverter. Wenn der DPL jetzt 14.6% möchte, dann verbiegt die FZD das Limit auf 14.4%. Leistungswerte zwischen 33W und 45W sind nicht möglich.
 
 Die 'Flicker Zone' ist nicht statisch sondern wandert in einem begrenzten Limit Bereich. Um das zu erkennen, wird ab und zu ein Limit innhalb der 'Flicker Zone' erlaubt.
