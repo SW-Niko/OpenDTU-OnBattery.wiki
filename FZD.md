@@ -8,6 +8,7 @@ Die 'Flicker Zone Detection' erkennt automatisch den Übergangsbereich und verhi
 Im Betrieb bringt FZD folgende Vorteile bei der DPL-Regelung:
 
 * Unterdrückt periodisches Schwingen zwischen 2 Werten.
+* Verhindert Warnungen wie: "expected limit of 14.5 % and actual limit of 16.8 % mismatch by more than 2 %, is the DPL in exclusive control over the inverter?"
 
 
 ***
