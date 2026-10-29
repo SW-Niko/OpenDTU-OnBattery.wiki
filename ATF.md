@@ -9,6 +9,7 @@ Dabei wird die lineare Umrechnung von Limit zu Leistung, oder von Leistung zu Li
 * Vermeiden von Überschwingen und Unterschwingen.
 * Unterdrückt periodisches Schwingen zwischen 2 Werten.
 * Erlaubt die Leistungs-Toleranz enger zu fassen und verbessert damit die Import/Export Bilanz ins 230V-Netz.
+* Die untere Inverter Leistungsgrenze kann weiter abgesenkt werden.
 
 
 Und das funktioniert folgendermaßen:
