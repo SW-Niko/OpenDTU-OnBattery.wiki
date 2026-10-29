@@ -7,6 +7,10 @@
 * [[Plan|Plan]]
 * [[Bilder|Bilder]]
 
+## DPL Regelschleife
+
+* [[Übersicht|Übersicht Regelschleife]]
+
 ## Battery Guard
 
 * [[Übersicht|Übersicht]]
