@@ -3,20 +3,20 @@
 ### Probleme bei Invertern
 
 An meinem HM-300 sind mir mehrere Probleme aufgefallen, die sich negativ auf die DPL-Regelung auswirken. Im Einzelnen sind das:
-1. Die Übertragungsfunktion ist nicht linear.
-1. Leistungssprünge im unterem Limit-Bereich.
-1. Der Inverter liefert teilweise falsche AC-Leistungs-Messwerte.
+1. Die Übertragungsfunktion von Limit -> Leistung oder Leistung -> Limit ist nicht linear.
+1. Es kommt zu Leistungssprüngen im unterem Limit-Bereich.
+1. Der Inverter liefert falsche AC-Leistungs-Messwerte im oberen Limit-Bereich.
 
 Um es nochmal ganz deutlich zu sagen. Das sind Probleme an einem HM-300, mit der Firmware-Version 1.0.14, betrieben an einer 24VDC Batterie.
 Ob das bei anderen Invertern und in andern Betriebsfällen genauso ist, kann ich nicht sagen.
 
-Diese für uns mangelhafte Funktionalität können wir, nach meiner Meinung zumindest, nicht Hoymiles ankreiden. Immerhin verwenden wir die Inverter in einem Umfeld für das die Inverter nicht entwickelt wurden. Erstens betreiben wir sie an einer Batterie und zweitens verwenden wir ein Limit um eine präzise Null Einspeisung zu realisieren.
+Diese für uns mangelhafte Funktionalität können wir, nach meiner Meinung, nicht Hoymiles ankreiden. Immerhin verwenden wir die Inverter in einem Umfeld für das die Inverter nicht entwickelt wurden. Erstens betreiben wir sie an einer Batterie und zweitens verwenden wir ein Limit um eine präzise Null Einspeisung zu realisieren.
 
 ***
 ### Problem 1: Die Übertragungsfunktion ist nicht linear
 
 Die Inverter haben keine lineare Übertragungsfunktion. Zum Beispiel ist ein Limit von 15% bei einem 1000W Inverter nicht immer 150W. Es ist kein Problem, wenn die Abweichung nur ein paar Watt beträgt, aber bei einer höheren Abweichung kann es zu Problemen bei der Regelung kommen.
-Die Abweichung ist nicht konstant und wird von verschiedenen Faktoren beeinflusst. Dazu gehören zu Beispiel:
+Der Fehler ist nicht konstant und wird von verschiedenen Faktoren beeinflusst. Dazu gehören zu Beispiel:
 
 * Temperatur des Inverters
 * Die Eingangs DC-Spannung
@@ -44,17 +44,20 @@ Wir wissen, das die Inverter bei kleinen Leistungen die Steuerungsmethode von "K
 In diesem Übergangs-Bereich zwischen "Kontinuierlichen Betrieb" und "Lückenden Betrieb" kommt es zu sprunghaften Leistungsänderungen.
 Vermutlich wird mit "keiner" oder "nicht ausreichender" Hysterese gearbeitet und der Inverter springt im Übergangsbereich im zwischen den beiden Fällen hin und her.
 
-Wenn ich bei meinem HM-300 15% Limit einstelle dann liefert er ca. 45W und arbeitet im "Kontinuierlichen Betrieb"<br>
-Wenn ich bei meinem HM-300 14% einstelle dann liefert er ca. 33W und arbeitet im "Lückenden Betrieb"<br>
-Wenn ich bei meinem HM-300 14.5% einstelle, dann springt er alle paar Sekunden zwischen 33W und 45W hin und her.<br>
+Wenn ich bei meinem HM-300 15% Limit einstelle, dann liefert er ca. 45W und arbeitet im "Kontinuierlichen Betrieb"<br>
+Wenn ich bei meinem HM-300 14% einstelle, dann liefert er ca. 33W und arbeitet im "Lückenden Betrieb"<br>
+Wenn ich bei meinem HM-300 14.5% einstelle, dann springt er alle 2-5 Sekunden zwischen 33W und 45W hin und her.<br>
 
 <img width="500" height="300" alt="grafik" src="https://github.com/user-attachments/assets/2afd9ce8-89ee-4b6d-839e-83f9fcaf9e29" />
 
 <br>
 <br>
 
+Es gibt also eine 'Flicker Zone' in der eine Regelung quasi nicht möglich ist. 
+Bei meinem keinen 300W Inverter ist das ein überschaubarer Bereich von ca. 12W (33W-45W). Wenn 2000W Inverter das gleiche Verhalten haben, dann würde das theoretisch 80W (220W-300W) ergeben. Ich denke aber das es nicht ganz so schlimm ist, weil die großen Inverter mehrere MPPT Stufen haben.
+   
 **Gegenmaßnahme:**<br>
-Hier kann ich noch keine Lösung anbieten. Ich habe eine Idee wie man das umgehen kann [Flicker Zone Detection](https://github.com/SW-Niko/OpenDTU-OnBattery/wiki/FZD), aber es gibt noch keine Testversion.
+Ich habe eine Idee wie man das Problem umgehen kann [Flicker Zone Detection](https://github.com/SW-Niko/OpenDTU-OnBattery/wiki/FZD). Momentan läuft noch die Testphase.
 
 ***
 ###  Problem 3: Der Inverter liefert falsche AC-Messwerte
