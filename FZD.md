@@ -1,7 +1,8 @@
 ***
 ### Funktionsweise
 
-Die 'Flicker Zone Detection' erkennt automatisch den Übergangsbereich und verhindert eine Ansteuerung des Inverters in diesem Bereich.
+Die 'Flicker Zone Detection' erkennt automatisch den Übergangsbereich und verhindert eine Ansteuerung des Inverters in diesem Bereich.<br>
+Weitere Informationen zu der 'Flicker Zone' findet man hier: [Link](https://github.com/SW-Niko/OpenDTU-OnBattery/wiki/%C3%9Cbersicht-Linearit%C3%A4t#problem-2-leistungsspr%C3%BCnge-im-unterem-limit-bereich)
 
 Im Betrieb bringt FZD folgende Vorteile bei der DPL-Regelung:
 
