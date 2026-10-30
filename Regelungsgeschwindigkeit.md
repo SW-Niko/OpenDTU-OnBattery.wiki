@@ -131,13 +131,11 @@ Mit dem Zeitstempel der Abfrage ist man also immer auf der sicheren Seite.
 
 ### Synchronisation, Powermeter - Inverter
 
-**ACHTUNG: Das Feature ist noch in der Testphase.**
-
-Die Inverter und das Powermeter laufen auf unterschiedlichen Intervalzeiten und sind nicht synchronisiert.
+Die Inverter und das Powermeter laufen auf unterschiedlichen Intervalzeiten und sind zueinander nicht synchronisiert.
 Das führt in der DPL-Regelschleife zu unnötigen Wartezeiten, die zufallsbedingt zwischen 0ms und der Powermeter-Intervalzeit liegen.
 Im statistischen Mittel landen wir damit bei einer vermeidbaren Verzögerung von einer halben Powermeter-Intervalzeit.
 
-Bei Powermetern, die in einem festgelegten Interval, die Daten ohne Aufforderung liefern, ist das leider fix und kann nicht optimiert werden.<br>
+Bei Powermetern, die in einem festgelegten Interval, die Daten ohne Aufforderung liefern, ist das leider fix und kann nicht optimiert werden.
 Bei allen anderen Powermetern, die aktiv von der DTU gepollt werden, wie z.B. ein HTTP/Json Powermeter, ist eine Synchronisation möglich.<br>
 
 Mein Lösungsweg um die unnötigen Wartezeiten zu vermeiden sieht folgendermaßen aus.
