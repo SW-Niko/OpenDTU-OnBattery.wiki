@@ -28,12 +28,12 @@ Um weitere Informationen zu erhalten, kann man den 'Hoymiles ATF' Logging Level 
 _ATF: [HM-300] ------------------------- ATF Report --------------------------<br>_
 _ATF: [HM-300] Inverter name: HM-300, Nominal power: 300W<br>_
 _...<br>_
-_ATF: [HM-300] Flicker zone detected: Yes [14.5% - 14.8%]<br>_
+_ATF: [HM-300] Flicker zone detected: Yes [14.6% - 14.9%]<br>_
 _ATF: [HM-300] Flicker zone minimum power difference: 6.0W<br>_
 _ATF: [HM-300] ---------------------------------------------------------------<br>_
 
 Falls eine 'Flicker Zone' erkannt wurde, dann wird der Bereich als Limitwert angezeigt. 
-In diesem Beispiel ist die 'Flicker Zone' zwischen 14.5% - 14.8%.
+In diesem Beispiel ist die 'Flicker Zone' zwischen 14.6% - 14.9%.
 
 ***
 ### Informationen
