@@ -152,7 +152,7 @@ Mein Lösungsweg um die unnötigen Wartezeiten zu vermeiden sieht folgendermaße
 <br>
 <br>
 
-Dadurch synchronisiere ich das Powermeter auf den Inverter und vermeide die zusätzliche Wartezeit.
+Dadurch wird das Powermeter auf den Inverter synchronisiert und die Wartezeit auf die Daten wird minimiert.
 Im Anschluss läuft das Powermeter wieder mit seiner normalen Intervalzeit weiter.
 
 Das Feature benötigt keine Konfiguration. Wenn das Powermeter, die Pausenfunktion unterstützt wird automatisch synchronisiert.<br>
