@@ -45,14 +45,46 @@ Man muss nur etwas Zeit zwischen dem Limit-Befehl und der AC-Werte Abfrage einha
 Wenn man jetzt der Messung eine Einschwingzeit von 0.5s gibt und die Abfrage 0.5s dauert, dann landet man bei einer festen Zeitdauer von 1s.
 Und das unabhängig davon wie viele Inverter vorhanden sind.
 
-<Bild>
+<img width="700" height="260" alt="grafik" src="https://github.com/user-attachments/assets/a04b6494-832c-473d-ad5b-20d83aa90eb7" />
+
 
 Wenn jetzt alle 3 Inverter ein neues Limit einstellen müssen dann dauert es insgesamt 1.5s.
 
 <Bild>
 
-Die Asynchrone Abfrage der AC-Werte bringt noch einen weiteren Vorteil. Die Regelung läuft dann unabhängig vom Inverter Interval. Man kann und sollte dann auch das Interval auf seinen Defaultwert von 10s oder höher zurückstellen.
-Dadurch sinkt die Funkbelastung im System ohne Nachteile auf die Regelung.
+Die Asynchrone Abfrage der AC-Werte bringt noch einen weiteren Vorteil. Die Regelung läuft dann unabhängig vom DTU-Interval. Man kann und sollte dann auch das Interval auf seinen Defaultwert von 10s oder höher zurückstellen. Dadurch sinkt die Funkbelastung im System ohne Nachteile auf die Regelung.
+
+
+***
+### Optimierung 2: Synchronisierung der Powermeter Werte
+
+Auch einige Powermeter können auf eine Limit-Änderung synchronisiert werden.
+Dadurch kann man die Einschwingzeit der Powermeter und der Inverter quasi parallel ablaufen lassen.
+
+<Bild>
+
+Auch das gibt es bereits.  Siehe: [Link](https://github.com/SW-Niko/OpenDTU-OnBattery/wiki/Regelungsgeschwindigkeit#synchronisation-powermeter---inverter)<br>
+
+
+***
+Optimierung 3: Beseitigung der Default-Wartezeiten von Inverter-Befehlen und -Abfragen
+
+Das ist noch nicht möglich, aber bald. Mit der Änderung "Earl Return" im Upstream-Projekt entfallen feste Wartezeiten bei den Inverter-Befehlen.
+Das gibt nochmal enorme Zeitvorteile, weil man Einschwingzeiten von mehreren Invertern quasi parallel laufen lassen kann.
+
+Beispiel:
+Die Zeit für einen Limit-Befehl setzt sich aus der Kommunikationszeit und der Einschwingzeit zusammen. Momentan sind das fest 2s.
+Mit "Early Return" entfällt die vordefinierte Einschwingzeit. Damit kann man Limit-Befehle an mehrere Inverter schnell hintereinander Senden und die Einschwingzeit für alle abwarten.
+Die Kommunikation dauert ca 100ms.
+
+Wenn wir bei dem Beispiel mit 3 Invertern bleiben und auf allen 3 Invertern ein neues Limit einstellen dann ergibt sich:
+"Feste Wartezeit": 3 x 2s = 6s
+"Early Return": 3 x 0.1s + 2s = 2.3s
+
+<Bild>
+
+
+
 
 
  
