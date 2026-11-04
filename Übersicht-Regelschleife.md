@@ -30,12 +30,30 @@ Die Regelzeit ist einfach gesagt die Reaktionszeit + Inverter Einstellzeit + Pow
 Die Regelzeit definiert die Grenze bis zu der das System einer Intervallast gerade noch folgen kann.  
 
 ***
-### Synchronisierung der Inverter Daten
+### Optimierung 1: Synchronisierung der Abfrage von Inverter AC-Power Werten
 
-Aktuell gibt ein konstantes Interval, in dem verschiedene Daten von den Invertern abgefragt werden. Dazu gehört auch die AC-Ausgangsleistung, die für die DPL-Regelschleife sehr wichtig ist. Dieses konstante Interval wird nur durch vom DPL verursachte Limit-Befehle unterbrochen.
-Mit anderen Worten, die Limit-Befehle sind nicht synchron zum normalen Interval. Ja nach dem wie sie zeitlich mit dem Interval zusammenkommen dauert es manchmal länger bis die neue AC-Ausgangsleitung zur Verfügung steht.
+In der aktuellen Implementierung werden die AC-Werte in einem konstanten Interval abgefragt. 
+Eine Limit-Änderung über den DPL läuft aber asynchron zum Interval und dadurch hängt es vom Zufall ab, wann neue AC-Werte zur Verfügung stehen.
+Dabei gibt es eine minimale Zeitdauer (0s) und eine maximale Zeitdauer (Interval x Inverter-Anzahl). Durchschnittlich dauert es (Interval x Inverter-Anzahl) / 2 bis der Wert ankommt.
+Beispiel: Bei einem DTU-Interval von 5s und 3 Invertern also durchschnittlich 7.5s und maximal 15s.   
 
-<Bild einfügen>
+Lösung:
+Es gibt eine sehr einfache Lösung für das Problem indem wir nach jedem Limit-Befehl zusätzlich die Inverter AC-Werte anfordern. 
+Damit werden wir unabhängig vom DTU-Interval und erhalten die AC-Werte nach einer definierten kürzeren Zeitdauer.
+
+Man muss nur etwas Zeit zwischen dem Limit-Befehl und der AC-Werte Abfrage einhalten, weil die AC-Messung etwas Zeit benötigt um den Messwert zu bilden.
+Wenn man jetzt der Messung eine Einschwingzeit von 0.5s gibt und die Abfrage 0.5s dauert, dann landet man bei einer festen Zeitdauer von 1s.
+Und das unabhängig davon wie viele Inverter vorhanden sind.
+
+<Bild>
+
+Wenn jetzt alle 3 Inverter ein neues Limit einstellen müssen dann dauert es insgesamt 1.5s.
+
+<Bild>
+
+Die Asynchrone Abfrage der AC-Werte bringt noch einen weiteren Vorteil. Die Regelung läuft dann unabhängig vom Inverter Interval. Man kann und sollte dann auch das Interval auf seinen Defaultwert von 10s oder höher zurückstellen.
+Dadurch sinkt die Funkbelastung im System ohne Nachteile auf die Regelung.
+
 
  
 
