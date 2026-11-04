@@ -10,6 +10,7 @@
 ## DPL Regelschleife
 
 * [[Übersicht|Übersicht Regelschleife]]
+* [[DPL Zeitoptimierungen|DPL Zeitoptimierungen]]
 
 ## Battery Guard
 
