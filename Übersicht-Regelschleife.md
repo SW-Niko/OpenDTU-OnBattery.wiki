@@ -67,23 +67,35 @@ Auch das gibt es bereits.  Siehe: [Link](https://github.com/SW-Niko/OpenDTU-OnBa
 
 
 ***
-Optimierung 3: Beseitigung der Default-Wartezeiten von Inverter-Befehlen und -Abfragen
+### Optimierung 3: Beseitigung der Default-Wartezeiten von Inverter-Befehlen und -Abfragen
 
 Das ist noch nicht möglich, aber bald. Mit der Änderung "Earl Return" im Upstream-Projekt entfallen feste Wartezeiten bei den Inverter-Befehlen.
-Das gibt nochmal enorme Zeitvorteile, weil man Einschwingzeiten von mehreren Invertern quasi parallel laufen lassen kann.
+Das gibt nochmal enorme Zeitvorteile, weil man Einschwingzeiten von mehreren Invertern quasi zusammenfassen kann.
 
-Beispiel:
 Die Zeit für einen Limit-Befehl setzt sich aus der Kommunikationszeit und der Einschwingzeit zusammen. Momentan sind das fest 2s.
-Mit "Early Return" entfällt die vordefinierte Einschwingzeit. Damit kann man Limit-Befehle an mehrere Inverter schnell hintereinander Senden und die Einschwingzeit für alle abwarten.
-Die Kommunikation dauert ca 100ms.
+Mit "Early Return" entfällt die vordefinierte Einschwingzeit. Damit kann man Limit-Befehle an mehrere Inverter schnell hintereinander senden und dann anschließend die Einschwingzeit nur einmal abwarten. Die Kommunikation zum Inverter dauert ca 100ms.
 
 Wenn wir bei dem Beispiel mit 3 Invertern bleiben und auf allen 3 Invertern ein neues Limit einstellen dann ergibt sich:
 "Feste Wartezeit": 3 x 2s = 6s
 "Early Return": 3 x 0.1s + 2s = 2.3s
 
-<Bild>
+<img width="500" height="120" alt="grafik" src="https://github.com/user-attachments/assets/156eb68e-55a2-4f26-b950-c4f64f6dab33" />
 
 
+***
+### Optimierung 4: Individuelle Einschwingzeiten für die verschiedenen Geräte
+
+In der Regelschleife sind teilweise feste Wartezeiten hinterlegt. Zum Beispiel beträgt die Einschwingzeit für alle Arten von Powermetern 2s.
+Wenn man ein schnelles Powermeter hat dann reichen vielleicht 100ms oder wenn die Daten über MQTT kommen dann sind vielleicht 3-4s besser.
+
+Lösung:
+Die Einschwingzeiten sollen bei den Geräten sein und wenn nötig auch einstellbar. 
+Für ein HTTP/Json Powermeter gibt es das schon: Siehe: [Link](https://github.com/SW-Niko/OpenDTU-OnBattery/wiki/Regelungsgeschwindigkeit#settling-time)<br>
+ 
+***
+### Umstellen DPL-Berechnung von einem reinen Zeit-Trigger auf einen Event/Zeit-Trigger
+
+Gibt es ebenfalls schon: [Link](https://github.com/SW-Niko/OpenDTU-OnBattery/wiki/Regelungsgeschwindigkeit#stable-time)<br>
 
 
 
