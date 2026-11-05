@@ -10,7 +10,7 @@ Vor allem Systeme mit mehreren Invertern profitieren von den folgenden Optimieru
 * Synchronisierung der Powermeter Werte
 * Beseitigung der Default-Wartezeiten von Inverter-Befehlen und -Abfragen
 * Individuelle Einschwingzeiten für die verschiedenen Geräte
-* Umstellen DPL-Berechnung von einem reinen Zeit-Trigger auf einen Event/Zeit-Trigger
+* Start der DPL-Berechnung von einem reinen Zeit-Trigger auf einen Event/Zeit-Trigger umstellen
 
 Bevor ich jetzt tiefer auf die einzelnen Optimierungen eingehe gebe ich noch einen Ausblick was am Ende dabei herauskommt.
 
@@ -98,7 +98,7 @@ Die Einschwingzeiten sollen bei den Geräten sein und wenn nötig auch einstellb
 Für ein HTTP/Json Powermeter gibt es das schon: Siehe: [Link](https://github.com/SW-Niko/OpenDTU-OnBattery/wiki/Regelungsgeschwindigkeit#settling-time)<br>
  
 ***
-### Umstellen DPL-Berechnung von einem reinen Zeit-Trigger auf einen Event/Zeit-Trigger
+### Optimierung 5: Start der DPL-Berechnung von einem reinen Zeit-Trigger auf einen Event/Zeit-Trigger umstellen
 
 Gibt es ebenfalls schon: [Link](https://github.com/SW-Niko/OpenDTU-OnBattery/wiki/Regelungsgeschwindigkeit#stable-time)<br>
 
