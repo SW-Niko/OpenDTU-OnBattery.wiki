@@ -65,6 +65,11 @@ Dadurch kann man die Einschwingzeit der Powermeter und der Inverter quasi parall
 
 Auch das gibt es bereits.  Siehe: [Link](https://github.com/SW-Niko/OpenDTU-OnBattery/wiki/Regelungsgeschwindigkeit#synchronisation-powermeter---inverter)<br>
 
+Das ergibt eine gute zeitliche Synchronisierung der Messungen.
+
+<img width="450" height="200" alt="grafik" src="https://github.com/user-attachments/assets/934d882b-f81d-461f-b365-2bfeacfa049e" />
+
+Das Gerät mit der längsten Einschwingzeit bestimmt den Lese-Zeitpunkt.
 
 ***
 ### Optimierung 3: Beseitigung der Default-Wartezeiten von Inverter-Befehlen und -Abfragen
