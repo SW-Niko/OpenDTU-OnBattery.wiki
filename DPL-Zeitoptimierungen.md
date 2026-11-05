@@ -4,19 +4,18 @@ In Arbeit...
 
 ### Funktionsweise
 
-Im wesentlichen wird der zeitliche Ablauf der Daten-Abfrage vom Inverter und vom Powermeter umstrukturiert. Notwendige Warte- oder Einschwingzeiten werden wenn möglich zusammengelegt. Im Einzelnen kann man das hier nachlesen: [Link](https://github.com/SW-Niko/OpenDTU-OnBattery/wiki/%C3%9Cbersicht-Regelschleife)<br>
+Im Wesentlichen wird der zeitliche Ablauf der Daten-Abfrage vom Inverter und vom Powermeter umstrukturiert. Notwendige Warte- oder Einschwingzeiten werden zusammengelegt, wenn möglich. Im Einzelnen kann man das hier nachlesen: [Link](https://github.com/SW-Niko/OpenDTU-OnBattery/wiki/%C3%9Cbersicht-Regelschleife)<br>
 
 Im Betrieb bringt das folgende Vorteile bei der DPL-Regelung:
-* Die Regelung wird deutlich schneller. Vor allem Systeme mit mehreren Invertern.
-* Die Reaktionszeit auf eine Bedarfsänderung wird schneller.
+* Die Regelung wird deutlich schneller. Vor allem Systeme mit mehreren Invertern profitieren.
+* Die Reaktionszeit auf eine Bedarfsänderung wird kürzer.
 * Die Systemauslastung sinkt. Mehr Rechenzeit für andere Aufgaben.
 * Der Funkverkehr zu den Invertern wird reduziert.
 
 
 ***
 ### Konfiguration
-Eigentlich muss nichts konfiguriert werden. Aber...
-Ich empfehle das DTU-Abfrageinterval nicht höher als 10s zu setzen.
+Eigentlich muss nichts konfiguriert werden. Aber, ich empfehle das DTU-Abfrageinterval nicht kleiner als 10s zu setzen.
 
 <img width="600" height="35" alt="grafik" src="https://github.com/user-attachments/assets/ef023bd9-3e3e-4535-81aa-03a88799f1b9" />
 
@@ -49,7 +48,9 @@ _[Controller] ---------------------------------------------------------------<br
 ***
 ### Informationen
 
-Über das DTU-Abfrageinterval werden wie bisher viele Daten von den Invertern abgefragt, wie z.B. das Grid-Profil oder die Stats.
-Der DPL sendet asynchron zum DTU-Abfrageinterval seine Limit-Befehle und jetzt holt er sich auch selbstständig die AC-Werte vom Inverter.
+Falls sich jemand fragt warum das DTU-Abfrageinterval 10s oder höher sein soll.<br>
+Über das DTU-Abfrageinterval werden wie bisher viele Daten von den Invertern abgefragt, z.B. das Grid-Profil oder die Stats.
+Der DPL sendet asynchron zum DTU-Abfrageinterval seine Limit-Befehle und jetzt holt er sich auch selbstständig die zeitlich passenden AC-Werte vom Inverter.
 Dadurch wird der DPL vom DTU-Abfrageinterval entkoppelt und wir können das Interval wieder auf den Defaultwert von 10s oder höher zurücksetzen.
+Das hat auch Vorteile für den DPL, weil der dadurch seine Befehle zum Inverter schneller absetzen kann.
 
