@@ -59,7 +59,7 @@ Die Asynchrone Abfrage der AC-Werte bringt noch einen weiteren Vorteil. Die Rege
 ### Optimierung 2: Synchronisierung der Powermeter Werte
 
 Auch einige Powermeter können auf eine Limit-Änderung synchronisiert werden.
-Dadurch kann man die Einschwingzeit der Powermeter und der Inverter quasi parallel ablaufen lassen.
+Dadurch kann man die Einschwingzeit des Powermeters, der Inverter AC-Messungen und der Batterie-Messung quasi parallel ablaufen lassen.
 
 <Bild>
 
@@ -74,7 +74,7 @@ Das Gerät mit der längsten Einschwingzeit bestimmt den Lese-Zeitpunkt.
 ***
 ### Optimierung 3: Beseitigung der Default-Wartezeiten von Inverter-Befehlen und -Abfragen
 
-Das ist noch nicht möglich, aber bald. Mit der Änderung "Earl Return" im Upstream-Projekt entfallen feste Wartezeiten bei den Inverter-Befehlen.
+Mit der Änderung "Earl Return" im Upstream-Projekt entfallen feste Wartezeiten bei den Inverter-Befehlen.
 Das gibt nochmal enorme Zeitvorteile, weil man Einschwingzeiten von mehreren Invertern quasi zusammenfassen kann.
 
 Die Zeit für einen Limit-Befehl setzt sich aus der Kommunikationszeit und der Einschwingzeit zusammen. Momentan sind das fest 2s.
