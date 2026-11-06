@@ -38,7 +38,7 @@ Eine Limit-Änderung über den DPL läuft aber asynchron zum Interval und dadurc
 Dabei gibt es eine minimale Zeitdauer (0s) und eine maximale Zeitdauer (Interval x Inverter-Anzahl). Durchschnittlich dauert es (Interval x Inverter-Anzahl) / 2 bis der Wert ankommt.
 Beispiel: Bei einem DTU-Interval von 5s und 3 Invertern also durchschnittlich 7.5s und maximal 15s.   
 
-Lösung:
+**Gegenmaßnahme:**<br>
 Es gibt eine sehr einfache Lösung für das Problem indem wir nach jedem Limit-Befehl zusätzlich die Inverter AC-Werte anfordern. 
 Damit werden wir unabhängig vom DTU-Interval und erhalten die AC-Werte nach einer definierten kürzeren Zeitdauer.
 
@@ -64,7 +64,8 @@ Dadurch kann man die Einschwingzeit des Powermeters, der Inverter AC-Messungen u
 
 <Bild>
 
-Auch das gibt es bereits.  Siehe: [Link](https://github.com/SW-Niko/OpenDTU-OnBattery/wiki/Regelungsgeschwindigkeit#synchronisation-powermeter---inverter)<br>
+**Gegenmaßnahme:**<br>
+Das gibt es bereits.  Siehe: [Link](https://github.com/SW-Niko/OpenDTU-OnBattery/wiki/Regelungsgeschwindigkeit#synchronisation-powermeter---inverter)<br>
 
 Das ergibt eine gute zeitliche Synchronisierung der Messungen.
 
@@ -78,6 +79,7 @@ Das Gerät mit der längsten Einschwingzeit bestimmt den Lese-Zeitpunkt.
 Mit der Änderung "Earl Return" im Upstream-Projekt entfallen feste Wartezeiten bei den Inverter-Befehlen.
 Das gibt nochmal enorme Zeitvorteile, weil man Einschwingzeiten von mehreren Invertern quasi zusammenfassen kann.
 
+**Gegenmaßnahme:**<br>
 Die Zeit für einen Limit-Befehl setzt sich aus der Kommunikationszeit und der Einschwingzeit zusammen. Momentan sind das fest 2s.
 Mit "Early Return" entfällt die vordefinierte Einschwingzeit. Damit kann man Limit-Befehle an mehrere Inverter schnell hintereinander senden und dann anschließend die Einschwingzeit nur einmal abwarten. Die Kommunikation zum Inverter dauert ca 100ms.
 
@@ -94,13 +96,16 @@ Wenn wir bei dem Beispiel mit 3 Invertern bleiben und auf allen 3 Invertern ein 
 In der Regelschleife sind teilweise feste Wartezeiten hinterlegt. Zum Beispiel beträgt die Einschwingzeit für alle Arten von Powermetern 2s.
 Wenn man ein schnelles Powermeter hat dann reichen vielleicht 100ms oder wenn die Daten über MQTT kommen dann sind vielleicht 3-4s besser.
 
-Lösung:
+**Gegenmaßnahme:**<br>
 Die Einschwingzeiten sollen bei den Geräten sein und wenn nötig auch einstellbar. 
 Für ein HTTP/Json Powermeter gibt es das schon: Siehe: [Link](https://github.com/SW-Niko/OpenDTU-OnBattery/wiki/Regelungsgeschwindigkeit#settling-time)<br>
  
 ***
 ### Optimierung 5: Start der DPL-Berechnung von einem reinen Zeit-Trigger auf einen Event/Zeit-Trigger umstellen
 
+Bei einem reinen Zeittrigger verlieren wir immer etwas Zeit, weil zwischen dem Zeitpunkt, an dem wir einen neuen Powermeter-Wert haben bis zu dem Zeitpunkt, an dem wir eine neue DPL Berechnung machen, immer erst den Zeittrigger abwarten. 
+
+**Gegenmaßnahme:**<br>
 Gibt es ebenfalls schon: [Link](https://github.com/SW-Niko/OpenDTU-OnBattery/wiki/Regelungsgeschwindigkeit#stable-time)<br>
 
 ***
@@ -108,7 +113,7 @@ Gibt es ebenfalls schon: [Link](https://github.com/SW-Niko/OpenDTU-OnBattery/wik
 
 Der Inverter benötigt für das Einstellen eines neuen Limits etwas Zeit. Er arbeitet mit einer konstanten Änderungsgeschwindigkeit (PRR) die im Grid-Profil hinterlegt ist. Je höher die Limit-Änderung ist desto mehr Zeit benötigt er.
 
-Lösung:
+**Gegenmaßnahme:**<br>
 Die Einstellzeit automatisch an die Höhe der Limit-Änderung anpassen. 
 
  
