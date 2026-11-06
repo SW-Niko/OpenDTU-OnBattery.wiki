@@ -11,6 +11,7 @@ Vor allem Systeme mit mehreren Invertern profitieren von den folgenden Optimieru
 * Beseitigung der Default-Wartezeiten von Inverter-Befehlen und -Abfragen
 * Individuelle Einschwingzeiten für die verschiedenen Geräte
 * Start der DPL-Berechnung von einem reinen Zeit-Trigger auf einen Event/Zeit-Trigger umstellen
+* Variable Inverter-Einstellzeit
 
 Bevor ich jetzt tiefer auf die einzelnen Optimierungen eingehe gebe ich noch einen Ausblick was am Ende dabei herauskommt.
 
@@ -102,8 +103,12 @@ Für ein HTTP/Json Powermeter gibt es das schon: Siehe: [Link](https://github.co
 
 Gibt es ebenfalls schon: [Link](https://github.com/SW-Niko/OpenDTU-OnBattery/wiki/Regelungsgeschwindigkeit#stable-time)<br>
 
+***
+### Optimierung 6: Variable Inverter-Einstellzeit
 
+Der Inverter benötigt für das Einstellen eines neuen Limits etwas Zeit. Er arbeitet mit einer konstanten Änderungsgeschwindigkeit (PRR) die im Grid-Profil hinterlegt ist. Je höher die Limit-Änderung ist desto mehr Zeit benötigt er.
 
- 
+Lösung:
+Die Einstellzeit automatisch an die Höhe der Limit-Änderung anpassen. 
 
  
