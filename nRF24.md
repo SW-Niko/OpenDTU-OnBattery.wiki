@@ -61,16 +61,10 @@ Bei "Channel-Hopping / Synchronisierung" gibt es noch Verbesserungspotential. Ab
 
 Ein paar Verbesserungen habe ich mittlerweile erreicht. Eine Testversion und den zugehörigen Sourcecode findet ihr in diesem Repo.
 
-**ACHTUNG: Momentan gibt es 2 Software-Varianten in meinem Repo**
-
-Ohne aktive Synchronisierung (old): [PR #27](https://github.com/SW-Niko/OpenDTU-OnBattery/pull/27) und das [Wiki](https://github.com/SW-Niko/OpenDTU-OnBattery/wiki/Ohne-aktive-Synchronisierung)<br>
 Mit aktiver Synchronisierung (new): [PR #147](https://github.com/SW-Niko/OpenDTU-OnBattery/pull/147) und das [Wiki](https://github.com/SW-Niko/OpenDTU-OnBattery/wiki/Aktive-Synchronisierung)<br>
 
-Auf meinem System erreiche ich mit aktiver Synchronisation nochmals deutlich bessere Werte. Aber ich lasse vorerst mal beide Varianten bestehen, bis ich positive Testergebnisse von weiteren Testern bekomme.
+Siehe auch folgende Wiki Seite:
 
-Siehe auch folgende Wiki Seiten:
-
-[Ohne aktive Synchronisierung](https://github.com/SW-Niko/OpenDTU-OnBattery/wiki/Ohne-aktive-Synchronisierung)<br>
 [Mit aktiver Synchronisierung](https://github.com/SW-Niko/OpenDTU-OnBattery/wiki/Aktive-Synchronisierung)<br>
 [Hintergrundwissen](https://github.com/SW-Niko/OpenDTU-OnBattery/wiki/Hintergrundwissen-nRF24)
 
