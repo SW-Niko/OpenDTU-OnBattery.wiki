@@ -52,7 +52,7 @@ Konfiguriert wird der „Auflade Helfer“ über Einstellungen -> Battery Guard 
 ### Hinweise
 
 * Der „Auflade Helfer“ überprüft den logischen Zusammenhang der Schwellenwerte und des Leistungslimits. Bei einem Konfigurationsfehler geht der Zustand das "Auflade Helfers" auf Error.
-* Falls beim Start des „Recharge Helpers“ kein gültiger 100% SoC Zeitpunkt bekannt ist, wird als Fallback die aktuelle Systemzeit verwendet.
+* Der „Auflade Helfer“ benötigt den [100% SoC Zeitpunkt](https://github.com/SW-Niko/OpenDTU-OnBattery/wiki/100%25-SoC-Zeitpunkt).
 * Das Ziel-Leistungslimit gilt nur für Batterie-Versorgte-Inverter. Alle anderen Inverter arbeiten mit dem im DPL konfiguriertem Wert.
 * Wenn der „Auflade Helfer“ auf SoC Werte konfiguriert wird, dann kann der "Low-Voltage Limiter" nicht verwendet werden.
 
