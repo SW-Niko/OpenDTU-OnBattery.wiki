@@ -1,6 +1,6 @@
-
+### Status: Im Upstream-Project ist die Funktion ebenfalls verfügbar (Seit Release 2026.11.11). 👍
 ***
-### Aktive Synchronisierung (new)
+### Aktive Synchronisierung
 
 Die Software-Variante mit aktiver Synchronisierung ergibt auf meinem System folgendes Ergebnis:
 
