@@ -46,7 +46,7 @@ Konfiguriert wird der „Auflade Helfer“ über Einstellungen -> Battery Guard 
 **Erhöhe-Schwellwerte Zeitdauer:** Definiert wie viele Tage der „Auflade Helfer“ im Erhöhe-Schwellwerte Zustand bleibt. In dieser Stufe werden die Start/Stop-Schwellenwerte täglich angehoben. Am letzten Tag werden die Ziel Werte erreicht. Mit 0 kann man die Stufe überspringen.<br>
 **Reduziere-Leistungslimit Zeitdauer:** Definiert wie viele Tage der „Auflade Helfer“ im Reduziere-Leistungslimit Zustand bleibt. In dieser Stufe bleiben die Werte von der vorherigen Stufe bestehen und es wird zusätzlich das obere Leistungslimit täglich verringert. Am letzten Tag erreichen wir den Ziel Wert. Mit 0 kann man die Stufe überspringen.<br>
 **Ziel Start-Schwellwert:** Der Zielwert auf den der Start-Schwellwert kontinuierlich angehoben wird. Er muss größer als der DPL Start-Schwellenwert und größer als der Ziel Stop-Schwellenwert sein.<br>
-**Ziel Stop-Schwellwert:** Der Zielwert auf den der Stop-Schwellwert kontinuierlich angehoben wird. Muss größer als der DPL Stop-Schwellenwert sein.<br>
+**Ziel Stop-Schwellwert:** Der Zielwert auf den der Stop-Schwellwert kontinuierlich angehoben wird. Er muss größer als der DPL Stop-Schwellenwert sein.<br>
 **Ziel maximales Leistungslimit:** Der Zielwert auf den das maximale Leitungslimit in der Reduziere-Leistungslimit Zeitdauer abgesenkt wird. Er muss kleiner als das DPL Leistungslimit sein.<br>
 <br>
 
