@@ -58,6 +58,7 @@ Konfiguriert wird der „Auflade Helfer“ über Einstellungen -> Battery Guard 
 * Das Ziel-Leistungslimit gilt für alle Batterie-Inverter oder für alle Smart-Buffer-Inverter.
 * Das Ziel-Leistungslimit gilt nicht für Solar-Inverter.
 * Wenn der „Auflade Helfer“ auf SoC Werte konfiguriert wird, dann kann der "Low-Voltage Limiter" nicht verwendet werden.
+* Über MQTT könnte man eine ähnliche Steuerung realisieren. Aber ... der „Auflade Helfer“ hat einige Vorteile. Die Werte im DPL werden nicht überschrieben, die Konfiguration wird nicht laufend angepasst und Solar-Inverter werden nicht begrenzt.
 
 
 Ein Konfigurationsfehler liegt vor wenn **eine** der folgenden Bedingungen nicht erfüllt ist:<br>
