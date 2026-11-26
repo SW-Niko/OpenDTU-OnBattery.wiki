@@ -1,4 +1,4 @@
-
+**Status:** PR [#2298](https://github.com/hoylabs/OpenDTU-OnBattery/pull/2298) im Upstream-Project
 ***
 ### Problem
 Einige Batterie-Datenanbieter liefern keine Zeitinformation, wann die Batterie zuletzt vollständig geladen war.<br>
