@@ -23,6 +23,8 @@ Der "Auflade Helfer" verringert täglich schrittweise die maximale Inverter Leis
 Der "Auflade Helfer" behält die Ziel-Werte von den vorherigen Bereichen.<br>
 
 Wenn zu irgendeinem Zeitpunkt, die Batterie wieder 100% SoC erreicht, startet der Zyklus wieder vom vorne. Als Start-Werte werden die im DPL konfigurierten Werte verwendet, als Ziel-Werte werden die im "Auflade Helfer" konfigurierten Werte verwendet.<br>
+Einzelne Bereiche können deaktiviert werden indem die Zeitdauer des Bereichs auf 0 Tage gesetzt wird.<br>
+
 <br>
 Eine grafische Darstellung des Verlaufs:<br>
 <br>
@@ -53,7 +55,8 @@ Konfiguriert wird der „Auflade Helfer“ über Einstellungen -> Battery Guard 
 
 * Der „Auflade Helfer“ überprüft den logischen Zusammenhang der Schwellenwerte und des Leistungslimits. Bei einem Konfigurationsfehler geht der Zustand das "Auflade Helfers" auf Error.
 * Der „Auflade Helfer“ benötigt den [100% SoC Zeitpunkt](https://github.com/SW-Niko/OpenDTU-OnBattery/wiki/100%25-SoC-Zeitpunkt).
-* Das Ziel-Leistungslimit gilt nur für Batterie-Versorgte-Inverter. Alle anderen Inverter arbeiten mit dem im DPL konfiguriertem Wert.
+* Das Ziel-Leistungslimit gilt für alle Batterie-Inverter oder für alle Smart-Buffer-Inverter.
+* Das Ziel-Leistungslimit gilt nicht für Solar-Inverter.
 * Wenn der „Auflade Helfer“ auf SoC Werte konfiguriert wird, dann kann der "Low-Voltage Limiter" nicht verwendet werden.
 
 
