@@ -6,7 +6,7 @@ Diese Information wird aber vom 'Battery Guard' für den [Auflade Helfer](https:
 
 ***
 ### Funktion
-Um diesen Mangel zu beheben, wurden alle Batterie-Datenanbieter mit einer allgemeinen Erkennung ausgestattet. Werden 100% SoC erreicht, dann wird der Zeitpunkt festgehalten und persistent im Laufzeitdaten File gespeichert.
+Um diesen Mangel zu beheben, wurden alle Batterie-Datenanbieter mit einer allgemeinen Erkennung ausgestattet. Werden 100% SoC erreicht, dann wird der Zeitpunkt festgehalten und persistent im [Laufzeitdaten File](https://github.com/SW-Niko/OpenDTU-OnBattery/wiki/Laufzeitdaten) gespeichert.
 
 Bei einer Erstinbetriebnahme oder nach dem Löschen der Laufzeitdaten ist dieser Zeitpunkt nicht bekannt. Als Fallback wird dann die aktuelle Zeit verwendet.
 Der 'Victron SmartShunt' und 'Zendure' sind von diesem Fallback nicht betroffen, weil sie von sich aus diese Information liefern.
@@ -26,7 +26,7 @@ Wenn der Wert verfügbar ist wird er im Life-View bei der Batterie angezeigt.
 
 ***
 ### Weitere Informationen
-Der Zeitpunkt wird persistent gespeichert und steht nach einem Neustart wieder zur Verfügung. Auch bei einem deaktivieren des Batterie-Datenanbieters bleibt der Wert erhalten, damit er beim erneutem aktivieren, nicht automatisch der Fallback verwendet wird.
+Der Zeitpunkt wird persistent gespeichert und steht nach einem Neustart wieder zur Verfügung. Auch beim Deaktivieren des Batterie-Datenanbieters bleibt der Wert erhalten.
 
 Leider sind die Bedingungen, um eine Vollladung zu erreichen und den SoC Wert auf 100% zu kalibrieren, von BMS zu BMS unterschiedlich. 
 Ich kann nicht garantieren das diese allgemeine Lösung bei allen Datenanbietern funktionieren wird.
