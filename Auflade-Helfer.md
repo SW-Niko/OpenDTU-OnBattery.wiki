@@ -107,7 +107,7 @@ Um weitere Informationen zu erhalten kann man den Batterie Logging Level auf Deb
 [18:13:32.380] D (721223) battery: [Guard] Start day of state 'Keep Limits': 26<br>
 [18:13:32.380] D (721223) battery: [Guard] Voltage Start Threshold: 0.000V [25.80V-27.00V]<br>
 [18:13:32.380] D (721223) battery: [Guard] Voltage Stop Threshold: 0.000V [25.40V-26.80V]<br>
-[18:13:32.380] D (721223) battery: [Guard] Power Limit: 0W [50W-150W]<br>
+[18:13:32.380] D (721223) battery: [Guard] Power Limit: 0W [150W-50W]<br>
 [18:13:32.380] D (721223) battery: [Guard] ---------------------------------------------------------------<br>
 [18:13:32.380] D (721223) battery: [Guard] <br>
 
