@@ -14,13 +14,13 @@ Um dies zu erreichen, arbeitet der „Auflade Helfer“ mit vier verschiedenen B
 Der "Auflade Helfer" ist nicht aktiv. Der DPL verwendet seine eigenen unter DPL konfigurierten Werte.<br>
 <br>
 **Bereich-2 / Erhöhe-Schwellwerte Zeitdauer**<br>
-Der "Auflade Helfer" erhöht täglich schrittweise die Batterie Start/Stop-Schwellwerte (Prozent oder Spannung), sodass die Batterie täglich immer höher aufgeladen wird.<br>
+Der "Auflade Helfer" erhöht täglich schrittweise die Batterie Start/Stop-Schwellwerte (Prozent oder Spannung), sodass die Batterie täglich immer höher aufgeladen wird. Die Schrittweite wird linear aus (Ziel_Wert - DPL_Wert) / Dauer berechnet.<br>
 <br>
 **Bereich-3 / Reduziere-Leistungslimit Zeitdauer**<br>
-Der "Auflade Helfer" verringert täglich schrittweise die maximale Inverter Leistung, sodass ein größerer Anteil der Sonnenenergie in die Batterie fließt. Die Ziel-Start/Stop-Schwellwerte vom vorherigen Bereich bleiben erhalten.<br>
+Der "Auflade Helfer" verringert täglich schrittweise die maximale Inverter Leistung, sodass ein größerer Anteil der Sonnenenergie in die Batterie fließt. Die Schrittweite wird linear aus (Ziel_Wert - DPL_Wert) / Dauer berechnet. Die Ziel_Werte vom vorherigen Bereich bleiben erhalten.<br>
 <br>
 **Bereich-4 / Halte Zeitdauer**<br>
-Der "Auflade Helfer" behält die Ziel-Werte von den vorherigen Bereichen.<br>
+Der "Auflade Helfer" behält die Ziel_Werte von den vorherigen Bereichen.<br>
 
 Wenn zu irgendeinem Zeitpunkt, die Batterie wieder 100% SoC erreicht, startet der Zyklus wieder vom vorne. Als Start-Werte werden die im DPL konfigurierten Werte verwendet, als Ziel-Werte werden die im "Auflade Helfer" konfigurierten Werte verwendet.<br>
 Einzelne Bereiche können deaktiviert werden indem die Zeitdauer des Bereichs auf 0 Tage gesetzt wird.<br>
