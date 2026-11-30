@@ -10,23 +10,24 @@ Es handelt sich dabei strenggenommen um eine Art indirekter Unterstützung, weil
 <br>
 Um dies zu erreichen, arbeitet der „Auflade Helfer“ mit vier verschiedenen Bereichen, die zeitlich hintereinander durchlaufen werden. In zwei Bereichen werden täglich um 12:00 Uhr neue Werte für den Batterie Start/Stop-Schwellen und für die maximale Inverter Leistung berechnet.
 
-**Bereich-1 / Idle Zeitdauer**<br>
+**Bereich 1 / Idle**<br>
 Der "Auflade Helfer" ist nicht aktiv. Der DPL verwendet seine eigenen unter DPL konfigurierten Werte.<br>
 <br>
-**Bereich-2 / Erhöhe-Schwellwerte Zeitdauer**<br>
+**Bereich 2 / Erhöhe-Schwellwerte**<br>
 Der "Auflade Helfer" erhöht täglich schrittweise die Batterie Start/Stop-Schwellwerte (Prozent oder Spannung), sodass die Batterie täglich immer höher aufgeladen wird. Die Schrittweite wird linear aus (Ziel_Wert - DPL_Wert) / Dauer berechnet.<br>
 <br>
-**Bereich-3 / Reduziere-Leistungslimit Zeitdauer**<br>
+**Bereich 3 / Reduziere-Leistungslimit**<br>
 Der "Auflade Helfer" verringert täglich schrittweise die maximale Inverter Leistung, sodass ein größerer Anteil der Sonnenenergie in die Batterie fließt. Die Schrittweite wird linear aus (Ziel_Wert - DPL_Wert) / Dauer berechnet. Die Ziel_Werte vom vorherigen Bereich bleiben erhalten.<br>
 <br>
-**Bereich-4 / Halte Zeitdauer**<br>
+**Bereich 4 / Halte die Werte**<br>
 Der "Auflade Helfer" behält die Ziel_Werte von den vorherigen Bereichen.<br>
 
 Wenn zu irgendeinem Zeitpunkt, die Batterie wieder 100% SoC erreicht, startet der Zyklus wieder vom vorne. Als Start-Werte werden die im DPL konfigurierten Werte verwendet, als Ziel-Werte werden die im "Auflade Helfer" konfigurierten Werte verwendet.<br>
 Einzelne Bereiche können deaktiviert werden indem die Zeitdauer des Bereichs auf 0 Tage gesetzt wird.<br>
 
 <br>
-Eine grafische Darstellung des Verlaufs:<br>
+Beispiel:
+Eine grafische Darstellung des Verlaufs so wie sie im Abschnitt Konfiguration definiert wurde:<br>
 <br>
 <img width="600" height="310" alt="grafik" src="https://github.com/user-attachments/assets/c67032fe-f756-429f-95fa-c22856eb5538" />
 <br>
@@ -35,20 +36,22 @@ Eine grafische Darstellung des Verlaufs:<br>
 ### Konfiguration
 Konfiguriert wird der „Auflade Helfer“ über Einstellungen -> Battery Guard -> Abschnitt: Auflade Helfer.<br>
 <br>
-<img width="500" height="350" alt="grafik" src="https://github.com/user-attachments/assets/a8c4a8aa-8add-44b9-b734-5c8b78d8c2c7" />
+<img width="600" height="550" alt="grafik" src="https://github.com/user-attachments/assets/b9df7d0f-ef7e-4e34-a075-88f6faff212a" />
+
 <br>
 
 
 **Aktiviere Auflade Helfer:** Aktivieren/Deaktivieren des „Auflade Helfers“.<br>
 **Deaktiviere Überschüssige Solarenergie:** Funktionen wie Full Solar-Passthrough werden automatisch deaktiviert, wenn die Idle Zeitdauer überschritten wird. Dadurch landet mehr Sonnenenergie in der Batterie und sie wird schneller wieder aufgeladen.<br>
+**Bereich 1: Idle:** Definiert wie viele Tage der „Auflade Helfer“ im Idle Zustand bleibt. In dieser Zeitdauer ist der "Auflade Helfer" passiv. Der DPL arbeitet ganz normal mit seinen Werten. Mit 0 kann man Idle Zeitdauer überspringen.<br>
+**Bereich 2: Erhöhe-Schwellwerte** Definiert wie viele Tage der „Auflade Helfer“ im Erhöhe-Schwellwerte Zustand bleibt. In dieser Stufe werden die Start/Stop-Schwellenwerte täglich angehoben. Am letzten Tag werden die Ziel Werte erreicht. Mit 0 kann man die Stufe überspringen.<br>
 **Verwende Spannungs-Schwellwerte:** Umschalten der Schwellwerte von SoC auf Spannung. Die DPL Start/Stop-Schwellenwerte und die „Recharge Helper“ Ziel-Start/Stop-Schwellenwerte müssen identische physikalische Größen verwenden. Entweder alle in SoC oder alle in Spannung.<br>
-**Idle Zeitdauer:** Definiert wie viele Tage der „Auflade Helfer“ im Idle Zustand bleibt. In dieser Zeitdauer ist der "Auflade Helfer" passiv. Der DPL arbeitet ganz normal mit seinen Werten. Mit 0 kann man Idle Zeitdauer überspringen.<br>
-**Erhöhe-Schwellwerte Zeitdauer:** Definiert wie viele Tage der „Auflade Helfer“ im Erhöhe-Schwellwerte Zustand bleibt. In dieser Stufe werden die Start/Stop-Schwellenwerte täglich angehoben. Am letzten Tag werden die Ziel Werte erreicht. Mit 0 kann man die Stufe überspringen.<br>
-**Reduziere-Leistungslimit Zeitdauer:** Definiert wie viele Tage der „Auflade Helfer“ im Reduziere-Leistungslimit Zustand bleibt. In dieser Stufe bleiben die Werte von der vorherigen Stufe bestehen und es wird zusätzlich das obere Leistungslimit täglich verringert. Am letzten Tag erreichen wir den Ziel Wert. Mit 0 kann man die Stufe überspringen.<br>
 **Ziel Start-Schwellwert:** Der Zielwert auf den der Start-Schwellwert kontinuierlich angehoben wird. Er muss größer als der DPL Start-Schwellenwert und größer als der Ziel Stop-Schwellenwert sein.<br>
 **Ziel Stop-Schwellwert:** Der Zielwert auf den der Stop-Schwellwert kontinuierlich angehoben wird. Er muss größer als der DPL Stop-Schwellenwert sein.<br>
+**Bereich 3: Reduziere-Leistungslimit:** Definiert wie viele Tage der „Auflade Helfer“ im Reduziere-Leistungslimit Zustand bleibt. In dieser Stufe bleiben die Werte von der vorherigen Stufe bestehen und es wird zusätzlich das obere Leistungslimit täglich verringert. Am letzten Tag erreichen wir den Ziel Wert. Mit 0 kann man die Stufe überspringen.<br>
 **Ziel maximales Leistungslimit:** Der Zielwert auf den das maximale Leitungslimit in der Reduziere-Leistungslimit Zeitdauer abgesenkt wird. Er muss kleiner als das DPL Leistungslimit sein.<br>
 <br>
+**Bereich 4: Halte die Werte:** Die Zielwerte werden gehalten bis die Batterie 100% SoC erreicht.<br>
 
 ***
 ### Hinweise
