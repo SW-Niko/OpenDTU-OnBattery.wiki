@@ -36,8 +36,8 @@
 ## Linearität von Invertern 
 
 * [[Übersicht|Übersicht Linearität]]
-* [[ATF|ATF]]
-* [[FZD|FZD]]
+* [[Adaptive Transfer Funktion|ATF]]
+* [[Flicker Zone Detection|FZD]]
 
 ## Kommunikation mit HM-Invertern 
 
