@@ -3,8 +3,8 @@
 ### Probleme bei Invertern
 
 An meinem HM-300 sind mir mehrere Probleme aufgefallen, die sich negativ auf die DPL-Regelung auswirken. Im Einzelnen sind das:
-1. Die Übertragungsfunktion von Limit -> Leistung oder Leistung -> Limit ist nicht linear.
-1. Es kommt zu Leistungssprüngen im unterem Limit-Bereich.
+1. Die Übertragungsfunktionen von Limit = f(Leistung) und Leistung = f(Limit) sind nicht linear
+1. Im unterem Limit-Bereich ändert sich periodisch die AC-Leistung
 1. Der Inverter liefert falsche AC-Leistungs-Messwerte im oberen Limit-Bereich.
 
 Um es nochmal ganz deutlich zu sagen. Das sind Probleme an einem HM-300, mit der Firmware-Version 1.0.14, betrieben an einer 24VDC Batterie.
@@ -30,7 +30,7 @@ Aus eigener Erfahrung weiß ich, das es ganz übel wird, wenn HM-Inverter an 24V
 <br>
 <br>
 
-Die Grafik zeigt einen HM-300 der an einer Batterie mit 24VDC betrieben wird. Die blaue Linie zeigt die gewünschte lineare Übertragungsfunktion und die grüne Linie die tatsächliche Übertragungsfunktion.
+Die Grafik zeigt einen HM-300, der an einer Batterie mit 24VDC betrieben wird. Die blaue Linie zeigt die gewünschte lineare Übertragungsfunktion und die grüne Linie die tatsächliche Übertragungsfunktion.
 Wenn wir jetzt ein Limit von 80% einstellen erhalten wir 345W und nicht wie gewünscht 260W.
 Vernünftig betreiben kann man den Inverter nur im linearen Bereich von ca. 15% - 60% (45W - 180W)
 
@@ -54,10 +54,10 @@ Wenn ich bei meinem HM-300 14.5% einstelle, dann springt er alle 2-5 Sekunden zw
 <br>
 
 Es gibt also eine 'Flicker Zone' in der eine Regelung quasi nicht möglich ist. 
-Bei meinem keinen 300W Inverter ist das ein überschaubarer Bereich von ca. 12W (33W-45W). Wenn 2000W Inverter das gleiche Verhalten haben, dann würde das theoretisch 80W (220W-300W) ergeben. Ich denke aber das es nicht ganz so schlimm ist, weil die großen Inverter mehrere MPPT Stufen haben.
+Bei meinem kleinen 300W Inverter ist das ein überschaubarer Bereich von ca. 12W (33W-45W). Wenn 2000W Inverter das gleiche Verhalten haben, dann würde das theoretisch 80W (220W-300W) ergeben. Ich denke aber das es nicht ganz so schlimm ist, weil die großen Inverter mehrere MPPT Stufen haben.
    
 **Gegenmaßnahme:**<br>
-Ich habe eine Idee wie man das Problem umgehen kann [Flicker Zone Detection](https://github.com/SW-Niko/OpenDTU-OnBattery/wiki/FZD). Momentan läuft noch die Testphase.
+Das Problem kann man mit der  [Flicker Zone Detection](https://github.com/SW-Niko/OpenDTU-OnBattery/wiki/FZD) vermeiden.
 
 ***
 ###  Problem 3: Der Inverter liefert falsche AC-Messwerte
