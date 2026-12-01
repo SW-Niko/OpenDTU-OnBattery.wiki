@@ -5,7 +5,7 @@ Die 'Adaptive Transfer Funktion' (ATF) ist in der Lage, die fehlerhafte Übertra
 Dabei wird die lineare Umrechnung von Limit zu Leistung, oder von Leistung zu Limit, durch eine neue Berechnungsmethode ersetzt.
 
 **Im Betrieb bringt ATF folgende Vorteile bei der DPL-Regelung:**
-* Die Regelung geht schneller, weil in jedem Regelschritt die gewünschte Inverter Ausgangsleistung sofort erreicht wird und nicht 2 oder 3 zusätzliche Regelschritte benötigt werden.
+* Die Regelung geht schneller, weil bei jedem Regelschritt die gewünschte Inverter Ausgangsleistung sofort erreicht wird und nicht 2 oder 3 zusätzliche Regelschritte benötigt werden.
 * Vermeiden von Überschwingen und Unterschwingen.
 * Unterdrückt periodisches Schwingen zwischen 2 Werten.
 * Erlaubt die Leistungs-Toleranz enger zu fassen und verbessert damit die Import/Export Bilanz ins 230V-Netz.
@@ -23,9 +23,9 @@ Und das funktioniert folgendermaßen:
 
 Damit die Korrekturtabelle gebildet werden kann, wird die korrekte AC-Ausgangsleistung des Inverters benötigt. Wir wissen aber, das HM-Inverter an einer 24VDC Batterie, mitunter falsche Messwerte liefert. In diesem Fall wird zusätzlich noch ein externes Inverter-Meter benötigt. Bei HM-Invertern an 48V und bei HMS-Invertern an 24V/48V sollte die interne AC-Messung des Inverters ausreichend genau sein.
 
-Momentan kann die Funktion nur für Batterie-Inverter freigegeben werden. Bei SmartBattery-Inverten und Solar-Invertern ist nicht gewährleistet das Limit und AC-Leistung ein verwertbares Wertepaar liefern. 
+Momentan kann ATF nur für Batterie-Inverter verwendet werden. Bei SmartBuffer-Inverten und Solar-Invertern ist nicht gewährleistet das Limit und AC-Leistung ein verwertbares Wertepaar bilden. 
 
-Nach dem erstmaligen Aktivieren von ATF dauert es einige Zeit, (Minuten/Stunden) bis die Korrekturtabelle aus dem laufenden Betrieb gebildet wird. Die Daten werden auch im Runtime-File gespeichert und stehen dann bei jedem Neustart wieder sofort zur Verfügung.
+Nach dem erstmaligen Aktivieren von ATF dauert es einige Zeit, (Minuten/Stunden) bis die Korrekturtabelle aus dem laufenden Betrieb gebildet wird. Die gesammelten Daten werden im Runtime-File gespeichert und werden bei einem Neustart eingelesen und verwendet.
 
 Tipp:
 Wenn man sich nicht sicher ist, ob der Inverter ATF benötigt oder nicht, dann einfach mal für 1-2 Tage aktivieren und im Protokoll den Report überprüfen.
@@ -64,9 +64,9 @@ Stellt man den Level auf 'Verbose', dann wird zusätzlich noch die Korrekturtabe
 _ATF: [HM-300] ------------------------- ATF Report --------------------------_<br>
 _ATF: [HM-300] Inverter name: HM-300, Nominal power: 300W_<br>
 _ATF: [HM-300] Data source: Initialized by runtime values_<br>
-_ATF: [HM-300] Data safety range faults: 1, Last fault: 0W [Min: 6W, Max: 42W, Limit: 8.0%]_<br>
+_ATF: [HM-300] Data safety range faults: 1, Last fault: 0W (Min: 6W, Max: 42W, Limit: 8.0%)_<br>
 _ATF: [HM-300] Data array increasing: Yes_<br>
-_ATF: [HM-300] Maximum deviation ATF <-> Linear: 82.3W [limit: 76%]_<br>
+_ATF: [HM-300] Maximum deviation ATF <-> Linear: 82.3W (limit: 76%)_<br>
 _ATF: [HM-300] ---------------------------------------------------------------_<br>
 
 Die letzte Zeile ist auch die Interessanteste. Sie gibt die maximale Abweichung zwischen den ATF-Daten und den linear berechneten Werten an.
@@ -74,15 +74,20 @@ Wenn der Wert klein ist, dann hat der Inverter eine ausreichend lineare Übertra
 
 
 ***
-### Informationen
+### Hinweise
 
-ATF funktioniert nicht ohne korrekte Korrekturtabelle. Damit möglichst keine falschen Werte aufgenommen werden, gibt es einen vordefinierten Sicherheitsbereich der automatisch aus der Inverter Nennleistung abgeleitet wird.
+ATF funktioniert nicht ohne korrekte Korrekturtabelle. Damit möglichst keine falschen Werte aufgenommen werden, gibt es einen vordefinierten Sicherheitsbereich, der automatisch aus der Inverter Nennleistung abgeleitet wird.
 
 <img width="600" height="450" alt="grafik" src="https://github.com/user-attachments/assets/f9fb5dd0-1d49-4f16-8781-9a03a441d9c5" />
 
 Werte außerhalb des Sicherheitsbereich werden verworfen. Im Report wird die Anzahl der Fehler und die letzten fehlerhaften Daten angezeigt.
 Falls die Anzahl der Fehler über einen Tag 100 und mehr beträgt, dann bitte mich benachrichtigen.
 
-Wie schon erwähnt, funktioniert ATF nicht für SmartBattery-Inverter und Solar-Inverter. Bei dieser Betriebsart habe ich noch keine zuverlässige Methode gefunden, ob eine abweichende kleinere AC-Leistung durch einen Linearitätsfehler oder durch mangelnde Sonnenenergie verursacht wird. Solange es dafür keine Lösung gibt, bleibt ATF für SmartBattery-Inverter und Solar-Inverter gesperrt.   
+Die falschen Messwerte werden unter anderem durch eine teilweise zu geringe Einschwingzeit für die Inverter AC-Messung erzeugt.
+Mit der brandneuen [DPL Regelschleife](https://github.com/SW-Niko/OpenDTU-OnBattery/wiki/%C3%9Cbersicht-Regelschleife wird das Problem behoben. 
+
+Wie schon erwähnt, funktioniert ATF nicht für SmartBuffer-Inverter und Solar-Inverter. Bei dieser Betriebsart habe ich noch keine zuverlässige Methode gefunden, ob eine abweichende kleinere AC-Leistung durch einen Linearitätsfehler oder durch mangelnde Energie verursacht wird.
+Solange es dafür keine Lösung gibt, bleibt ATF für SmartBuffer-Inverter und Solar-Inverter gesperrt.
+  
 
  
