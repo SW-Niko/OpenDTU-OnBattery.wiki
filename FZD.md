@@ -1,13 +1,12 @@
 ***
 ### Funktionsweise
 
-Die 'Flicker Zone Detection' erkennt automatisch den Übergangsbereich und verhindert eine Ansteuerung des Inverters in diesem Bereich.<br>
-Weitere Informationen zu der 'Flicker Zone' findet man hier: [Link](https://github.com/SW-Niko/OpenDTU-OnBattery/wiki/%C3%9Cbersicht-Linearit%C3%A4t#problem-2-leistungsspr%C3%BCnge-im-unterem-limit-bereich)
+Die 'Flicker Zone Detection' erkennt automatisch den Übergangsbereich der internen Inverter PWM-Steuerungsmethode und verhindert eine Ansteuerung des Inverters in diesem Bereich. Weitere Informationen zu der 'Flicker Zone' findet man unter [Leistungssprünge im unterem Limit-Bereich](https://github.com/SW-Niko/OpenDTU-OnBattery/wiki/%C3%9Cbersicht-Linearit%C3%A4t#problem-2-leistungsspr%C3%BCnge-im-unterem-limit-bereich).
 
 **Im Betrieb bringt FZD folgende Vorteile bei der DPL-Regelung:**
 
-* Unterdrückt periodisches Schwingen, wenn ein Limit in der 'Flicker Zone' liegt
-* Verhindert Warnungen wie: "expected limit of 14.5 % and actual limit of 16.8 % mismatch by more than 2 %, is the DPL in exclusive control over the inverter?"
+* Verhindert periodisches Schwingen, wenn ein Limit in der 'Flicker Zone' liegt
+
 
 ***
 ### Konfiguration
@@ -32,18 +31,24 @@ _ATF: [HM-300] Flicker zone detected: Yes (14.6% - 14.9%)<br>_
 _ATF: [HM-300] Flicker zone minimum power difference: 6.0W<br>_
 _ATF: [HM-300] ---------------------------------------------------------------<br>_
 
-Falls eine 'Flicker Zone' erkannt wurde, dann wird der Bereich angezeigt. In diesem Beispiel liegt die 'Flicker Zone' zwischen 14.6% - 14.9%
+<br>
+
+| Element | Beschreibung |
+| --      | --           |
+| Flicker zone detected: | No = Es wurde keine 'Flicker Zone' erkannt.<br> Yes = 'Flicker Zone' erkannt, zusätzlich werden noch die Grenzen angezeigt. |
+| Flicker zone minimum power difference: | Gibt das Kriterium für die 'Flicker Zone' an. Der Wert wird aus der Nominalen Inverterleistung abgeleitet. |
+
 
 ***
-### Informationen
+### Weitere Hinweise
 
-Die plötzlichen Änderungen der Inverter Leistung in der 'Flicker Zone' kann FZD nicht verhindern. Aber FZD kann dafür sorgen das Limit Werte, die in der 'Flicker Zone' liegen nicht angewendet werden. Dadurch verliert man einen kleinen Teil des Steuerbereiches.
+Die plötzlichen Leistungssprünge in der 'Flicker Zone' kann FZD nicht verhindern. Aber FZD kann dafür sorgen das Limit Werte, die in der 'Flicker Zone' liegen, nicht angewendet werden. Dadurch verliert man einen kleinen Teil des Steuerbereiches, aber man verhindert unnötige Limitänderungen.
 
 
-Beispiel: 
+Beispiel:<br> 
 In der 'Flicker Zone' springt die Leistung bei einem Limit von 14.6% - 14.9% zwischen 33W und 45W hin und her. Wenn der DPL jetzt 14.8% möchte, dann verbiegt die FZD das Limit auf den nächsten Wert außerhalb der 'Flicker Zone', also auf 15.0% und man erhält eine stabile Leistung aus dem Inverter. Wenn der DPL jetzt 14.6% möchte, dann verbiegt die FZD das Limit auf 14.5%. Leistungswerte zwischen 33W und 45W sind nicht möglich.
 
-Die 'Flicker Zone' ist nicht statisch sondern wandert in einem begrenzten Limit Bereich. Um das zu erkennen, wird ab und zu ein Limit innhalb der 'Flicker Zone' erlaubt.
+Die 'Flicker Zone' ist nicht statisch sondern wandert in einem begrenzten Limit Bereich. Um das zu erkennen, wird ab und zu ein Limit innerhalb der 'Flicker Zone' erlaubt.
 
 Wie ATF funktioniert auch FZD nur mit richtigen Messwerten.
 Falsche Messwerte werden unter anderem durch eine teilweise zu geringe Einschwingzeit für die Inverter AC-Messung erzeugt.
