@@ -1,7 +1,7 @@
 ***
 ### Funktionsweise
 
-Die 'Flicker Zone Detection' erkennt automatisch den Übergangsbereich der internen Inverter PWM-Steuerungsmethode und verhindert eine Ansteuerung des Inverters in diesem Bereich. Weitere Informationen zu der 'Flicker Zone' findet man unter [Leistungssprünge im unterem Limit-Bereich](https://github.com/SW-Niko/OpenDTU-OnBattery/wiki/%C3%9Cbersicht-Linearit%C3%A4t#problem-2-leistungsspr%C3%BCnge-im-unterem-limit-bereich).
+Die 'Flicker Zone Detection' erkennt automatisch den Übergangsbereich der Inverter PWM-Steuerungsmethode und verhindert eine Ansteuerung des Inverters in diesem Bereich. Weitere Informationen zu der 'Flicker Zone' findet man unter [Leistungssprünge im unterem Limit-Bereich](https://github.com/SW-Niko/OpenDTU-OnBattery/wiki/%C3%9Cbersicht-Linearit%C3%A4t#problem-2-leistungsspr%C3%BCnge-im-unterem-limit-bereich).
 
 **Im Betrieb bringt FZD folgende Vorteile bei der DPL-Regelung:**
 
@@ -11,7 +11,7 @@ Die 'Flicker Zone Detection' erkennt automatisch den Übergangsbereich der inter
 ***
 ### Konfiguration
 
-Wenn 'ATF' über die Einstellungen -> Dynamic Power Limiter aktiviert wurde ist 'FZD' automatisch auch aktiv.
+Wenn 'ATF' über die Einstellungen -> Dynamic Power Limiter aktiviert wurde ist 'FZD' auch aktiv.
 
 
 ***
@@ -22,7 +22,7 @@ Keine Anzeige über die Web-UI.
 ***
 ### Protokoll
 
-Um weitere Informationen zu erhalten, kann man den 'Hoymiles ATF' Logging Level auf 'Info' stellen. Man bekommt dann einmal in der Minute einen Report. Stellt man den Level auf 'Verbose', dann werden zusätzlich noch die Daten der 'Flicker Zone' ausgegeben.
+Um weitere Informationen zu erhalten, kann man unter Protokoll den 'Hoymiles ATF' Level auf 'Info' stellen. Man bekommt dann einmal in der Minute einen Report. Stellt man den Level auf 'Verbose', werden zusätzlich noch die aufgezeichneten Daten der 'Flicker Zone' ausgegeben.
 
 _ATF: [HM-300] ------------------------- ATF Report --------------------------<br>_
 _ATF: [HM-300] Inverter name: HM-300, Nominal power: 300W<br>_
@@ -35,7 +35,7 @@ _ATF: [HM-300] ---------------------------------------------------------------<b
 
 | Element | Beschreibung |
 | --      | --           |
-| Flicker zone detected: | No = Es wurde keine 'Flicker Zone' erkannt.<br> Yes = 'Flicker Zone' erkannt, zusätzlich werden noch die Grenzen angezeigt. |
+| Flicker zone detected: | No = Es wurde keine 'Flicker Zone' erkannt.<br> Yes = 'Flicker Zone' erkannt, zusätzlich werden noch die Zonengrenzen angezeigt. |
 | Flicker zone minimum power difference: | Gibt das Kriterium für die 'Flicker Zone' an. Der Wert wird aus der Nominalen Inverterleistung abgeleitet. |
 
 
