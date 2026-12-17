@@ -22,7 +22,7 @@ Der Fehler ist nicht konstant und wird von verschiedenen Faktoren beeinflusst. D
 * Die Eingangs DC-Spannung
 * Die Ausgangs AC-Spannung
 
-Aus eigener Erfahrung weiß ich, das es ganz übel wird, wenn HM-Inverter an 24VDC betrieben werden.
+Aus eigener Erfahrung weiß ich, das es ganz übel wird, wenn ein HM-Inverter an 24VDC betrieben werden.
 
 <img width="600" height="420" alt="grafik" src="https://github.com/user-attachments/assets/6d53519d-12d8-4764-9ddc-931a55311315" />
 
@@ -53,7 +53,7 @@ Wenn ich bei meinem HM-300 14.5% einstelle, dann springt er alle 2-5 Sekunden zw
 <br>
 <br>
 
-Es gibt also eine 'Flicker Zone' in der eine Regelung quasi nicht möglich ist. 
+Es gibt also eine 'Flicker Zone' in der eine stabile AC Leistung nicht möglich ist. 
 Bei meinem kleinen 300W Inverter ist das ein überschaubarer Bereich von ca. 12W (33W-45W). Wenn 2000W Inverter das gleiche Verhalten haben, dann würde das theoretisch 80W (220W-300W) ergeben. Ich denke aber das es nicht ganz so schlimm ist, weil die großen Inverter mehrere MPPT Stufen haben.
    
 **Gegenmaßnahme:**<br>
