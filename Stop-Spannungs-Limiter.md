@@ -23,7 +23,9 @@ Konfiguriert wird der „Stop-Spannungs Limiter“ über Einstellungen -> Batter
 <img width="600" height="240" alt="grafik" src="https://github.com/user-attachments/assets/bbc54cfe-a665-489b-a489-6e1a4003ddbc" />
 <br>
 <br>
-**Aktiviere Stop-Spannungs Limiter:** Aktiviert oder Deaktiviert den "Stop-Spannungs Limiter". Es wird die Spannungs Stop-Schwelle verwendet. Die SoC Stop-Schwelle wird nicht mehr beachtet.<br>
+| Element | Beschreibung |
+| --      | --           |
+| Aktiviere Stop-Spannungs Limiter: | Aktiviert oder Deaktiviert den "Stop-Spannungs Limiter". Es wird die Spannungs Stop-Schwelle verwendet. Die SoC Stop-Schwelle wird nicht mehr beachtet. |
 <br>
 
 ***
@@ -33,13 +35,15 @@ Informationen bekommt man über Info -> Battery Guard.<br>
 <img width="600" height="240" alt="grafik" src="https://github.com/user-attachments/assets/863cf1a4-b7ec-45f9-a8ec-a9ea723001da" />
 <br>
 <br>
-**Status:** „Stop-Spannungs Limiter“ aktiviert oder nicht aktiviert.<br>
-**Zustand:** Zeigt an, in welchen Zustand sich der „Stop-Spannungs Limiter“ befindet.<br>
-**Momentanes Leistungslimit:** Das aktuelle Leistungslimit für alle Batterie-Versorgten-Inverter. „---“ zeigt an das der DPL mit seinem normalen Wert arbeitet.<br>
-**Qualität der Regelung:** Zeigt an, ob die Limiter-Regelschleife stabil ist. Es gibt 5 Stufen: "No Data", "Excellent", "Good", "Bad" und "Very bad". Wenn permanent die beiden letzten Werte angezeigt werden, dann ist es besser den Limiter zu deaktivieren.<br>
-**Zeit im Limitbereich:** Start- und Stop-Zeitpunkt des Limiters.<br>
-**Letzte Stop-Zeit:** Zeitpunkt der Inverter Abschaltung.<br>
-**Letzter Stop-Grund:** Ursache der Abschaltung. Dort sollte immer "Stopped by voltage limiter" stehen. Aber es gibt auch einen 2 Minuten Fallback, der eingreift, wenn der Limiter es nicht rechtzeitig schafft die Leistung zu reduzieren. Dann wird "Stopped by overtime" angezeigt.
+| Element | Beschreibung |
+| --      | --           |
+| Status:  | „Stop-Spannungs Limiter“ aktiviert oder nicht aktiviert.|
+| Zustand: | Zeigt an, in welchen Zustand sich der „Stop-Spannungs Limiter“ befindet.|
+| Momentanes Leistungslimit: | Das aktuelle Leistungslimit für alle Batterie-Versorgten-Inverter. „---“ zeigt an das der DPL mit seinem normalen Wert arbeitet.|
+| Qualität der Regelung: | Zeigt an, ob die Limiter-Regelschleife stabil ist. Es gibt 5 Stufen: "No Data", "Excellent", "Good", "Bad" und "Very bad". Wenn permanent die beiden letzten Werte angezeigt werden, dann ist es besser den Limiter zu deaktivieren.|
+| Zeit im Limitbereich: | Start- und Stop-Zeitpunkt des Limiters.|
+| Letzte Stop-Zeit: | Zeitpunkt der Inverter Abschaltung.|
+| Letzter Stop-Grund: | Ursache der Abschaltung. Dort sollte immer "Stopped by voltage limiter" stehen. Aber es gibt auch einen 2 Minuten Fallback, der eingreift, wenn der Limiter es nicht rechtzeitig schafft die Leistung zu reduzieren. Dann wird "Stopped by overtime" angezeigt. |
 
 ***
 ### Logging
@@ -67,3 +71,9 @@ Um weitere Informationen zu erhalten kann man den Batterie Logging Level auf Deb
 ...<br>
 [18:13:32.380] D (721223) battery: [Guard] ---------------------------------------------------------------<br>
 [18:13:32.380] D (721223) battery: [Guard] <br>
+
+
+***
+### Weitere Informationen
+
+Berechnet wird immer ein Limit für alle batterie-versorgten Inverter. Bei der Aufteilung auf einzelne Inverter mit mit einer Hysterese von 0W gerechnet.
